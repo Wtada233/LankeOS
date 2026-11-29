@@ -1,6 +1,6 @@
 {
   "name": "gpgme",
-  "version": "2.2.0",
+  "version": "2.3.1",
   "release": 3,
   "deps": [
     "glib"
@@ -23,7 +23,7 @@
     "libgpg-error"
   ],
   "sources": [
-    "https://www.gnupg.org/ftp/gcrypt/gpgme/gpgme-2.2.0.tar.bz2"
+    "https://www.gnupg.org/ftp/gcrypt/gpgme/gpgme-2.3.1.tar.bz2"
   ],
   "work_sources": []
 }

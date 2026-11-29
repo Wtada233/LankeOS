@@ -1,0 +1,1006 @@
+--- a/base/i18n/internal/BUILD.gn
++++ b/base/i18n/internal/BUILD.gn
+@@ -41,13 +41,13 @@
+ }
+ 
+ source_set("canonical_language_tags") {
+-  deps = [ ":canonical_language_tags_gen" ]
+   sources = [ "$root_gen_dir/base/i18n/internal/canonical_language_tags.inc" ]
+   visibility = [
+     ":*",
+     "//base:*",
+     "//base/i18n/*",
+   ]
++  public_deps = [ ":canonical_language_tags_gen" ]
+ }
+ 
+ action("bcp47_languages_gen") {
+--- a/build/rust/gni_impl/cpp_api_from_rust.gni
++++ b/build/rust/gni_impl/cpp_api_from_rust.gni
+@@ -334,14 +334,15 @@
+     forward_variables_from(invoker, TESTONLY_AND_VISIBILITY)
+ 
+     deps = _bindings_deps
+-    deps += [
+-      ":$_action_target_name",
+-      ":$_rust_impl_target_name",
+-    ]
++    deps += [ ":$_rust_impl_target_name" ]
+ 
+     # `**public**_deps` to propagate `include_dirs` for including Crubit
+-    # support libraries.
+-    public_deps = [ "//build/rust/crubit:cpp_api_from_rust_bindings_cpp_deps" ]
++    # support libraries. The generated header is a public header, so its
++    # generating action must be a public dependency.
++    public_deps = [
++      ":$_action_target_name",
++      "//build/rust/crubit:cpp_api_from_rust_bindings_cpp_deps",
++    ]
+ 
+     # The generated `.h` file exposes types from `_rust_target`.  Rust bindings
+     # of C++ APIs that use these types (see `rust_api_from_cpp.bindings_deps`)
+--- a/chrome/app/vector_icons/BUILD.gn
++++ b/chrome/app/vector_icons/BUILD.gn
+@@ -424,9 +424,8 @@
+ 
+ source_set("vector_icons") {
+   sources = get_target_outputs(":chrome_vector_icons")
+-
++  public_deps = [ ":chrome_vector_icons" ]
+   deps = [
+-    ":chrome_vector_icons",
+     "//base",
+     "//skia",
+     "//ui/gfx",
+--- a/chrome/browser/BUILD.gn
++++ b/chrome/browser/BUILD.gn
+@@ -4769,10 +4769,8 @@
+ }
+ 
+ source_set("unexpire_flags") {
+-  deps = [
+-    ":unexpire_flags_gen",
+-    "//base",
+-  ]
++  public_deps = [ ":unexpire_flags_gen" ]
++  deps = [ "//base" ]
+   sources = [
+     "$root_gen_dir/chrome/browser/unexpire_flags_gen.cc",
+     "$root_gen_dir/chrome/browser/unexpire_flags_gen.h",
+--- a/chrome/browser/devtools/BUILD.gn
++++ b/chrome/browser/devtools/BUILD.gn
+@@ -130,6 +130,7 @@
+ 
+   public_deps = [
+     ":devtools_toggle_action",
++    ":protocol_generated_sources",
+     "//chrome/browser:primitives",
+     "//content/public/browser",
+     "//content/public/common:buildflags",
+@@ -158,11 +159,6 @@
+     # proto header (which //chrome/browser:browser depends on) is not generated
+     # yet causing devtools not to compile.  Adding this indirect dependency to
+     # the proto to fix that.
+-    "//components/enterprise/common/proto:connectors_proto",
+-
+-    # Similar bandaid as the above. Since we cannot depend on
+-    # //chrome/browser:browser, we include indirect dependencies here.
+-    ":protocol_generated_sources",
+     "//chrome/browser/autofill",
+     "//chrome/browser/policy",
+     "//chrome/browser/profiles:profile_manager",
+@@ -171,6 +167,7 @@
+     "//components/autofill/content/browser",
+     "//components/autofill/core/browser",
+     "//components/enterprise/buildflags",
++    "//components/enterprise/common/proto:connectors_proto",
+     "//components/optimization_guide/content/browser",
+     "//components/optimization_guide/proto:optimization_guide_proto",
+     "//components/paint_preview/buildflags",
+--- a/chrome/browser/ui/webui/BUILD.gn
++++ b/chrome/browser/ui/webui/BUILD.gn
+@@ -320,14 +320,12 @@
+ 
+   public_deps = [
+     ":plural_string_handler",
+-    "//content/public/browser",
+-  ]
+-
+-  deps = [
+     ":webui_hosts",
+     ":webui_url_hashes",
+-    "//chrome/common",
++    "//content/public/browser",
+   ]
++
++  deps = [ "//chrome/common" ]
+   if (enable_extensions_core) {
+     deps += [ "//chrome/browser/extensions" ]
+   }
+--- a/chrome/test/chromedriver/BUILD.gn
++++ b/chrome/test/chromedriver/BUILD.gn
+@@ -271,12 +271,13 @@
+   sources += get_target_outputs(":embed_mobile_devices_in_cpp")
+   sources += get_target_outputs(":embed_bidimapper_in_cpp")
+   sources += get_target_outputs(":embed_user_data_dir_in_cpp")
+-
+-  deps = [
++  public_deps = [
+     ":embed_bidimapper_in_cpp",
+     ":embed_js_in_cpp",
+     ":embed_mobile_devices_in_cpp",
+     ":embed_user_data_dir_in_cpp",
++  ]
++  deps = [
+     "//base",
+     "//build:branding_buildflags",
+     "//chrome/common:non_code_constants",
+--- a/components/autofill/core/browser/BUILD.gn
++++ b/components/autofill/core/browser/BUILD.gn
+@@ -1474,8 +1474,10 @@
+   public_deps = [
+     ":amount_extraction_heuristic_regexes_proto",
+     ":country_data",
++    ":entity_schema_enums_and_functions",
+     ":legal_message_line",
+     ":payments_sync_utils",
++    ":regex_patterns_inl_h",
+     "//components/autofill/core/browser/data_model/payments:mojo_bindings",
+     "//components/autofill/core/browser/ml_model/logging:mojo_bindings",
+     "//components/autofill/core/browser/payments:card_unmask_challenge_option",
+@@ -1509,8 +1511,6 @@
+     ":autofill_alternative_state_name_map_resources",
+     ":buildflags",
+     ":country_names_impl",
+-    ":entity_schema_enums_and_functions",
+-    ":regex_patterns_inl_h",
+     "//base",
+     "//base:i18n",
+     "//base/version_info",
+--- a/components/domain_reliability/BUILD.gn
++++ b/components/domain_reliability/BUILD.gn
+@@ -73,9 +73,8 @@
+   sources += get_target_outputs(":bake_in_configs")
+ 
+   defines = [ "DOMAIN_RELIABILITY_IMPLEMENTATION" ]
+-
++  public_deps = [ ":bake_in_configs" ]
+   deps = [
+-    ":bake_in_configs",
+     ":prefs",
+     "//base",
+     "//net",
+--- a/components/language/content/browser/ulp_language_code_locator/BUILD.gn
++++ b/components/language/content/browser/ulp_language_code_locator/BUILD.gn
+@@ -44,9 +44,9 @@
+               "ulp_language_code_locator.cc",
+               "ulp_language_code_locator.h",
+             ] + get_target_outputs(":ulp_serialized_to_static_c")
++  public_deps = [ ":ulp_serialized_to_static_c" ]
+   deps = [
+     ":s2langquadtree",
+-    ":ulp_serialized_to_static_c",
+     "//base",
+     "//components/language/content/browser:language_code_locator",
+     "//components/prefs",
+--- a/components/media_message_center/vector_icons/BUILD.gn
++++ b/components/media_message_center/vector_icons/BUILD.gn
+@@ -31,9 +31,8 @@
+ 
+ source_set("vector_icons") {
+   sources = get_target_outputs(":media_vector_icons")
+-
++  public_deps = [ ":media_vector_icons" ]
+   deps = [
+-    ":media_vector_icons",
+     "//base",
+     "//skia",
+     "//ui/gfx",
+--- a/components/metrics/structured/BUILD.gn
++++ b/components/metrics/structured/BUILD.gn
+@@ -222,13 +222,11 @@
+ 
+   public_deps = [
+     ":events",
++    ":gen_structured_events_cpp",
+     "//components/metrics/structured/buildflags",
+   ]
+ 
+-  deps = [
+-    ":gen_structured_events_cpp",
+-    "//base",
+-  ]
++  deps = [ "//base" ]
+ }
+ 
+ action("gen_structured_metrics_validator") {
+@@ -280,10 +278,9 @@
+               "project_validator.cc",
+               "project_validator.h",
+             ]
+-
++  public_deps = [ ":gen_structured_metrics_validator" ]
+   deps = [
+     ":events",
+-    ":gen_structured_metrics_validator",
+     "//base",
+     "//third_party/metrics_proto",
+   ]
+--- a/components/omnibox/browser/BUILD.gn
++++ b/components/omnibox/browser/BUILD.gn
+@@ -138,8 +138,8 @@
+ 
+ static_library("vector_icons") {
+   sources = get_target_outputs(":omnibox_vector_icons")
++  public_deps = [ ":omnibox_vector_icons" ]
+   deps = [
+-    ":omnibox_vector_icons",
+     "//components/vector_icons",
+     "//skia",
+     "//ui/gfx",
+--- a/components/optimization_guide/core/BUILD.gn
++++ b/components/optimization_guide/core/BUILD.gn
+@@ -278,6 +278,7 @@
+     "model_execution/on_device_prefs.cc",
+     "model_execution/on_device_prefs.h",
+   ]
++  public_deps = [ ":on_device_model_execution_proto_generator" ]
+   deps = [
+     ":core_util",
+     ":features",
+@@ -353,6 +354,15 @@
+     ]
+     deps += [
+       ":core_util",
++
++      # TODO(gn edit: move deps public_deps
++      # :on_device_model_execution_proto_generator): This would normally be
++      # deleted but is conditional. Manual intervention is required to decide
++      # whether it should actually be deleted.
++      # TODO(gn edit: move deps public_deps
++      # :on_device_model_execution_proto_generator): This would normally be
++      # deleted but is conditional. Manual intervention is required to decide
++      # whether it should actually be deleted.
+       ":on_device_model_execution_proto_generator",
+       ":prediction",
+       "//components/component_updater",
+--- a/components/ui_devtools/BUILD.gn
++++ b/components/ui_devtools/BUILD.gn
+@@ -91,7 +91,6 @@
+ 
+   deps = [
+     ":features",
+-    ":protocol_generated_sources",
+     "//base",
+     "//content/public/common",
+     "//mojo/public/cpp/bindings",
+@@ -103,6 +102,7 @@
+   ]
+ 
+   public_deps = [
++    ":protocol_generated_sources",
+     "//content/public/browser",
+     "//services/service_manager/public/cpp",
+     "//services/tracing/public/cpp",
+--- a/components/variations/field_trial_config/BUILD.gn
++++ b/components/variations/field_trial_config/BUILD.gn
+@@ -58,14 +58,16 @@
+   sources += get_target_outputs(":field_trial_testing_config_action")
+ 
+   deps = [
+-    ":field_trial_testing_config_action",
+     "//base",
+     "//components/variations",
+     "//components/variations/proto",
+     "//net",
+   ]
+ 
+-  public_deps = [ "//third_party/protobuf:protobuf_lite" ]
++  public_deps = [
++    ":field_trial_testing_config_action",
++    "//third_party/protobuf:protobuf_lite",
++  ]
+ }
+ 
+ source_set("unit_tests") {
+--- a/components/vector_icons/BUILD.gn
++++ b/components/vector_icons/BUILD.gn
+@@ -589,9 +589,8 @@
+   ]
+ 
+   defines = [ "COMPONENTS_VECTOR_ICONS_IMPL" ]
+-
++  public_deps = [ ":components_vector_icons" ]
+   deps = [
+-    ":components_vector_icons",
+     "//base",
+     "//skia",
+     "//ui/gfx",
+@@ -604,9 +603,8 @@
+     "$_icons_gen_dir/vector_icons_unittest.h",
+     "vector_icons_unittest.cc",
+   ]
+-
++  public_deps = [ ":components_vector_icons" ]
+   deps = [
+-    ":components_vector_icons",
+     "//base",
+     "//testing/gtest",
+     "//ui/gfx",
+--- a/content/browser/BUILD.gn
++++ b/content/browser/BUILD.gn
+@@ -223,7 +223,6 @@
+     "//content/browser/content_index:content_index_proto",
+     "//content/browser/cookie_store:cookie_store_proto",
+     "//content/browser/devtools:devtools_background_services_proto",
+-    "//content/browser/devtools:protocol_sources",
+     "//content/browser/download:proto",
+     "//content/browser/file_system_access:proto",
+     "//content/browser/indexed_db:internals_mojo_bindings",
+@@ -402,6 +401,7 @@
+     "//base",
+     "//components/memory_pressure",
+     "//components/vrp_flags:buildflags",
++    "//content/browser/devtools:protocol_sources",
+     "//content/browser/indexed_db",
+     "//ipc",
+     "//media/mojo/mojom:remoting",
+--- a/content/shell/BUILD.gn
++++ b/content/shell/BUILD.gn
+@@ -312,6 +312,7 @@
+     ":android_shell_descriptors",
+ 
+     # content_shell_lib also exposes all public content APIs.
++    ":protocol_sources",
+     "//content/public/app",
+     "//content/public/browser",
+     "//content/public/child",
+@@ -323,7 +324,6 @@
+   ]
+   deps = [
+     ":content_browsertests_mojom",
+-    ":protocol_sources",
+     ":resources",
+     ":rust_test_mojom",
+     ":rust_test_mojom_js",
+--- a/gpu/config/BUILD.gn
++++ b/gpu/config/BUILD.gn
+@@ -131,6 +131,7 @@
+   defines = [ "GPU_CONFIG_IMPLEMENTATION" ]
+ 
+   public_deps = [
++    ":process_json",
+     "//components/crash/core/common:crash_key",
+     "//third_party/dawn/include/dawn:cpp_headers",
+   ]
+@@ -140,7 +141,6 @@
+   }
+ 
+   deps = [
+-    ":process_json",
+     "//base",
+     "//build:branding_buildflags",
+     "//build:chromecast_buildflags",
+--- a/headless/BUILD.gn
++++ b/headless/BUILD.gn
+@@ -203,8 +203,8 @@
+ }
+ 
+ static_library("backend_cdp_bindings") {
++  public_deps = [ ":protocol_sources" ]
+   deps = [
+-    ":protocol_sources",
+     "//base",
+     "//third_party/inspector_protocol:crdtp",
+   ]
+--- a/services/metrics/public/cpp/BUILD.gn
++++ b/services/metrics/public/cpp/BUILD.gn
+@@ -108,9 +108,8 @@
+ 
+ static_library("ukm_builders") {
+   sources = get_target_outputs(":gen_ukm_builders")
+-
++  public_deps = [ ":gen_ukm_builders" ]
+   deps = [
+-    ":gen_ukm_builders",
+     ":metrics_cpp",
+     "//base",
+   ]
+--- a/third_party/blink/renderer/bindings/core/v8/BUILD.gn
++++ b/third_party/blink/renderer/bindings/core/v8/BUILD.gn
+@@ -22,7 +22,19 @@
+             generated_observable_array_sources_in_core +
+             generated_sync_iterator_sources_in_core +
+             generated_typedef_sources_in_core + generated_union_sources_in_core
+-
++  public_deps = [
++    "//third_party/blink/renderer/bindings:generate_bindings_async_iterator",
++    "//third_party/blink/renderer/bindings:generate_bindings_callback_function",
++    "//third_party/blink/renderer/bindings:generate_bindings_callback_interface",
++    "//third_party/blink/renderer/bindings:generate_bindings_dictionary",
++    "//third_party/blink/renderer/bindings:generate_bindings_enumeration",
++    "//third_party/blink/renderer/bindings:generate_bindings_interface",
++    "//third_party/blink/renderer/bindings:generate_bindings_namespace",
++    "//third_party/blink/renderer/bindings:generate_bindings_observable_array",
++    "//third_party/blink/renderer/bindings:generate_bindings_sync_iterator",
++    "//third_party/blink/renderer/bindings:generate_bindings_typedef",
++    "//third_party/blink/renderer/bindings:generate_bindings_union",
++  ]
+   deps = [
+     ":generated",
+     "//third_party/blink/renderer/platform",
+@@ -46,7 +58,13 @@
+             generated_enumeration_sources_for_testing_in_core +
+             generated_interface_sources_for_testing_in_core +
+             generated_union_sources_for_testing_in_core
+-
++  public_deps = [
++    "//third_party/blink/renderer/bindings:generate_bindings_callback_function",
++    "//third_party/blink/renderer/bindings:generate_bindings_dictionary",
++    "//third_party/blink/renderer/bindings:generate_bindings_enumeration",
++    "//third_party/blink/renderer/bindings:generate_bindings_interface",
++    "//third_party/blink/renderer/bindings:generate_bindings_union",
++  ]
+   deps = [
+     ":generated",
+     "//third_party/blink/renderer/core",
+--- a/third_party/blink/renderer/bindings/modules/v8/BUILD.gn
++++ b/third_party/blink/renderer/bindings/modules/v8/BUILD.gn
+@@ -26,7 +26,19 @@
+       generated_observable_array_sources_in_modules +
+       generated_sync_iterator_sources_in_modules +
+       generated_typedef_sources_in_modules + generated_union_sources_in_modules
+-
++  public_deps = [
++    "//third_party/blink/renderer/bindings:generate_bindings_async_iterator",
++    "//third_party/blink/renderer/bindings:generate_bindings_callback_function",
++    "//third_party/blink/renderer/bindings:generate_bindings_callback_interface",
++    "//third_party/blink/renderer/bindings:generate_bindings_dictionary",
++    "//third_party/blink/renderer/bindings:generate_bindings_enumeration",
++    "//third_party/blink/renderer/bindings:generate_bindings_interface",
++    "//third_party/blink/renderer/bindings:generate_bindings_namespace",
++    "//third_party/blink/renderer/bindings:generate_bindings_observable_array",
++    "//third_party/blink/renderer/bindings:generate_bindings_sync_iterator",
++    "//third_party/blink/renderer/bindings:generate_bindings_typedef",
++    "//third_party/blink/renderer/bindings:generate_bindings_union",
++  ]
+   deps = [
+     ":generated",
+     "//third_party/blink/renderer/platform",
+@@ -49,7 +61,11 @@
+             generated_enumeration_sources_for_testing_in_modules +
+             generated_interface_sources_for_testing_in_modules +
+             generated_interface_extra_sources_for_testing_in_modules
+-
++  public_deps = [
++    "//third_party/blink/renderer/bindings:generate_bindings_dictionary",
++    "//third_party/blink/renderer/bindings:generate_bindings_enumeration",
++    "//third_party/blink/renderer/bindings:generate_bindings_interface",
++  ]
+   deps = [
+     ":generated",
+     "//third_party/blink/renderer/core",
+--- a/third_party/blink/renderer/core/BUILD.gn
++++ b/third_party/blink/renderer/core/BUILD.gn
+@@ -687,7 +687,10 @@
+     "timing/internals_profiler.h",
+   ]
+ 
+-  public_deps = [ "//testing/gmock" ]
++  public_deps = [
++    ":generated_testing_idls_settings",
++    "//testing/gmock",
++  ]
+ }
+ 
+ if (is_ios) {
+--- a/third_party/blink/renderer/core/inspector/BUILD.gn
++++ b/third_party/blink/renderer/core/inspector/BUILD.gn
+@@ -118,7 +118,6 @@
+   }
+ 
+   deps = [
+-    ":protocol_sources",
+     "//skia",
+     "//third_party/blink/renderer/core:all_generators",
+     "//third_party/blink/renderer/core/probe:generated",
+@@ -128,6 +127,7 @@
+   ]
+ 
+   public_deps = [
++    ":protocol_sources",
+     "//third_party/inspector_protocol:crdtp",
+     "//v8:v8_internal_headers",
+   ]
+--- a/third_party/blink/renderer/modules/BUILD.gn
++++ b/third_party/blink/renderer/modules/BUILD.gn
+@@ -399,6 +399,11 @@
+   foreach(current, targets_generating_sources) {
+     sources += get_target_outputs(current)
+   }
++  public_deps = [
++    ":make_modules_generated_event_names",
++    ":make_modules_generated_event_target_names",
++    ":make_modules_generated_indexed_db_names",
++  ]
+ }
+ 
+ source_set("unit_tests") {
+--- a/third_party/blink/renderer/platform/loader/BUILD.gn
++++ b/third_party/blink/renderer/platform/loader/BUILD.gn
+@@ -204,8 +204,6 @@
+       get_target_outputs(":make_platform_loader_generated_delivery_type_names")
+ 
+   deps = [
+-    ":make_platform_loader_generated_delivery_type_names",
+-    ":make_platform_loader_generated_fetch_initiator_type_names",
+     "//components/link_header_util",
+     "//components/persistent_cache",
+     "//components/variations/net",
+@@ -223,6 +221,8 @@
+     "//third_party/blink/renderer/platform/scheduler",
+   ]
+   public_deps = [
++    ":make_platform_loader_generated_delivery_type_names",
++    ":make_platform_loader_generated_fetch_initiator_type_names",
+     "//third_party/blink/public/mojom:mojom_platform_headers",
+     "//third_party/blink/renderer/platform/heap",
+   ]
+--- a/third_party/blink/renderer/platform/network/BUILD.gn
++++ b/third_party/blink/renderer/platform/network/BUILD.gn
+@@ -65,7 +65,7 @@
+   ]
+ 
+   sources += get_target_outputs(":http_names")
+-
++  public_deps = [ ":http_names" ]
+   deps = [
+     "//media",
+     "//services/metrics/public/cpp:ukm_builders",
+--- a/third_party/dawn/src/dawn/native/BUILD.gn
++++ b/third_party/dawn/src/dawn/native/BUILD.gn
+@@ -192,7 +192,6 @@
+ source_set("sources") {
+   deps = [
+     ":headers",
+-    ":utils_gen",
+     "${dawn_root}/src/dawn/common",
+     "${dawn_root}/src/dawn/utils:system_utils",
+     "${dawn_root}/src/tint/api",
+@@ -219,6 +218,7 @@
+   # FooBackend.cpp need to be public deps so they are propagated to the
+   # dawn native target
+   public_deps = [
++    ":utils_gen",
+     "${dawn_abseil_dir}:absl",
+     "${dawn_root}/src/dawn/partition_alloc:raw_ptr",
+     "${dawn_root}/src/dawn/platform",
+--- a/third_party/dawn/src/dawn/tests/BUILD.gn
++++ b/third_party/dawn/src/dawn/tests/BUILD.gn
+@@ -232,8 +232,8 @@
+ }
+ 
+ dawn_test("dawn_unittests") {
++  public_deps = [ ":mock_webgpu_gen" ]
+   deps = [
+-    ":mock_webgpu_gen",
+     ":native_mocks_sources",
+     ":nocompile_sources",
+     ":partition_alloc_support",
+--- a/third_party/dawn/src/dawn/utils/BUILD.gn
++++ b/third_party/dawn/src/dawn/utils/BUILD.gn
+@@ -69,11 +69,11 @@
+   ]
+ 
+   public_deps = [
++    ":dawn_utils_gen",
+     "${dawn_abseil_dir}:absl",
+     "${dawn_root}/include/dawn:cpp_headers",
+     "${dawn_root}/src/dawn/common",
+   ]
+-  deps = [ ":dawn_utils_gen" ]
+ }
+ 
+ static_library("test_utils") {
+--- a/third_party/dawn/src/dawn/wire/BUILD.gn
++++ b/third_party/dawn/src/dawn/wire/BUILD.gn
+@@ -96,7 +96,6 @@
+ 
+ source_set("common_sources") {
+   deps = [
+-    ":gen",
+     "${dawn_root}/src/dawn/common",
+     "${dawn_root}/src/tint/lang/wgsl",
+   ]
+@@ -125,6 +124,7 @@
+   ]
+ 
+   public_deps = [
++    ":gen",
+     ":headers",
+     "${dawn_abseil_dir}:absl",
+     "${dawn_root}/src/dawn/partition_alloc:raw_ptr",
+@@ -133,7 +133,6 @@
+ 
+ source_set("client_sources") {
+   deps = [
+-    ":gen",
+     "${dawn_root}/src/dawn/common",
+     "${dawn_root}/src/tint/lang/wgsl",
+   ]
+@@ -179,6 +178,7 @@
+ 
+   public_deps = [
+     ":common_sources",
++    ":gen",
+     ":headers",
+     "${dawn_abseil_dir}:absl",
+     "${dawn_root}/src/dawn/partition_alloc:raw_ptr",
+@@ -187,7 +187,6 @@
+ 
+ source_set("server_sources") {
+   deps = [
+-    ":gen",
+     "${dawn_root}/src/dawn/common",
+     "${dawn_root}/src/tint/lang/wgsl",
+   ]
+@@ -215,6 +214,7 @@
+ 
+   public_deps = [
+     ":common_sources",
++    ":gen",
+     ":headers",
+     "${dawn_abseil_dir}:absl",
+     "${dawn_root}/src/dawn/partition_alloc:raw_ptr",
+--- a/third_party/dawn/src/tint/lang/core/BUILD.gn
++++ b/third_party/dawn/src/tint/lang/core/BUILD.gn
+@@ -58,9 +58,9 @@
+     "unary_op.cc",
+     "unary_op.h",
+   ]
++  public_deps = [ "${tint_src_dir}:generate_sources" ]
+   deps = [
+     "${dawn_root}/src/utils",
+-    "${tint_src_dir}:generate_sources",
+     "${tint_src_dir}/api/common",
+     "${tint_src_dir}/utils",
+     "${tint_src_dir}/utils/containers",
+@@ -81,7 +81,6 @@
+     ]
+     deps = [
+       "${dawn_root}/src/utils",
+-      "${tint_src_dir}:generate_sources",
+       "${tint_src_dir}:gmock_and_gtest",
+       "${tint_src_dir}/lang/core",
+       "${tint_src_dir}/utils",
+--- a/third_party/dawn/src/tint/lang/core/intrinsic/BUILD.gn
++++ b/third_party/dawn/src/tint/lang/core/intrinsic/BUILD.gn
+@@ -54,9 +54,9 @@
+     "table_data.h",
+     "type_matchers.h",
+   ]
++  public_deps = [ "${tint_src_dir}:generate_sources" ]
+   deps = [
+     "${dawn_root}/src/utils",
+-    "${tint_src_dir}:generate_sources",
+     "${tint_src_dir}/api/common",
+     "${tint_src_dir}/lang/core",
+     "${tint_src_dir}/lang/core/constant",
+--- a/third_party/dawn/src/tint/lang/glsl/BUILD.gn
++++ b/third_party/dawn/src/tint/lang/glsl/BUILD.gn
+@@ -44,9 +44,9 @@
+       "${root_gen_dir}/src/tint/lang/glsl/builtin_fn.cc",
+       "${root_gen_dir}/src/tint/lang/glsl/builtin_fn.h",
+     ]
++    public_deps = [ "${tint_src_dir}:generate_sources" ]
+     deps = [
+       "${dawn_root}/src/utils",
+-      "${tint_src_dir}:generate_sources",
+       "${tint_src_dir}/lang/core",
+       "${tint_src_dir}/lang/core/constant",
+       "${tint_src_dir}/lang/core/intrinsic",
+--- a/third_party/dawn/src/tint/lang/hlsl/BUILD.gn
++++ b/third_party/dawn/src/tint/lang/hlsl/BUILD.gn
+@@ -44,9 +44,9 @@
+       "${root_gen_dir}/src/tint/lang/hlsl/builtin_fn.cc",
+       "${root_gen_dir}/src/tint/lang/hlsl/builtin_fn.h",
+     ]
++    public_deps = [ "${tint_src_dir}:generate_sources" ]
+     deps = [
+       "${dawn_root}/src/utils",
+-      "${tint_src_dir}:generate_sources",
+       "${tint_src_dir}/lang/core",
+       "${tint_src_dir}/lang/core/constant",
+       "${tint_src_dir}/lang/core/intrinsic",
+--- a/third_party/dawn/src/tint/lang/msl/BUILD.gn
++++ b/third_party/dawn/src/tint/lang/msl/BUILD.gn
+@@ -45,9 +45,9 @@
+       "${root_gen_dir}/src/tint/lang/msl/builtin_fn.h",
+       "barrier_type.h",
+     ]
++    public_deps = [ "${tint_src_dir}:generate_sources" ]
+     deps = [
+       "${dawn_root}/src/utils",
+-      "${tint_src_dir}:generate_sources",
+       "${tint_src_dir}/lang/core",
+       "${tint_src_dir}/lang/core/constant",
+       "${tint_src_dir}/lang/core/intrinsic",
+--- a/third_party/dawn/src/tint/lang/spirv/BUILD.gn
++++ b/third_party/dawn/src/tint/lang/spirv/BUILD.gn
+@@ -44,9 +44,9 @@
+       "${root_gen_dir}/src/tint/lang/spirv/builtin_fn.cc",
+       "${root_gen_dir}/src/tint/lang/spirv/builtin_fn.h",
+     ]
++    public_deps = [ "${tint_src_dir}:generate_sources" ]
+     deps = [
+       "${dawn_root}/src/utils",
+-      "${tint_src_dir}:generate_sources",
+       "${tint_src_dir}/lang/core",
+       "${tint_src_dir}/lang/core/constant",
+       "${tint_src_dir}/lang/core/intrinsic",
+--- a/third_party/dawn/src/tint/lang/wgsl/BUILD.gn
++++ b/third_party/dawn/src/tint/lang/wgsl/BUILD.gn
+@@ -53,9 +53,9 @@
+       "reserved_words.cc",
+       "reserved_words.h",
+     ]
++    public_deps = [ "${tint_src_dir}:generate_sources" ]
+     deps = [
+       "${dawn_root}/src/utils",
+-      "${tint_src_dir}:generate_sources",
+       "${tint_src_dir}/lang/core",
+       "${tint_src_dir}/utils",
+       "${tint_src_dir}/utils/containers",
+--- a/third_party/dawn/src/tint/lang/wgsl/intrinsic/BUILD.gn
++++ b/third_party/dawn/src/tint/lang/wgsl/intrinsic/BUILD.gn
+@@ -51,9 +51,9 @@
+       "dialect.h",
+       "type_matchers.h",
+     ]
++    public_deps = [ "${tint_src_dir}:generate_sources" ]
+     deps = [
+       "${dawn_root}/src/utils",
+-      "${tint_src_dir}:generate_sources",
+       "${tint_src_dir}/api/common",
+       "${tint_src_dir}/lang/core",
+       "${tint_src_dir}/lang/core/constant",
+--- a/third_party/wayland/wayland_protocol.gni
++++ b/third_party/wayland/wayland_protocol.gni
+@@ -122,10 +122,8 @@
+   source_set(source_set_name) {
+     sources = get_target_outputs(":$action_name")
+ 
+-    deps = [
+-      ":$action_name",
+-      "//third_party/wayland:wayland_util",
+-    ]
++    public_deps = [ ":$action_name" ]
++    deps = [ "//third_party/wayland:wayland_util" ]
+ 
+     configs -= [ "//build/config/compiler:chromium_code" ]
+     configs += [ "//build/config/compiler:no_chromium_code" ]
+--- a/third_party/webrtc/experiments/BUILD.gn
++++ b/third_party/webrtc/experiments/BUILD.gn
+@@ -22,8 +22,6 @@
+ rtc_library("registered_field_trials") {
+   visibility = [ "*" ]
+   sources = get_target_outputs(":registered_field_trials_header")
+-  deps = [
+-    ":registered_field_trials_header",
+-    "//third_party/abseil-cpp/absl/strings:string_view",
+-  ]
++  public_deps += [ ":registered_field_trials_header" ]
++  deps = [ "//third_party/abseil-cpp/absl/strings:string_view" ]
+ }
+--- a/tools/json_schema_compiler/json_schema_api.gni
++++ b/tools/json_schema_compiler/json_schema_api.gni
+@@ -171,8 +171,11 @@
+ 
+   # Compute the contents of the library/source set.
+   lib_sources = get_target_outputs(":$bundle_generator_schema_name")
+-  lib_deps = [ ":$bundle_generator_schema_name" ]
+-  lib_public_deps = [ "//base" ]
++  lib_deps = []
++  lib_public_deps = [
++    ":$bundle_generator_schema_name",
++    "//base",
++  ]
+   lib_extra_configs = []
+   if (defined(invoker.configs)) {
+     lib_extra_configs += invoker.configs
+@@ -318,7 +321,8 @@
+ 
+   # Compute the contents of the library/source set.
+   lib_sources = get_target_outputs(":$bundle_generator_registration_name")
+-  lib_deps = [ ":$bundle_generator_registration_name" ]
++  lib_deps = []
++  lib_public_deps = [ ":$bundle_generator_registration_name" ]
+   lib_extra_configs = []
+   if (defined(invoker.configs)) {
+     lib_extra_configs += invoker.configs
+@@ -331,7 +335,7 @@
+   static_library(target_name) {
+     sources = lib_sources
+     deps = lib_deps
+-    public_deps = []
++    public_deps = lib_public_deps
+     configs += lib_extra_configs
+     public_configs = [ ":$generated_config_name" ]
+ 
+--- a/tools/json_to_struct/json_to_struct.gni
++++ b/tools/json_to_struct/json_to_struct.gni
+@@ -71,10 +71,8 @@
+ 
+     sources = get_target_outputs(":$action_name")
+ 
+-    deps = [
+-      ":$action_name",
+-      "//base",
+-    ]
++    public_deps = [ ":$action_name" ]
++    deps = [ "//base" ]
+ 
+     if (defined(invoker.deps)) {
+       deps += invoker.deps
+--- a/tools/metrics/private_metrics/gen_private_metrics_builders.gni
++++ b/tools/metrics/private_metrics/gen_private_metrics_builders.gni
+@@ -60,8 +60,8 @@
+   static_library(target_name) {
+     sources = get_target_outputs(":generate_${target_name}")
+ 
++    public_deps = [ ":generate_${target_name}" ]
+     deps = [
+-      ":generate_${target_name}",
+       "//base",
+       "//components/metrics/private_metrics",
+     ]
+--- a/ui/base/BUILD.gn
++++ b/ui/base/BUILD.gn
+@@ -1463,8 +1463,8 @@
+ }
+ 
+ source_set("locales_list") {
+-  deps = [ ":locales_list_gen" ]
+   sources = [ "$root_gen_dir/ui/base/l10n/l10n_util_locales_list.inc" ]
++  public_deps = [ ":locales_list_gen" ]
+ }
+ 
+ buildflag_header("ozone_buildflags") {
+--- a/ui/gfx/x/BUILD.gn
++++ b/ui/gfx/x/BUILD.gn
+@@ -139,10 +139,8 @@
+ 
+ source_set("build_xprotos") {
+   visibility = [ ":x" ]
+-  deps = [
+-    ":gen_xprotos",
+-    "//base",
+-  ]
++  public_deps = [ ":gen_xprotos" ]
++  deps = [ "//base" ]
+   sources = get_target_outputs(":gen_xprotos")
+   configs += [
+     ":build_xprotos_config",
+--- a/ui/message_center/BUILD.gn
++++ b/ui/message_center/BUILD.gn
+@@ -37,12 +37,21 @@
+     "//url",
+   ]
+ 
+-  public_deps = [ "//ui/message_center/public/cpp" ]
++  public_deps = [
++    ":message_center_vector_icons",
++    "//ui/message_center/public/cpp",
++  ]
+ 
+   defines = [ "MESSAGE_CENTER_IMPLEMENTATION" ]
+ 
+   if (enable_message_center) {
+     deps += [
++      # TODO(gn edit: move deps public_deps :message_center_vector_icons): This
++      # would normally be deleted but is conditional. Manual intervention is
++      # required to decide whether it should actually be deleted.
++      # TODO(gn edit: move deps public_deps :message_center_vector_icons): This
++      # would normally be deleted but is conditional. Manual intervention is
++      # required to decide whether it should actually be deleted.
+       ":message_center_vector_icons",
+       "//base:i18n",
+       "//components/url_formatter",
+--- a/ui/touch_selection/vector_icons/BUILD.gn
++++ b/ui/touch_selection/vector_icons/BUILD.gn
+@@ -16,9 +16,8 @@
+ 
+ source_set("vector_icons") {
+   sources = get_target_outputs(":touch_selection_vector_icons")
+-
++  public_deps = [ ":touch_selection_vector_icons" ]
+   deps = [
+-    ":touch_selection_vector_icons",
+     "//base",
+     "//skia",
+     "//ui/gfx",
+--- a/ui/views/window/vector_icons/BUILD.gn
++++ b/ui/views/window/vector_icons/BUILD.gn
+@@ -21,9 +21,8 @@
+ 
+ source_set("vector_icons") {
+   sources = get_target_outputs(":window_control_vector_icons")
+-
++  public_deps = [ ":window_control_vector_icons" ]
+   deps = [
+-    ":window_control_vector_icons",
+     "//base",
+     "//skia",
+     "//ui/gfx",
+--- a/v8/BUILD.gn
++++ b/v8/BUILD.gn
+@@ -3017,7 +3017,6 @@
+ 
+   deps = [
+     ":generate_bytecode_builtins_list",
+-    ":run_torque",
+     ":v8_base_without_compiler",
+     ":v8_internal_headers",
+     ":v8_maybe_ecma402_icu4x",
+@@ -3029,6 +3028,7 @@
+   }
+ 
+   public_deps = [
++    ":run_torque",
+     ":torque_runtime_support",
+     ":v8_abseil",
+     ":v8_maybe_icu",
+@@ -3083,7 +3083,6 @@
+ 
+   deps = [
+     ":generate_bytecode_builtins_list",
+-    ":run_torque",
+     ":v8_internal_headers",
+     ":v8_libbase",
+     ":v8_maybe_ecma402_icu4x",
+@@ -3095,6 +3094,7 @@
+   }
+ 
+   public_deps = [
++    ":run_torque",
+     ":v8_abseil",
+     ":v8_maybe_icu",
+   ]
+--- a/v8/tools/debug_helper/BUILD.gn
++++ b/v8/tools/debug_helper/BUILD.gn
+@@ -90,7 +90,6 @@
+ _debug_helper_deps = [
+   ":gen_heap_constants",
+   "../..:generate_bytecode_builtins_list",
+-  "../..:run_torque",
+   "../..:v8_abseil",
+   "../..:v8_headers",
+   "../..:v8_internal_headers",
+@@ -98,9 +97,10 @@
+   "../..:v8_shared_internal_headers",
+   "../..:v8_tracing",
+ ]
++_debug_helper_public_deps = [ "../..:run_torque" ]
+ if (v8_use_metagen) {
+   _debug_helper_sources += [ "$target_gen_dir/../../metagen/instance-types.h" ]
+-  _debug_helper_deps += [ "../..:run_metagen" ]
++  _debug_helper_public_deps += [ "../..:run_metagen" ]
+ }
+ if (v8_enable_temporal_support) {
+   _debug_helper_deps += [ "//third_party/rust/temporal_capi" ]
+@@ -119,6 +119,7 @@
+   public = [ "debug-helper.h" ]
+   sources = _debug_helper_sources
+   deps = _debug_helper_deps
++  public_deps = _debug_helper_public_deps
+ 
+   configs = [ ":internal_config" ] + _debug_helper_extra_configs
+   remove_configs = _debug_helper_remove_configs
+@@ -150,6 +151,7 @@
+   output_name = "v8_debug_helper"
+   sources = _debug_helper_sources
+   deps = _debug_helper_deps
++  public_deps = _debug_helper_public_deps
+ 
+   configs = [ ":shared_config" ] + _debug_helper_extra_configs
+   remove_configs = _debug_helper_remove_configs

@@ -1,6 +1,6 @@
 {
   "name": "packagekit",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "release": 4,
   "deps": [
     "bash-completion"
@@ -46,7 +46,7 @@
     "bash-completion"
   ],
   "sources": [
-    "https://github.com/PackageKit/PackageKit/archive/refs/tags/v1.4.0.tar.gz"
+    "https://github.com/PackageKit/PackageKit/archive/refs/tags/v1.4.1.tar.gz"
   ],
   "work_sources": []
 }

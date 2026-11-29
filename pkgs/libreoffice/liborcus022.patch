@@ -1,0 +1,379 @@
+--- a/sc/source/filter/inc/orcusinterface.hxx
++++ b/sc/source/filter/inc/orcusinterface.hxx
+@@ -28,6 +28,7 @@
+ #include <editeng/borderline.hxx>
+ 
+ #include <orcus/spreadsheet/import_interface_styles.hpp>
++#include <orcus/spreadsheet/import_interface_cond_format.hpp>
+ #include <orcus/spreadsheet/import_interface_underline.hpp>
+ #include <orcus/spreadsheet/import_interface_strikethrough.hpp>
+ 
+@@ -178,72 +179,24 @@
+     virtual size_t commit_segments() override;
+ };
+ 
+-class ScOrcusConditionalFormat : public orcus::spreadsheet::iface::import_conditional_format
++class ScOrcusConditionalFormat : public orcus::spreadsheet::iface::import_cond_format
+ {
+ public:
+     ScOrcusConditionalFormat(SCTAB nTab, ScDocument& rDoc);
+     virtual ~ScOrcusConditionalFormat() override;
+ 
+-    virtual void set_color(orcus::spreadsheet::color_elem_t alpha,
+-                           orcus::spreadsheet::color_elem_t red,
+-                           orcus::spreadsheet::color_elem_t green,
+-                           orcus::spreadsheet::color_elem_t blue) override;
+-
+-    virtual void set_formula(std::string_view formula) override;
+-
+-    virtual void set_condition_type(orcus::spreadsheet::condition_type_t type) override;
+-
+-    virtual void set_date(orcus::spreadsheet::condition_date_t date) override;
+-
+-    virtual void commit_condition() override;
+-
+-    virtual void set_icon_name(std::string_view name) override;
+-
+-    virtual void set_databar_gradient(bool gradient) override;
+-
+-    virtual void set_databar_axis(orcus::spreadsheet::databar_axis_t axis) override;
+-
+-    virtual void set_databar_color_positive(orcus::spreadsheet::color_elem_t alpha,
+-                                            orcus::spreadsheet::color_elem_t red,
+-                                            orcus::spreadsheet::color_elem_t green,
+-                                            orcus::spreadsheet::color_elem_t blue) override;
+-
+-    virtual void set_databar_color_negative(orcus::spreadsheet::color_elem_t alpha,
+-                                            orcus::spreadsheet::color_elem_t red,
+-                                            orcus::spreadsheet::color_elem_t green,
+-                                            orcus::spreadsheet::color_elem_t blue) override;
+-
+-    virtual void set_min_databar_length(double length) override;
+-
+-    virtual void set_max_databar_length(double length) override;
+-
+-    virtual void set_show_value(bool show) override;
+-
+-    virtual void set_iconset_reverse(bool reverse) override;
+-
+-    virtual void set_xf_id(size_t xf) override;
+-
+-    virtual void set_operator(orcus::spreadsheet::condition_operator_t condition_type) override;
+-
+-    virtual void set_type(orcus::spreadsheet::conditional_format_t type) override;
+-
+-    virtual void commit_entry() override;
+-
+-    virtual void set_range(std::string_view range) override;
+-
+-    virtual void set_range(orcus::spreadsheet::row_t row_start, orcus::spreadsheet::col_t col_start,
+-                           orcus::spreadsheet::row_t row_end,
+-                           orcus::spreadsheet::col_t col_end) override;
+-
+-    virtual void commit_format() override;
++    virtual void append_range(const orcus::spreadsheet::range_t& range) override;
++    virtual orcus::spreadsheet::iface::import_cond_format_condition* start_condition() override;
++    virtual orcus::spreadsheet::iface::import_cond_format_date* start_date() override;
++    virtual orcus::spreadsheet::iface::import_cond_format_colorscale* start_colorscale() override;
++    virtual orcus::spreadsheet::iface::import_cond_format_databar* start_databar() override;
++    virtual orcus::spreadsheet::iface::import_cond_format_iconset* start_iconset() override;
++    virtual void commit() override;
+ 
+ private:
+     SCTAB mnTab;
+     ScDocument& mrDoc;
+-
+     std::unique_ptr<ScConditionalFormat> mpCurrentFormat;
+-
+-    ScFormatEntry::Type meEntryType;
+ };
+ 
+ class ScOrcusSheetProperties : public orcus::spreadsheet::iface::import_sheet_properties
+@@ -375,7 +328,7 @@
+                  ScOrcusFactory& rFactory);
+ 
+     virtual orcus::spreadsheet::iface::import_sheet_properties* get_sheet_properties() override;
+-    virtual orcus::spreadsheet::iface::import_conditional_format* get_conditional_format() override;
++    virtual orcus::spreadsheet::iface::import_cond_format* start_cond_format() override;
+     virtual orcus::spreadsheet::iface::import_named_expression* get_named_expression() override;
+     virtual orcus::spreadsheet::iface::import_formula* get_formula() override;
+     virtual orcus::spreadsheet::iface::import_array_formula* get_array_formula() override;
+--- a/sc/source/filter/orcus/interface.cxx
++++ b/sc/source/filter/orcus/interface.cxx
+@@ -751,155 +751,127 @@
+                          range.last.row);
+ }
+ 
+-ScOrcusConditionalFormat::ScOrcusConditionalFormat(SCTAB nTab, ScDocument& rDoc)
+-    : mnTab(nTab)
+-    , mrDoc(rDoc)
+-    , mpCurrentFormat(new ScConditionalFormat(0, mrDoc))
+-    , meEntryType(ScFormatEntry::Type::Condition)
+-{
+-}
+-
+-ScOrcusConditionalFormat::~ScOrcusConditionalFormat() {}
+-
+-void ScOrcusConditionalFormat::set_color(os::color_elem_t /*alpha*/, os::color_elem_t /*red*/,
+-                                         os::color_elem_t /*green*/, os::color_elem_t /*blue*/)
+-{
+-    SAL_INFO("sc.orcus.condformat", "set_color");
+-}
+-
+-void ScOrcusConditionalFormat::set_condition_type(os::condition_type_t /*type*/)
+-{
+-    assert(meEntryType == ScFormatEntry::Type::Condition);
+-    SAL_INFO("sc.orcus.condformat", "set_condition_type");
+-}
++namespace {
+ 
+-void ScOrcusConditionalFormat::set_formula(std::string_view /*formula*/)
++class ScOrcusCondFormatValue : public os::iface::import_cond_format_value
+ {
+-    SAL_INFO("sc.orcus.condformat", "set_formula");
+-}
+-
+-void ScOrcusConditionalFormat::set_date(os::condition_date_t /*date*/)
+-{
+-    assert(meEntryType == ScFormatEntry::Type::Date);
+-    SAL_INFO("sc.orcus.condformat", "set_date");
+-}
+-
+-void ScOrcusConditionalFormat::commit_condition()
+-{
+-    SAL_INFO("sc.orcus.condformat", "commit_condition");
+-}
++public:
++    void set_formula(std::string_view) override {}
++    void set_type(os::cond_format_value_type_t) override {}
++    void set_color(os::color_elem_t, os::color_elem_t, os::color_elem_t, os::color_elem_t) override {}
++    void commit() override {}
++};
++
++class ScOrcusCondFormatCondition : public os::iface::import_cond_format_condition
++{
++public:
++    void set_operator(os::cond_format_operator_t) override {}
++    void set_dxf_id(std::size_t) override {}
++    void set_rank(std::string_view) override {}
++    void set_text(std::string_view) override {}
++    void set_std_dev(std::string_view) override {}
++    os::iface::import_cond_format_value* start_value() override { return &maValue; }
++    void commit() override {}
++private:
++    ScOrcusCondFormatValue maValue;
++};
++
++class ScOrcusCondFormatDate : public os::iface::import_cond_format_date
++{
++public:
++    void set_period(os::cond_format_date_t) override {}
++    void set_dxf_id(std::size_t) override {}
++    void commit() override {}
++};
++
++class ScOrcusCondFormatColorScale : public os::iface::import_cond_format_colorscale
++{
++public:
++    os::iface::import_cond_format_value* start_value() override { return &maValue; }
++    void commit() override {}
++private:
++    ScOrcusCondFormatValue maValue;
++};
++
++class ScOrcusCondFormatDataBar : public os::iface::import_cond_format_databar
++{
++public:
++    void set_show_value(bool) override {}
++    void set_gradient(bool) override {}
++    void set_axis(os::databar_axis_t) override {}
++    void set_color_positive(os::color_elem_t, os::color_elem_t, os::color_elem_t, os::color_elem_t) override {}
++    void set_color_negative(os::color_elem_t, os::color_elem_t, os::color_elem_t, os::color_elem_t) override {}
++    void set_min_length(double) override {}
++    void set_max_length(double) override {}
++    os::iface::import_cond_format_value* start_value() override { return &maValue; }
++    void commit() override {}
++private:
++    ScOrcusCondFormatValue maValue;
++};
++
++class ScOrcusCondFormatIconSet : public os::iface::import_cond_format_iconset
++{
++public:
++    void set_show_value(bool) override {}
++    void set_icon_set(os::icon_set_t) override {}
++    void set_reverse(bool) override {}
++    os::iface::import_cond_format_value* start_value() override { return &maValue; }
++    void commit() override {}
++private:
++    ScOrcusCondFormatValue maValue;
++};
+ 
+-void ScOrcusConditionalFormat::set_icon_name(std::string_view /*name*/)
+-{
+-    assert(meEntryType == ScFormatEntry::Type::Iconset);
+-    SAL_INFO("sc.orcus.condformat", "set_icon_name");
+-}
+-
+-void ScOrcusConditionalFormat::set_databar_gradient(bool /*gradient*/)
+-{
+-    assert(meEntryType == ScFormatEntry::Type::Databar);
+-    SAL_INFO("sc.orcus.condformat", "set_databar_gradient");
+-}
+-
+-void ScOrcusConditionalFormat::set_databar_axis(os::databar_axis_t /*axis*/)
+-{
+-    assert(meEntryType == ScFormatEntry::Type::Databar);
+-    SAL_INFO("sc.orcus.condformat", "set_databar_axis");
+ }
+ 
+-void ScOrcusConditionalFormat::set_databar_color_positive(os::color_elem_t /*alpha*/,
+-                                                          os::color_elem_t /*red*/,
+-                                                          os::color_elem_t /*green*/,
+-                                                          os::color_elem_t /*blue*/)
+-{
+-    assert(meEntryType == ScFormatEntry::Type::Databar);
+-    SAL_INFO("sc.orcus.condformat", "set_databar_color_positive");
+-}
+-
+-void ScOrcusConditionalFormat::set_databar_color_negative(os::color_elem_t /*alpha*/,
+-                                                          os::color_elem_t /*red*/,
+-                                                          os::color_elem_t /*green*/,
+-                                                          os::color_elem_t /*blue*/)
+-{
+-    assert(meEntryType == ScFormatEntry::Type::Databar);
+-    SAL_INFO("sc.orcus.condformat", "set_databar_color_negative");
+-}
+-
+-void ScOrcusConditionalFormat::set_min_databar_length(double /*length*/)
+-{
+-    assert(meEntryType == ScFormatEntry::Type::Databar);
+-    SAL_INFO("sc.orcus.condformat", "set_min_databar_length");
+-}
+-
+-void ScOrcusConditionalFormat::set_max_databar_length(double /*length*/)
++ScOrcusConditionalFormat::ScOrcusConditionalFormat(SCTAB nTab, ScDocument& rDoc)
++    : mnTab(nTab)
++    , mrDoc(rDoc)
++    , mpCurrentFormat(new ScConditionalFormat(0, mrDoc))
+ {
+-    assert(meEntryType == ScFormatEntry::Type::Databar);
+-    SAL_INFO("sc.orcus.condformat", "set_max_databar_length");
+ }
+ 
+-void ScOrcusConditionalFormat::set_show_value(bool /*show*/)
+-{
+-    SAL_INFO("sc.orcus.condformat", "set_show_value");
+-}
++ScOrcusConditionalFormat::~ScOrcusConditionalFormat() {}
+ 
+-void ScOrcusConditionalFormat::set_iconset_reverse(bool /*reverse*/)
++void ScOrcusConditionalFormat::append_range(const orcus::spreadsheet::range_t& range)
+ {
+-    assert(meEntryType == ScFormatEntry::Type::Iconset);
+-    SAL_INFO("sc.orcus.condformat", "set_iconset_reverse");
++    ScRange aRange(range.first.column, range.first.row, mnTab, range.last.column, range.last.row,
++                   mnTab);
++    mpCurrentFormat->SetRange(aRange);
+ }
+ 
+-void ScOrcusConditionalFormat::set_xf_id(size_t /*xf*/)
++os::iface::import_cond_format_condition* ScOrcusConditionalFormat::start_condition()
+ {
+-    SAL_INFO("sc.orcus.condformat", "set_xf_id");
++    static ScOrcusCondFormatCondition aCondition;
++    return &aCondition;
+ }
+ 
+-void ScOrcusConditionalFormat::set_operator(os::condition_operator_t /*condition_type*/)
++os::iface::import_cond_format_date* ScOrcusConditionalFormat::start_date()
+ {
+-    SAL_INFO("sc.orcus.condformat", "set_operator");
++    static ScOrcusCondFormatDate aDate;
++    return &aDate;
+ }
+ 
+-void ScOrcusConditionalFormat::set_type(os::conditional_format_t type)
++os::iface::import_cond_format_colorscale* ScOrcusConditionalFormat::start_colorscale()
+ {
+-    switch (type)
+-    {
+-        case os::conditional_format_t::condition:
+-        case os::conditional_format_t::formula:
+-            meEntryType = ScFormatEntry::Type::Condition;
+-            // mpCurrentEntry.reset(new ScCondFormatEntry());
+-            break;
+-        case os::conditional_format_t::date:
+-            break;
+-        case os::conditional_format_t::colorscale:
+-            break;
+-        case os::conditional_format_t::databar:
+-            break;
+-        case os::conditional_format_t::iconset:
+-            break;
+-        default:
+-            SAL_INFO("sc.orcus.condformat", "unknown conditional_format_t value");
+-            break;
+-    }
+-    SAL_INFO("sc.orcus.condformat", "set_type");
++    static ScOrcusCondFormatColorScale aColorScale;
++    return &aColorScale;
+ }
+ 
+-void ScOrcusConditionalFormat::commit_entry() { SAL_INFO("sc.orcus.condformat", "commit_entry"); }
+-
+-void ScOrcusConditionalFormat::set_range(std::string_view /*range*/)
++os::iface::import_cond_format_databar* ScOrcusConditionalFormat::start_databar()
+ {
+-    SAL_INFO("sc.orcus.condformat", "set_range");
++    static ScOrcusCondFormatDataBar aDataBar;
++    return &aDataBar;
+ }
+ 
+-void ScOrcusConditionalFormat::set_range(os::row_t row_start, os::col_t col_start,
+-                                         os::row_t row_end, os::col_t col_end)
++os::iface::import_cond_format_iconset* ScOrcusConditionalFormat::start_iconset()
+ {
+-    SAL_INFO("sc.orcus.condformat", "set_range");
+-    ScRange aRange(col_start, row_start, mnTab, col_end, row_end, mnTab);
+-    mpCurrentFormat->SetRange(aRange);
++    static ScOrcusCondFormatIconSet aIconSet;
++    return &aIconSet;
+ }
+ 
+-void ScOrcusConditionalFormat::commit_format()
++void ScOrcusConditionalFormat::commit()
+ {
+-    SAL_INFO("sc.orcus.condformat", "commit_format");
++    SAL_INFO("sc.orcus.condformat", "commit");
+     mpCurrentFormat.reset(new ScConditionalFormat(0, mrDoc));
+ }
+ 
+@@ -1119,7 +1091,7 @@
+ 
+ os::iface::import_sheet_properties* ScOrcusSheet::get_sheet_properties() { return &maProperties; }
+ 
+-os::iface::import_conditional_format* ScOrcusSheet::get_conditional_format()
++os::iface::import_cond_format* ScOrcusSheet::start_cond_format()
+ {
+     return &maConditionalFormat;
+ }
+--- a/sc/source/filter/orcus/utils.cxx
++++ b/sc/source/filter/orcus/utils.cxx
+@@ -6,6 +6,7 @@
+  */
+ 
+ #include <orcus_utils.hxx>
++#include <filesystem>
+ #include <osl/thread.hxx>
+ #include <tools/stream.hxx>
+ 
+@@ -14,7 +15,7 @@
+ #ifdef _WIN32
+     return orcus::file_content(rPath);
+ #else
+-    return orcus::file_content(OUStringToOString(rPath, osl_getThreadTextEncoding()));
++    return orcus::file_content(std::filesystem::path(OUStringToOString(rPath, osl_getThreadTextEncoding()).getStr()));
+ #endif
+ }
+ 

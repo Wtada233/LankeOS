@@ -1,6 +1,6 @@
 {
   "name": "kf-kirigami",
-  "version": "6.31.0",
+  "version": "6.32.0",
   "release": 8,
   "deps": [
     "kf-kitemmodels"
@@ -41,8 +41,6 @@
     "libKirigamiLayoutsPrivate.so.6",
     "libKirigamiPlatform.so",
     "libKirigamiPlatform.so.6",
-    "libKirigamiPolyfill.so",
-    "libKirigamiPolyfill.so.6",
     "libKirigamiPrimitives.so",
     "libKirigamiPrimitives.so.6",
     "libKirigamiPrivate.so",
@@ -63,7 +61,7 @@
     "qt6-tools"
   ],
   "sources": [
-    "https://download.kde.org/stable/frameworks/6.31/kirigami-6.31.0.tar.xz"
+    "https://download.kde.org/stable/frameworks/6.32/kirigami-6.32.0.tar.xz"
   ],
   "work_sources": []
 }

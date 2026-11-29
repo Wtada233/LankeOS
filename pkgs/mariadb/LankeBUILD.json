@@ -1,6 +1,6 @@
 {
   "name": "mariadb",
-  "version": "13.0.2",
+  "version": "13.1.2",
   "release": 4,
   "deps": [
     "jemalloc"
@@ -8,19 +8,18 @@
   "needed_so": [
     "ld-linux-x86-64.so.2@GLIBC_2.3",
     "libJudy.so.1",
-    "libatomic.so.1@LIBATOMIC_1.0",
     "libbz2.so.1.0",
-    "libc.so.6@{GLIBC_2.10,GLIBC_2.11,GLIBC_2.14,GLIBC_2.15,GLIBC_2.16,GLIBC_2.17,GLIBC_2.2.5,GLIBC_2.25,GLIBC_2.28,GLIBC_2.3,GLIBC_2.3.2,GLIBC_2.3.4,GLIBC_2.30,GLIBC_2.32,GLIBC_2.33,GLIBC_2.34,GLIBC_2.38,GLIBC_2.4,GLIBC_2.6,GLIBC_2.7,GLIBC_2.8,GLIBC_ABI_DT_RELR}",
+    "libc.so.6@{GLIBC_2.10,GLIBC_2.11,GLIBC_2.14,GLIBC_2.15,GLIBC_2.16,GLIBC_2.17,GLIBC_2.2.5,GLIBC_2.28,GLIBC_2.3,GLIBC_2.3.2,GLIBC_2.3.4,GLIBC_2.30,GLIBC_2.32,GLIBC_2.33,GLIBC_2.34,GLIBC_2.38,GLIBC_2.4,GLIBC_2.6,GLIBC_2.7,GLIBC_2.8,GLIBC_ABI_DT_RELR}",
     "libcrack.so.2",
     "libcrypt.so.2@XCRYPT_2.0",
     "libcrypto.so.4@OPENSSL_4.0.0",
     "libcurl.so.4",
-    "libgcc_s.so.1@{GCC_3.0,GCC_3.4}",
+    "libgcc_s.so.1@GCC_3.0",
     "libgssapi_krb5.so.2@gssapi_krb5_2_MIT",
     "libkrb5.so.3@krb5_3_MIT",
     "liblz4.so.1",
     "liblzma.so.5@XZ_5.0",
-    "libm.so.6@{GLIBC_2.2.5,GLIBC_2.23,GLIBC_2.29,GLIBC_2.38,GLIBC_2.43,GLIBC_2.44}",
+    "libm.so.6@{GLIBC_2.2.5,GLIBC_2.29,GLIBC_2.35,GLIBC_2.38,GLIBC_2.43}",
     "libncursesw.so.6",
     "libodbc.so.2",
     "libpam.so.0@{LIBPAM_1.0,LIBPAM_EXTENSION_1.0}",
@@ -35,12 +34,12 @@
     "libzstd.so.1"
   ],
   "provides_soname": [
-    "libmariadb.so.3@{libmariadb_3,libmariadb_3_3_5,libmariadbclient_18,libmysqlclient_18}",
-    "libmariadb.so@{libmariadb_3,libmariadb_3_3_5,libmariadbclient_18,libmysqlclient_18}",
+    "libmariadb.so.3@{libmariadb_3,libmariadb_3_3_22,libmariadb_3_3_5,libmariadbclient_18,libmysqlclient_18}",
+    "libmariadb.so@{libmariadb_3,libmariadb_3_3_22,libmariadb_3_3_5,libmariadbclient_18,libmysqlclient_18}",
     "libmariadbd.so",
     "libmariadbd.so.19",
-    "libmysqlclient.so@{libmariadb_3,libmariadb_3_3_5,libmariadbclient_18,libmysqlclient_18}",
-    "libmysqlclient_r.so@{libmariadb_3,libmariadb_3_3_5,libmariadbclient_18,libmysqlclient_18}",
+    "libmysqlclient.so@{libmariadb_3,libmariadb_3_3_22,libmariadb_3_3_5,libmariadbclient_18,libmysqlclient_18}",
+    "libmysqlclient_r.so@{libmariadb_3,libmariadb_3_3_22,libmariadb_3_3_5,libmariadbclient_18,libmysqlclient_18}",
     "libmysqld.so"
   ],
   "build_deps": [
@@ -67,7 +66,7 @@
     "zstd"
   ],
   "sources": [
-    "git+https://github.com/MariaDB/server.git@mariadb-13.0.2"
+    "git+https://github.com/MariaDB/server.git@mariadb-13.1.2"
   ],
   "work_sources": []
 }

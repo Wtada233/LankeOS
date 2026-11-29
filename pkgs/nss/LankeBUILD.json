@@ -1,6 +1,6 @@
 {
   "name": "nss",
-  "version": "3.133",
+  "version": "3.134",
   "release": 2,
   "deps": [
     "bash",
@@ -11,8 +11,7 @@
     "libnspr4.so",
     "libplc4.so",
     "libplds4.so",
-    "libsqlite3.so.0",
-    "libz.so.1"
+    "libsqlite3.so.0"
   ],
   "provides_soname": [
     "libfreebl3.so@{NSSRAWHASH_3.12.3,NSSprivate_3.11}",
@@ -33,7 +32,7 @@
     "zlib"
   ],
   "sources": [
-    "https://ftp.mozilla.org/pub/security/nss/releases/NSS_3_133_RTM/src/nss-3.133.tar.gz"
+    "https://ftp.mozilla.org/pub/security/nss/releases/NSS_3_134_RTM/src/nss-3.134.tar.gz"
   ],
   "work_sources": [],
   "no_strip": false

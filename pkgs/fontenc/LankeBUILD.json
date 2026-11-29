@@ -1,6 +1,6 @@
 {
   "name": "fontenc",
-  "version": "1.1.9",
+  "version": "1.1.10",
   "release": 3,
   "deps": [],
   "needed_so": [
@@ -17,7 +17,7 @@
     "zlib"
   ],
   "sources": [
-    "https://xorg.freedesktop.org/archive/individual/lib/libfontenc-1.1.9.tar.xz"
+    "https://xorg.freedesktop.org/archive/individual/lib/libfontenc-1.1.10.tar.xz"
   ],
   "work_sources": [],
   "no_strip": false

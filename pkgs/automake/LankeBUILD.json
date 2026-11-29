@@ -1,6 +1,6 @@
 {
   "name": "automake",
-  "version": "1.19",
+  "version": "1.20",
   "release": 3,
   "deps": [
     "bash",
@@ -15,7 +15,7 @@
     "vala"
   ],
   "sources": [
-    "https://ftp.gnu.org/gnu/automake/automake-1.19.tar.xz"
+    "https://ftp.gnu.org/gnu/automake/automake-1.20.tar.xz"
   ],
   "work_sources": []
 }

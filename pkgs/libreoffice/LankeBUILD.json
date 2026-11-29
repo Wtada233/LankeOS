@@ -1,7 +1,7 @@
 {
   "name": "libreoffice",
   "version": "26.8.2.2",
-  "release": 14,
+  "release": 15,
   "deps": [],
   "needed_so": [
     "ld-linux-x86-64.so.2@GLIBC_2.3",
@@ -82,8 +82,8 @@
     "libnumbertext-1.0.so.0",
     "libodfgen-0.1.so.1",
     "libopenjp2.so.7",
-    "liborcus-0.21.so.0",
-    "liborcus-parser-0.21.so.0",
+    "liborcus-0.22.so.0",
+    "liborcus-parser-0.22.so.0",
     "libpagemaker-0.0.so.0",
     "libpango-1.0.so.0",
     "libpangocairo-1.0.so.0",
@@ -190,7 +190,6 @@
     "llvm",
     "lpsolve",
     "md4c",
-    "mdds",
     "neon",
     "nspr",
     "nss",
@@ -234,7 +233,8 @@
     "raptor",
     "zlib",
     "zstd",
-    "libxcb"
+    "libxcb",
+    "mdds"
   ],
   "sources": [
     "https://download.documentfoundation.org/libreoffice/src/26.8.2/libreoffice-26.8.2.2.tar.xz",

@@ -1,10 +1,10 @@
 {
   "name": "libffi",
-  "version": "3.8.0",
+  "version": "3.8.1",
   "release": 3,
   "deps": [],
   "needed_so": [
-    "libc.so.6@{GLIBC_2.14,GLIBC_2.2.5,GLIBC_2.27,GLIBC_2.3.4,GLIBC_2.38,GLIBC_ABI_DT_RELR}"
+    "libc.so.6@{GLIBC_2.14,GLIBC_2.2.5,GLIBC_2.27,GLIBC_2.3.4,GLIBC_2.33,GLIBC_2.38,GLIBC_ABI_DT_RELR}"
   ],
   "provides_soname": [
     "libffi.so.8@{LIBFFI_BASE_8.0,LIBFFI_BASE_8.1,LIBFFI_CALL_PLAN_8.4,LIBFFI_CALL_PLAN_8.5,LIBFFI_CLOSURE_8.0,LIBFFI_COMPLEX_8.0,LIBFFI_GO_CLOSURE_8.0,LIBFFI_INT128_8.3}",
@@ -15,7 +15,7 @@
     "dejagnu"
   ],
   "sources": [
-    "https://github.com/libffi/libffi/releases/download/v3.8.0/libffi-3.8.0.tar.gz"
+    "https://github.com/libffi/libffi/releases/download/v3.8.1/libffi-3.8.1.tar.gz"
   ],
   "work_sources": []
 }

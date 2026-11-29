@@ -1,6 +1,6 @@
 {
   "name": "embree",
-  "version": "4.4.1",
+  "version": "4.5.0",
   "release": 1,
   "deps": [],
   "needed_so": [
@@ -23,7 +23,7 @@
     "onetbb"
   ],
   "sources": [
-    "https://github.com/embree/embree/archive/v4.4.1/embree-4.4.1.tar.gz"
+    "https://github.com/embree/embree/archive/v4.5.0/embree-4.5.0.tar.gz"
   ],
   "work_sources": []
 }

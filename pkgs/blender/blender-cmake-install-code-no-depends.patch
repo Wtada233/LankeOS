@@ -1,0 +1,10 @@
+--- a/source/creator/CMakeLists.txt
++++ b/source/creator/CMakeLists.txt
+@@ -2293,7 +2293,6 @@
+   )\n\
+ endif()\n\
+ "
+-        DEPENDS blender
+       )
+ 
+       if(WITH_INSTALL_PORTABLE)

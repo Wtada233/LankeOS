@@ -1,6 +1,6 @@
 {
   "name": "kwayland",
-  "version": "6.8.2",
+  "version": "6.8.3",
   "release": 7,
   "deps": [],
   "needed_so": [
@@ -27,7 +27,7 @@
     "wayland-protocols"
   ],
   "sources": [
-    "https://download.kde.org/stable/plasma/6.8.2/kwayland-6.8.2.tar.xz"
+    "https://download.kde.org/stable/plasma/6.8.3/kwayland-6.8.3.tar.xz"
   ],
   "work_sources": []
 }

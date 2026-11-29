@@ -1,6 +1,6 @@
 {
   "name": "simdutf",
-  "version": "9.3.3",
+  "version": "9.4.0",
   "release": 2,
   "deps": [],
   "needed_so": [
@@ -10,14 +10,14 @@
   ],
   "provides_soname": [
     "libsimdutf.so",
-    "libsimdutf.so.37"
+    "libsimdutf.so.38"
   ],
   "build_deps": [
     "base-devel",
     "cmake"
   ],
   "sources": [
-    "https://github.com/simdutf/simdutf/archive/refs/tags/v9.3.3/simdutf-9.3.3.tar.gz"
+    "https://github.com/simdutf/simdutf/archive/refs/tags/v9.4.0/simdutf-9.4.0.tar.gz"
   ],
   "work_sources": []
 }

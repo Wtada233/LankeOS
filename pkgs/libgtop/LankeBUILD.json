@@ -1,6 +1,6 @@
 {
   "name": "libgtop",
-  "version": "2.41.3",
+  "version": "2.41.4",
   "release": 3,
   "deps": [],
   "needed_so": [
@@ -21,7 +21,7 @@
     "libxau"
   ],
   "sources": [
-    "https://download.gnome.org/sources/libgtop/2.41/libgtop-2.41.3.tar.xz"
+    "https://download.gnome.org/sources/libgtop/2.41/libgtop-2.41.4.tar.xz"
   ],
   "work_sources": []
 }

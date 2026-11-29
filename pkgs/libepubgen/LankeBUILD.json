@@ -1,6 +1,6 @@
 {
   "name": "libepubgen",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "release": 2,
   "deps": [],
   "needed_so": [
@@ -8,7 +8,7 @@
     "libgcc_s.so.1@GCC_3.0",
     "libm.so.6@GLIBC_2.2.5",
     "librevenge-0.0.so.0",
-    "libstdc++.so.6@{CXXABI_1.3,CXXABI_1.3.5,CXXABI_1.3.9,GLIBCXX_3.4,GLIBCXX_3.4.18,GLIBCXX_3.4.21,GLIBCXX_3.4.29,GLIBCXX_3.4.30,GLIBCXX_3.4.9}"
+    "libstdc++.so.6@{CXXABI_1.3,CXXABI_1.3.5,GLIBCXX_3.4,GLIBCXX_3.4.18,GLIBCXX_3.4.21,GLIBCXX_3.4.29,GLIBCXX_3.4.30,GLIBCXX_3.4.9}"
   ],
   "provides_soname": [
     "libepubgen-0.1.so",
@@ -22,7 +22,7 @@
     "cppunit"
   ],
   "sources": [
-    "https://sourceforge.net/projects/libepubgen/files/libepubgen-0.1.1/libepubgen-0.1.1.tar.xz"
+    "https://sourceforge.net/projects/libepubgen/files/libepubgen-0.1.2/libepubgen-0.1.2.tar.xz"
   ],
   "work_sources": []
 }

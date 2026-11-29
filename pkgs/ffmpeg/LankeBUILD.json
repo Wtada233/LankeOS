@@ -1,6 +1,6 @@
 {
   "name": "ffmpeg",
-  "version": "9.0.2",
+  "version": "9.1",
   "release": 7,
   "deps": [
     "xwayland"
@@ -15,6 +15,7 @@
     "libbz2.so.1.0",
     "libc.so.6@{GLIBC_2.14,GLIBC_2.17,GLIBC_2.2.5,GLIBC_2.27,GLIBC_2.28,GLIBC_2.3,GLIBC_2.3.2,GLIBC_2.3.4,GLIBC_2.33,GLIBC_2.34,GLIBC_2.6,GLIBC_2.7,GLIBC_ABI_DT_RELR}",
     "libcairo.so.2",
+    "libcurl.so.4",
     "libdrm.so.2",
     "libglib-2.0.so.0",
     "libgobject-2.0.so.0",
@@ -85,10 +86,11 @@
     "xz",
     "zlib",
     "cairo",
-    "glib"
+    "glib",
+    "curl"
   ],
   "sources": [
-    "https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz"
+    "https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz"
   ],
   "work_sources": []
 }

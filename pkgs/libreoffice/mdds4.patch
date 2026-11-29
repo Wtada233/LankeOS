@@ -1,0 +1,843 @@
+--- a/sc/source/core/tool/scmatrix.cxx
++++ b/sc/source/core/tool/scmatrix.cxx
+@@ -40,6 +40,7 @@
+ #include <utility>
+ #include <vector>
+ #include <limits>
++#include <tuple>
+ 
+ #include <mdds/multi_type_matrix.hpp>
+ #include <mdds/multi_type_vector/types.hpp>
+@@ -58,18 +59,54 @@
+ {
+     typedef sc::string_block string_element_block;
+     typedef sc::uint16_block integer_element_block;
++    using numeric_element_block = mdds::mtv::double_element_block;
++    using element_blocks = std::tuple<mdds::mtv::boolean_element_block,
++                                      integer_element_block,
++                                      string_element_block>;
+ };
+ 
+ struct matrix_flag_traits
+ {
+     typedef sc::string_block string_element_block;
+     typedef mdds::mtv::uint8_element_block integer_element_block;
++    using numeric_element_block = mdds::mtv::double_element_block;
++    using element_blocks = std::tuple<mdds::mtv::boolean_element_block,
++                                      integer_element_block,
++                                      string_element_block>;
+ };
+ 
++namespace lo_mtm {
++inline constexpr mdds::mtm::element_t element_empty = mdds::mtv::element_type_empty;
++inline constexpr mdds::mtm::element_t element_numeric = mdds::mtv::double_element_block::block_type;
++inline constexpr mdds::mtm::element_t element_boolean = mdds::mtv::boolean_element_block::block_type;
++inline constexpr mdds::mtm::element_t element_string = sc::string_block::block_type;
++inline constexpr mdds::mtm::element_t element_integer = sc::uint16_block::block_type;
+ }
+ 
+-typedef mdds::multi_type_matrix<matrix_traits> MatrixImplType;
+-typedef mdds::multi_type_matrix<matrix_flag_traits> MatrixFlagImplType;
++template<typename Traits>
++class LoMultiTypeMatrix : public mdds::multi_type_matrix<Traits>
++{
++    using Base = mdds::multi_type_matrix<Traits>;
++public:
++    using Base::Base;
++    using string_block_type = typename Traits::string_element_block;
++    using integer_block_type = typename Traits::integer_element_block;
++    using boolean_block_type = mdds::mtv::boolean_element_block;
++    using string_type = typename string_block_type::value_type;
++    using integer_type = typename integer_block_type::value_type;
++
++    bool get_boolean(std::size_t r, std::size_t c) const { return this->template get<bool>(r, c); }
++    bool get_boolean(const typename Base::const_position_type& p) const { return this->template get<bool>(p); }
++    integer_type get_integer(std::size_t r, std::size_t c) const { return this->template get<integer_type>(r, c); }
++    integer_type get_integer(const typename Base::const_position_type& p) const { return this->template get<integer_type>(p); }
++    const string_type& get_string(std::size_t r, std::size_t c) const { return this->template get_ref<string_type>(r, c); }
++    const string_type& get_string(const typename Base::const_position_type& p) const { return this->template get_ref<string_type>(p); }
++};
++
++}
++
++typedef LoMultiTypeMatrix<matrix_traits> MatrixImplType;
++typedef LoMultiTypeMatrix<matrix_flag_traits> MatrixFlagImplType;
+ 
+ namespace {
+ 
+@@ -174,7 +211,7 @@
+     {
+         switch (node.type)
+         {
+-            case mdds::mtm::element_numeric:
++            case lo_mtm::element_numeric:
+             {
+                 typedef MatrixImplType::numeric_block_type block_type;
+ 
+@@ -187,7 +224,7 @@
+                 }
+             }
+             break;
+-            case mdds::mtm::element_boolean:
++            case lo_mtm::element_boolean:
+             {
+                 typedef MatrixImplType::boolean_block_type block_type;
+ 
+@@ -200,8 +237,8 @@
+                 }
+             }
+             break;
+-            case mdds::mtm::element_string:
+-            case mdds::mtm::element_empty:
++            case lo_mtm::element_string:
++            case lo_mtm::element_empty:
+             default:
+                 // Fill it with false.
+                 maNewMatValues.resize(maNewMatValues.size() + node.size, 0.0);
+@@ -709,12 +746,12 @@
+     double fErr = 0.0;
+     switch (maMat.get_type(rPos))
+     {
+-        case mdds::mtm::element_string:
++        case lo_mtm::element_string:
+             return maMat.get_string(rPos);
+-        case mdds::mtm::element_empty:
++        case lo_mtm::element_empty:
+             return svl::SharedString::getEmptyString();
+-        case mdds::mtm::element_numeric:
+-        case mdds::mtm::element_boolean:
++        case lo_mtm::element_numeric:
++        case lo_mtm::element_boolean:
+             fErr = maMat.get_numeric(rPos);
+             [[fallthrough]];
+         default:
+@@ -743,9 +780,9 @@
+     MatrixImplType::const_position_type aPos = maMat.position(nR, nC);
+     switch (maMat.get_type(aPos))
+     {
+-        case mdds::mtm::element_string:
++        case lo_mtm::element_string:
+             return maMat.get_string(aPos);
+-        case mdds::mtm::element_empty:
++        case lo_mtm::element_empty:
+         {
+             if (maMatFlag.get<uint8_t>(nR, nC) != SC_MATFLAG_EMPTYPATH)
+                 // not an empty path.
+@@ -759,8 +796,8 @@
+             rContext.NFGetOutputString( 0.0, nKey, aStr, &pColor);
+             return svl::SharedString( aStr);    // string not interned
+         }
+-        case mdds::mtm::element_numeric:
+-        case mdds::mtm::element_boolean:
++        case lo_mtm::element_numeric:
++        case lo_mtm::element_boolean:
+             fVal = maMat.get_numeric(aPos);
+         break;
+         default:
+@@ -788,27 +825,27 @@
+         mdds::mtm::element_t eType = maMat.get_type(aPos);
+         switch (eType)
+         {
+-            case mdds::mtm::element_boolean:
++            case lo_mtm::element_boolean:
+                 aVal.nType = ScMatValType::Boolean;
+                 aVal.fVal = double(maMat.get_boolean(aPos));
+             break;
+-            case mdds::mtm::element_numeric:
++            case lo_mtm::element_numeric:
+                 aVal.nType = ScMatValType::Value;
+                 aVal.fVal = maMat.get_numeric(aPos);
+             break;
+-            case mdds::mtm::element_string:
++            case lo_mtm::element_string:
+                 aVal.nType = ScMatValType::String;
+                 aVal.aStr = maMat.get_string(aPos);
+             break;
+-            case mdds::mtm::element_empty:
++            case lo_mtm::element_empty:
+                 /* TODO: do we need to pass the differentiation of 'empty' and
+                  * 'empty result' to the outer world anywhere? */
+                 switch (maMatFlag.get_type(nR, nC))
+                 {
+-                    case mdds::mtm::element_empty:
++                    case lo_mtm::element_empty:
+                         aVal.nType = ScMatValType::Empty;
+                     break;
+-                    case mdds::mtm::element_integer:
++                    case lo_mtm::element_integer:
+                         aVal.nType = maMatFlag.get<uint8_t>(nR, nC)
+                             == SC_MATFLAG_EMPTYPATH ? ScMatValType::EmptyPath : ScMatValType::Empty;
+                     break;
+@@ -842,8 +879,8 @@
+ 
+     switch (maMat.get_type(nR, nC))
+     {
+-        case mdds::mtm::element_empty:
+-        case mdds::mtm::element_string:
++        case lo_mtm::element_empty:
++        case lo_mtm::element_string:
+             return true;
+         default:
+             ;
+@@ -858,7 +895,7 @@
+ 
+     // Flag must indicate an 'empty' or 'empty cell' or 'empty result' element,
+     // but not an 'empty path' element.
+-    return maMat.get_type(nR, nC) == mdds::mtm::element_empty &&
++    return maMat.get_type(nR, nC) == lo_mtm::element_empty &&
+         maMatFlag.get_integer(nR, nC) != SC_MATFLAG_EMPTYPATH;
+ }
+ 
+@@ -869,8 +906,8 @@
+ 
+     // Flag must indicate an 'empty cell' element instead of an
+     // 'empty' or 'empty result' or 'empty path' element.
+-    return maMat.get_type(nR, nC) == mdds::mtm::element_empty &&
+-        maMatFlag.get_type(nR, nC) == mdds::mtm::element_empty;
++    return maMat.get_type(nR, nC) == lo_mtm::element_empty &&
++        maMatFlag.get_type(nR, nC) == lo_mtm::element_empty;
+ }
+ 
+ bool ScMatrixImpl::IsEmptyResult( SCSIZE nC, SCSIZE nR ) const
+@@ -880,7 +917,7 @@
+ 
+     // Flag must indicate an 'empty result' element instead of an
+     // 'empty' or 'empty cell' or 'empty path' element.
+-    return maMat.get_type(nR, nC) == mdds::mtm::element_empty &&
++    return maMat.get_type(nR, nC) == lo_mtm::element_empty &&
+         maMatFlag.get_integer(nR, nC) == SC_MATFLAG_EMPTYRESULT;
+ }
+ 
+@@ -888,7 +925,7 @@
+ {
+     // Flag must indicate an 'empty path' element.
+     if (ValidColRowOrReplicated( nC, nR ))
+-        return maMat.get_type(nR, nC) == mdds::mtm::element_empty &&
++        return maMat.get_type(nR, nC) == lo_mtm::element_empty &&
+             maMatFlag.get_integer(nR, nC) == SC_MATFLAG_EMPTYPATH;
+     else
+         return true;
+@@ -908,8 +945,8 @@
+ 
+     switch (maMat.get_type(nR, nC))
+     {
+-        case mdds::mtm::element_boolean:
+-        case mdds::mtm::element_numeric:
++        case lo_mtm::element_boolean:
++        case lo_mtm::element_numeric:
+             return true;
+         default:
+             ;
+@@ -924,9 +961,9 @@
+ 
+     switch (maMat.get_type(nR, nC))
+     {
+-        case mdds::mtm::element_boolean:
+-        case mdds::mtm::element_numeric:
+-        case mdds::mtm::element_empty:
++        case lo_mtm::element_boolean:
++        case lo_mtm::element_numeric:
++        case lo_mtm::element_empty:
+             return true;
+         default:
+             ;
+@@ -939,7 +976,7 @@
+     if (!ValidColRowOrReplicated( nC, nR ))
+         return false;
+ 
+-    return maMat.get_type(nR, nC) == mdds::mtm::element_boolean;
++    return maMat.get_type(nR, nC) == lo_mtm::element_boolean;
+ }
+ 
+ bool ScMatrixImpl::IsNumeric() const
+@@ -1138,7 +1175,7 @@
+         for (size_t nR = 0; nR < nRows; ++nR)
+         {
+             mdds::mtm::element_t eType = rMat.get_type(aPos);
+-            if (eType != mdds::mtm::element_numeric && eType != mdds::mtm::element_boolean)
++            if (eType != lo_mtm::element_numeric && eType != lo_mtm::element_boolean)
+                 // assuming a CompareMat this is an error
+                 return CreateDoubleError(FormulaError::IllegalArgument);
+ 
+@@ -1200,7 +1237,7 @@
+     {
+         switch (node.type)
+         {
+-            case mdds::mtm::element_numeric:
++            case lo_mtm::element_numeric:
+             {
+                 typedef MatrixImplType::numeric_block_type block_type;
+ 
+@@ -1219,7 +1256,7 @@
+                 maRes.mnCount += node.size - nIgnored;
+             }
+             break;
+-            case mdds::mtm::element_boolean:
++            case lo_mtm::element_boolean:
+             {
+                 typedef MatrixImplType::boolean_block_type block_type;
+ 
+@@ -1232,11 +1269,11 @@
+                 maRes.mnCount += node.size;
+             }
+             break;
+-            case mdds::mtm::element_string:
++            case lo_mtm::element_string:
+                 if (mbTextAsZero)
+                     maRes.mnCount += node.size;
+             break;
+-            case mdds::mtm::element_empty:
++            case lo_mtm::element_empty:
+             default:
+                 ;
+         }
+@@ -1279,7 +1316,7 @@
+     {
+         switch (node.type)
+         {
+-            case mdds::mtm::element_numeric:
++            case lo_mtm::element_numeric:
+             {
+                 typedef MatrixImplType::numeric_block_type block_type;
+ 
+@@ -1293,7 +1330,7 @@
+                 maRes.mnCount += node.size;
+             }
+             break;
+-            case mdds::mtm::element_boolean:
++            case lo_mtm::element_boolean:
+             {
+                 typedef MatrixImplType::boolean_block_type block_type;
+ 
+@@ -1307,8 +1344,8 @@
+                 maRes.mnCount += node.size;
+             }
+             break;
+-            case mdds::mtm::element_string:
+-            case mdds::mtm::element_empty:
++            case lo_mtm::element_string:
++            case lo_mtm::element_empty:
+             default:
+                 ;
+         }
+@@ -1332,7 +1369,7 @@
+     {
+         switch (node.type)
+         {
+-            case mdds::mtm::element_numeric:
++            case lo_mtm::element_numeric:
+                 mnCount += node.size;
+                 if (!mbCountErrors)
+                 {
+@@ -1347,10 +1384,10 @@
+                     }
+                 }
+             break;
+-            case mdds::mtm::element_boolean:
++            case lo_mtm::element_boolean:
+                 mnCount += node.size;
+             break;
+-            case mdds::mtm::element_string:
++            case lo_mtm::element_string:
+                 if (mbCountString)
+                 {
+                     mnCount += node.size;
+@@ -1368,7 +1405,7 @@
+                     }
+                 }
+             break;
+-            case mdds::mtm::element_empty:
++            case lo_mtm::element_empty:
+             default:
+                 ;
+         }
+@@ -1428,7 +1465,7 @@
+     size_t nCount = 0;
+     switch (node.type)
+     {
+-        case mdds::mtm::element_numeric:
++        case lo_mtm::element_numeric:
+         {
+             typedef MatrixImplType::numeric_block_type block_type;
+ 
+@@ -1444,7 +1481,7 @@
+             }
+             break;
+         }
+-        case mdds::mtm::element_boolean:
++        case lo_mtm::element_boolean:
+         {
+             typedef MatrixImplType::boolean_block_type block_type;
+ 
+@@ -1461,8 +1498,8 @@
+             break;
+         }
+         break;
+-        case mdds::mtm::element_string:
+-        case mdds::mtm::element_empty:
++        case lo_mtm::element_string:
++        case lo_mtm::element_empty:
+         default:
+             ;
+     }
+@@ -1474,7 +1511,7 @@
+ {
+     switch (node.type)
+     {
+-        case mdds::mtm::element_string:
++        case lo_mtm::element_string:
+         {
+             size_t nCount = 0;
+             typedef MatrixImplType::string_block_type block_type;
+@@ -1491,9 +1528,9 @@
+             }
+             break;
+         }
+-        case mdds::mtm::element_boolean:
+-        case mdds::mtm::element_numeric:
+-        case mdds::mtm::element_empty:
++        case lo_mtm::element_boolean:
++        case lo_mtm::element_numeric:
++        case lo_mtm::element_empty:
+         default:
+             ;
+     }
+@@ -1601,7 +1638,7 @@
+ 
+         switch (node.type)
+         {
+-            case mdds::mtm::element_numeric:
++            case lo_mtm::element_numeric:
+             {
+                 typedef MatrixImplType::numeric_block_type block_type;
+ 
+@@ -1624,7 +1661,7 @@
+                 mbHasValue = true;
+             }
+             break;
+-            case mdds::mtm::element_boolean:
++            case lo_mtm::element_boolean:
+             {
+                 typedef MatrixImplType::boolean_block_type block_type;
+ 
+@@ -1635,8 +1672,8 @@
+                 mbHasValue = true;
+             }
+             break;
+-            case mdds::mtm::element_string:
+-            case mdds::mtm::element_empty:
++            case lo_mtm::element_string:
++            case lo_mtm::element_empty:
+             {
+                 // empty elements are treated as empty strings.
+                 if (mbTextAsZero)
+@@ -1666,7 +1703,7 @@
+     {
+         switch (node.type)
+         {
+-            case mdds::mtm::element_numeric:
++            case lo_mtm::element_numeric:
+                 {
+                     typedef MatrixImplType::numeric_block_type block_type;
+                     block_type::const_iterator it = block_type::begin(*node.data);
+@@ -1681,7 +1718,7 @@
+                     }
+                 }
+             break;
+-            case mdds::mtm::element_boolean:
++            case lo_mtm::element_boolean:
+                 {
+                     typedef MatrixImplType::boolean_block_type block_type;
+                     block_type::const_iterator it = block_type::begin(*node.data);
+@@ -1690,8 +1727,8 @@
+                     mfval = Op::boolValue(it, itEnd);
+                 }
+             break;
+-            case mdds::mtm::element_empty:
+-            case mdds::mtm::element_string:
++            case lo_mtm::element_empty:
++            case lo_mtm::element_string:
+                 {
+                     mfval = CreateDoubleError(FormulaError::IllegalArgument);
+                 }
+@@ -1773,7 +1810,7 @@
+ 
+         switch (node.type)
+         {
+-            case mdds::mtm::element_numeric:
++            case lo_mtm::element_numeric:
+             {
+                 typedef MatrixImplType::numeric_block_type block_type;
+ 
+@@ -1788,7 +1825,7 @@
+                 }
+             }
+             break;
+-            case mdds::mtm::element_boolean:
++            case lo_mtm::element_boolean:
+             {
+                 typedef MatrixImplType::boolean_block_type block_type;
+ 
+@@ -1803,7 +1840,7 @@
+                 }
+             }
+             break;
+-            case mdds::mtm::element_string:
++            case lo_mtm::element_string:
+             {
+                 typedef MatrixImplType::string_block_type block_type;
+ 
+@@ -1819,7 +1856,7 @@
+                 }
+             }
+             break;
+-            case mdds::mtm::element_empty:
++            case lo_mtm::element_empty:
+             {
+                 rCell.mbValue = false;
+                 rCell.mbEmpty = true;
+@@ -1897,7 +1934,7 @@
+     {
+         switch (node.type)
+         {
+-            case mdds::mtm::element_numeric:
++            case lo_mtm::element_numeric:
+             {
+                 typedef MatrixImplType::numeric_block_type block_type;
+ 
+@@ -1907,7 +1944,7 @@
+                     compareLeftNumeric(*it);
+             }
+             break;
+-            case mdds::mtm::element_boolean:
++            case lo_mtm::element_boolean:
+             {
+                 typedef MatrixImplType::boolean_block_type block_type;
+ 
+@@ -1917,7 +1954,7 @@
+                     compareLeftNumeric(double(*it));
+             }
+             break;
+-            case mdds::mtm::element_string:
++            case lo_mtm::element_string:
+             {
+                 typedef MatrixImplType::string_block_type block_type;
+ 
+@@ -1934,7 +1971,7 @@
+                 }
+             }
+             break;
+-            case mdds::mtm::element_empty:
++            case lo_mtm::element_empty:
+                 compareLeftEmpty(node.size);
+             break;
+             default:
+@@ -1996,7 +2033,7 @@
+ 
+         switch (node.type)
+         {
+-            case mdds::mtm::element_numeric:
++            case lo_mtm::element_numeric:
+             {
+                 double_element_block::const_iterator it = double_element_block::begin(*node.data);
+                 double_element_block::const_iterator itEnd = double_element_block::end(*node.data);
+@@ -2004,7 +2041,7 @@
+                     *miPos = *it;
+             }
+             break;
+-            case mdds::mtm::element_boolean:
++            case lo_mtm::element_boolean:
+             {
+                 boolean_element_block::const_iterator it = boolean_element_block::begin(*node.data);
+                 boolean_element_block::const_iterator itEnd = boolean_element_block::end(*node.data);
+@@ -2012,13 +2049,13 @@
+                     *miPos = *it ? 1.0 : 0.0;
+             }
+             break;
+-            case mdds::mtm::element_string:
++            case lo_mtm::element_string:
+             {
+                 for (size_t i = 0; i < node.size; ++i, ++miPos)
+                     *miPos = mfNaN;
+             }
+             break;
+-            case mdds::mtm::element_empty:
++            case lo_mtm::element_empty:
+             {
+                 if (mbEmptyAsZero)
+                 {
+@@ -2073,7 +2110,7 @@
+ 
+         switch (node.type)
+         {
+-            case mdds::mtm::element_numeric:
++            case lo_mtm::element_numeric:
+             {
+                 double_element_block::const_iterator it = double_element_block::begin(*node.data);
+                 double_element_block::const_iterator itEnd = double_element_block::end(*node.data);
+@@ -2086,7 +2123,7 @@
+                 }
+             }
+             break;
+-            case mdds::mtm::element_boolean:
++            case lo_mtm::element_boolean:
+             {
+                 boolean_element_block::const_iterator it = boolean_element_block::begin(*node.data);
+                 boolean_element_block::const_iterator itEnd = boolean_element_block::end(*node.data);
+@@ -2099,13 +2136,13 @@
+                 }
+             }
+             break;
+-            case mdds::mtm::element_string:
++            case lo_mtm::element_string:
+             {
+                 for (size_t i = 0; i < node.size; ++i, ++miPos)
+                     *miPos = mfNaN;
+             }
+             break;
+-            case mdds::mtm::element_empty:
++            case lo_mtm::element_empty:
+             {
+                 // Empty element is equivalent of having a numeric value of 0.0.
+                 for (size_t i = 0; i < node.size; ++i, ++miPos)
+@@ -2189,21 +2226,21 @@
+             mdds::mtm::element_t eType = maMat.get_type(aPos);
+             switch (eType)
+             {
+-                case mdds::mtm::element_boolean:
++                case lo_mtm::element_boolean:
+                     fVal = maMat.get_boolean(aPos) ? 1.0 : 0.0;
+                     bIsValue = std::isfinite(fVal);
+                     bTrue = bIsValue && (fVal != 0.0);
+                     if (bTrue)
+                         fVal = 1.0;
+                 break;
+-                case mdds::mtm::element_numeric:
++                case lo_mtm::element_numeric:
+                     fVal = maMat.get_numeric(aPos);
+                     bIsValue = std::isfinite(fVal);
+                     bTrue = bIsValue && (fVal != 0.0);
+                     if (bTrue)
+                         fVal = 1.0;
+                 break;
+-                case mdds::mtm::element_string:
++                case lo_mtm::element_string:
+                     // Treat empty and empty path as 0, but string
+                     // as error. ScMatrix::IsValueOrEmpty() returns
+                     // true for any empty, empty path, empty cell,
+@@ -2212,7 +2249,7 @@
+                     bTrue = false;
+                     fVal = CreateDoubleError(FormulaError::NoValue);
+                 break;
+-                case mdds::mtm::element_empty:
++                case lo_mtm::element_empty:
+                     // Treat empty and empty path as 0, but string
+                     // as error. ScMatrix::IsValueOrEmpty() returns
+                     // true for any empty, empty path, empty cell,
+@@ -2514,7 +2551,7 @@
+     {
+         switch (node.type)
+         {
+-            case mdds::mtm::element_numeric:
++            case lo_mtm::element_numeric:
+             {
+                 typedef MatrixImplType::numeric_block_type block_type;
+ 
+@@ -2524,7 +2561,7 @@
+                 pos = mrMat.set(pos,aFunc.begin(), aFunc.end());
+             }
+             break;
+-            case mdds::mtm::element_boolean:
++            case lo_mtm::element_boolean:
+             {
+                 typedef MatrixImplType::boolean_block_type block_type;
+ 
+@@ -2535,7 +2572,7 @@
+                 pos = mrMat.set(pos, aFunc.begin(), aFunc.end());
+             }
+             break;
+-            case mdds::mtm::element_string:
++            case lo_mtm::element_string:
+             {
+                 typedef MatrixImplType::string_block_type block_type;
+ 
+@@ -2546,7 +2583,7 @@
+                 pos = mrMat.set(pos, aFunc.begin(), aFunc.end());
+             }
+             break;
+-            case mdds::mtm::element_empty:
++            case lo_mtm::element_empty:
+             {
+                 if (mpOp->useFunctionForEmpty())
+                 {
+@@ -2623,7 +2660,7 @@
+     {
+         switch (node.type)
+         {
+-            case mdds::mtm::element_numeric:
++            case lo_mtm::element_numeric:
+             {
+                 typedef MatrixImplType::numeric_block_type block_type;
+ 
+@@ -2643,7 +2680,7 @@
+                 }
+             }
+             break;
+-            case mdds::mtm::element_string:
++            case lo_mtm::element_string:
+             {
+                 typedef MatrixImplType::string_block_type block_type;
+ 
+@@ -2663,7 +2700,7 @@
+                 }
+             }
+             break;
+-            case mdds::mtm::element_boolean:
++            case lo_mtm::element_boolean:
+             {
+                 typedef MatrixImplType::boolean_block_type block_type;
+ 
+@@ -2683,7 +2720,7 @@
+                 }
+             }
+             break;
+-            case mdds::mtm::element_empty:
++            case lo_mtm::element_empty:
+             {
+                 for (size_t i=0; i < node.size; ++i)
+                 {
+@@ -2697,7 +2734,7 @@
+                 }
+             }
+             break;
+-            case mdds::mtm::element_integer:
++            case lo_mtm::element_integer:
+             {
+                 SAL_WARN("sc.core","WalkElementBlockOperation - unhandled element_integer");
+                 // No function (yet?), but advance row and column count.
+@@ -2747,16 +2784,16 @@
+             std::cout << "  row=" << nRow << ", col=" << nCol << " : ";
+             switch (maMat.get_type(nRow, nCol))
+             {
+-                case mdds::mtm::element_string:
++                case lo_mtm::element_string:
+                     std::cout << "string (" << maMat.get_string(nRow, nCol).getString() << ")";
+                 break;
+-                case mdds::mtm::element_numeric:
++                case lo_mtm::element_numeric:
+                     std::cout << "numeric (" << maMat.get_numeric(nRow, nCol) << ")";
+                 break;
+-                case mdds::mtm::element_boolean:
++                case lo_mtm::element_boolean:
+                     std::cout << "boolean (" << maMat.get_boolean(nRow, nCol) << ")";
+                 break;
+-                case mdds::mtm::element_empty:
++                case lo_mtm::element_empty:
+                     std::cout << "empty";
+                 break;
+                 default:
+@@ -2972,9 +3009,9 @@
+ {
+     switch (maMat.get_type(rPos))
+     {
+-        case mdds::mtm::element_boolean:
+-        case mdds::mtm::element_numeric:
+-        case mdds::mtm::element_empty:
++        case lo_mtm::element_boolean:
++        case lo_mtm::element_numeric:
++        case lo_mtm::element_empty:
+             return true;
+         default:
+             ;
+@@ -3001,8 +3038,8 @@
+ {
+     switch (maMat.get_type(rPos))
+     {
+-        case mdds::mtm::element_boolean:
+-        case mdds::mtm::element_numeric:
++        case lo_mtm::element_boolean:
++        case lo_mtm::element_numeric:
+             return true;
+         default:
+             ;
+@@ -3020,8 +3057,8 @@
+ {
+     switch (maMat.get_type(rPos))
+     {
+-        case mdds::mtm::element_empty:
+-        case mdds::mtm::element_string:
++        case lo_mtm::element_empty:
++        case lo_mtm::element_string:
+             return true;
+         default:
+             ;
+--- a/svl/source/misc/gridprinter.cxx
++++ b/svl/source/misc/gridprinter.cxx
+@@ -13,6 +13,7 @@
+ #include <mdds/multi_type_vector/types.hpp>
+ #include <mdds/multi_type_vector/macro.hpp>
+ #include <mdds/multi_type_matrix.hpp>
++#include <tuple>
+ 
+ #include <iostream>
+ 
+@@ -29,6 +30,21 @@
+ {
+     typedef string_block string_element_block;
+     typedef mdds::mtv::uint16_element_block integer_element_block;
++    using numeric_element_block = mdds::mtv::double_element_block;
++    using element_blocks = std::tuple<mdds::mtv::boolean_element_block,
++                                      integer_element_block,
++                                      string_element_block>;
++};
++
++template<typename Traits>
++class LoMultiTypeMatrix : public mdds::multi_type_matrix<Traits>
++{
++    using Base = mdds::multi_type_matrix<Traits>;
++public:
++    using Base::Base;
++    using string_block_type = typename Traits::string_element_block;
++    using string_type = typename string_block_type::value_type;
++    const string_type& get_string(std::size_t r, std::size_t c) const { return this->template get_ref<string_type>(r, c); }
+ };
+ 
+ }
+@@ -45,7 +61,7 @@
+ 
+ namespace svl {
+ 
+-typedef mdds::multi_type_matrix<matrix_traits> MatrixImplType;
++typedef LoMultiTypeMatrix<matrix_traits> MatrixImplType;
+ 
+ struct GridPrinter::Impl
+ {
+--- a/configure.ac
++++ b/configure.ac
+@@ -11442,7 +11442,7 @@
+ dnl Check for system mdds
+ dnl ===================================================================
+ MDDS_CFLAGS_internal="-I${WORKDIR}/UnpackedTarball/mdds/include"
+-libo_CHECK_SYSTEM_MODULE([mdds],[MDDS],[mdds-3.0 >= 3.0.0])
++libo_CHECK_SYSTEM_MODULE([mdds],[MDDS],[mdds-4.0 >= 4.0.0])
+ 
+ dnl ===================================================================
+ dnl Check for system dragonbox
+@@ -11797,7 +11797,7 @@
+ dnl ===================================================================
+ dnl Orcus
+ dnl ===================================================================
+-libo_CHECK_SYSTEM_MODULE([orcus],[ORCUS],[liborcus-0.21 >= 0.21.0])
++libo_CHECK_SYSTEM_MODULE([orcus],[ORCUS],[liborcus-0.22 >= 0.22.0])
+ 
+ dnl FIXME by renaming SYSTEM_LIBORCUS to SYSTEM_ORCUS in the build system world
+ SYSTEM_LIBORCUS=$SYSTEM_ORCUS
+@@ -11811,7 +11811,7 @@
+     # FIXME: probably we should better check for it (orcus_parquet::detect() existing in the lib?)
+     # but I fail to do that with C++.. So let's do this for now...
+     AC_MSG_CHECKING([whether liborcus has parquet support])
+-    _orcus_so=`pkg-config --variable=libdir liborcus-0.21`/liborcus-0.21.so
++    _orcus_so=`pkg-config --variable=libdir liborcus-0.22`/liborcus-0.22.so
+     if objdump -p $_orcus_so | grep NEEDED | grep -q parquet; then
+       AC_MSG_RESULT([yes])
+     else

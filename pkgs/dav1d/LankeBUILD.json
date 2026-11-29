@@ -1,6 +1,6 @@
 {
   "name": "dav1d",
-  "version": "1.5.4",
+  "version": "1.5.5",
   "release": 2,
   "deps": [],
   "needed_so": [
@@ -18,7 +18,7 @@
     "ninja"
   ],
   "sources": [
-    "https://downloads.videolan.org/pub/videolan/dav1d/1.5.4/dav1d-1.5.4.tar.xz"
+    "https://downloads.videolan.org/pub/videolan/dav1d/1.5.5/dav1d-1.5.5.tar.xz"
   ],
   "work_sources": [],
   "no_strip": false

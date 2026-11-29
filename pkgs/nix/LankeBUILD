@@ -5,7 +5,8 @@ lankebuild_prepare() {
     #    包不提供），发行版构建跳过（下游 is_variable() 守卫，无副作用）
     for p in \
         remove-unused-sh-files.patch \
-        nix-disable-clang-tidy-plugin.patch; do
+        nix-disable-clang-tidy-plugin.patch \
+        fix-undefined-sandbox-shell-macro.patch; do
         patch -N -p1 -i "{WORK_DIR}/../$p" \
             || patch -R --dry-run -p1 -i "{WORK_DIR}/../$p" >/dev/null 2>&1 \
             || exit 1

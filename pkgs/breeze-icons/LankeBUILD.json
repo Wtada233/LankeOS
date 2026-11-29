@@ -1,6 +1,6 @@
 {
   "name": "breeze-icons",
-  "version": "6.31.0",
+  "version": "6.32.0",
   "release": 3,
   "deps": [],
   "needed_so": [
@@ -21,7 +21,7 @@
     "qt6-base"
   ],
   "sources": [
-    "https://download.kde.org/stable/frameworks/6.31/breeze-icons-6.31.0.tar.xz"
+    "https://download.kde.org/stable/frameworks/6.32/breeze-icons-6.32.0.tar.xz"
   ],
   "work_sources": []
 }

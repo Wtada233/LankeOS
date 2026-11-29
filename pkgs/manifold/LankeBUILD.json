@@ -1,6 +1,6 @@
 {
   "name": "manifold",
-  "version": "3.5.4",
+  "version": "3.5.5",
   "release": 2,
   "deps": [
     "python",
@@ -31,7 +31,7 @@
     "python-numpy"
   ],
   "sources": [
-    "https://github.com/elalish/manifold/releases/download/v3.5.4/manifold-3.5.4.tar.gz"
+    "https://github.com/elalish/manifold/releases/download/v3.5.5/manifold-3.5.5.tar.gz"
   ],
   "work_sources": [],
   "farm_flags": [

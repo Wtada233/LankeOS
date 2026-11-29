@@ -1,6 +1,6 @@
 {
   "name": "libvisio",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "release": 3,
   "deps": [],
   "needed_so": [
@@ -28,7 +28,7 @@
     "icu"
   ],
   "sources": [
-    "https://dev-www.libreoffice.org/src/libvisio/libvisio-0.1.11.tar.xz"
+    "https://dev-www.libreoffice.org/src/libvisio/libvisio-0.1.12.tar.xz"
   ],
   "work_sources": []
 }

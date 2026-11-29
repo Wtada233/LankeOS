@@ -1,6 +1,6 @@
 {
   "name": "nix",
-  "version": "2.35.4",
+  "version": "2.36.0",
   "release": 8,
   "deps": [
     "nlohmann-json"
@@ -14,7 +14,7 @@
     "libboost_url.so.1.92.0",
     "libbrotlidec.so.1",
     "libbrotlienc.so.1",
-    "libc.so.6@{GLIBC_2.14,GLIBC_2.15,GLIBC_2.16,GLIBC_2.17,GLIBC_2.2.5,GLIBC_2.27,GLIBC_2.28,GLIBC_2.3,GLIBC_2.3.2,GLIBC_2.3.4,GLIBC_2.32,GLIBC_2.33,GLIBC_2.34,GLIBC_2.36,GLIBC_2.38,GLIBC_2.4,GLIBC_2.5,GLIBC_2.6,GLIBC_2.7,GLIBC_2.8,GLIBC_2.9,GLIBC_ABI_DT_RELR}",
+    "libc.so.6@{GLIBC_2.11,GLIBC_2.14,GLIBC_2.15,GLIBC_2.16,GLIBC_2.17,GLIBC_2.2.5,GLIBC_2.27,GLIBC_2.28,GLIBC_2.3,GLIBC_2.3.2,GLIBC_2.3.4,GLIBC_2.32,GLIBC_2.33,GLIBC_2.34,GLIBC_2.36,GLIBC_2.38,GLIBC_2.4,GLIBC_2.5,GLIBC_2.6,GLIBC_2.7,GLIBC_2.8,GLIBC_2.9,GLIBC_ABI_DT_RELR}",
     "libcrypto.so.4@OPENSSL_4.0.0",
     "libcurl.so.4",
     "libgcc_s.so.1@{GCC_3.0,GCC_3.3}",
@@ -29,31 +29,31 @@
   ],
   "provides_soname": [
     "libnixcmd.so",
-    "libnixcmd.so.2.35.4",
+    "libnixcmd.so.2.36.0",
     "libnixexpr.so",
-    "libnixexpr.so.2.35.4",
+    "libnixexpr.so.2.36.0",
     "libnixexprc.so",
-    "libnixexprc.so.2.35.4",
+    "libnixexprc.so.2.36.0",
     "libnixfetchers.so",
-    "libnixfetchers.so.2.35.4",
+    "libnixfetchers.so.2.36.0",
     "libnixfetchersc.so",
-    "libnixfetchersc.so.2.35.4",
+    "libnixfetchersc.so.2.36.0",
     "libnixflake.so",
-    "libnixflake.so.2.35.4",
+    "libnixflake.so.2.36.0",
     "libnixflakec.so",
-    "libnixflakec.so.2.35.4",
+    "libnixflakec.so.2.36.0",
     "libnixmain.so",
-    "libnixmain.so.2.35.4",
+    "libnixmain.so.2.36.0",
     "libnixmainc.so",
-    "libnixmainc.so.2.35.4",
+    "libnixmainc.so.2.36.0",
     "libnixstore.so",
-    "libnixstore.so.2.35.4",
+    "libnixstore.so.2.36.0",
     "libnixstorec.so",
-    "libnixstorec.so.2.35.4",
+    "libnixstorec.so.2.36.0",
     "libnixutil.so",
-    "libnixutil.so.2.35.4",
+    "libnixutil.so.2.36.0",
     "libnixutilc.so",
-    "libnixutilc.so.2.35.4"
+    "libnixutilc.so.2.36.0"
   ],
   "build_deps": [
     "b3sum",
@@ -75,7 +75,7 @@
     "zstd"
   ],
   "sources": [
-    "https://github.com/NixOS/nix/archive/refs/tags/2.35.4.tar.gz"
+    "https://github.com/NixOS/nix/archive/refs/tags/2.36.0.tar.gz"
   ],
   "work_sources": []
 }

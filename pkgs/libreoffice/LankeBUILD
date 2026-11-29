@@ -1,4 +1,8 @@
 lankebuild_prepare() {
+    # mdds 4 的 multi_type_matrix API 与 LibreOffice 26.8 不兼容，打兼容适配补丁
+    patch -Np1 -d libreoffice-{ORIG_PKG_VER} -i "{WORK_DIR}/../mdds4.patch"
+    patch -Np1 -d libreoffice-{ORIG_PKG_VER} -i "{WORK_DIR}/../liborcus022.patch"
+
     # Arch noextract 同款：把 work_sources 的 20 个 vendor tarball 软链进 ext_sources
     # （--with-external-tar 指向这里；不 cp 留软链，节省空间）
     mkdir -p "{WORK_DIR}/ext_sources"

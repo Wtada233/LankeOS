@@ -1,6 +1,6 @@
 {
   "name": "kf-networkmanager-qt",
-  "version": "6.31.0",
+  "version": "6.32.0",
   "release": 3,
   "deps": [
     "networkmanager"
@@ -29,7 +29,7 @@
     "qt6-tools"
   ],
   "sources": [
-    "https://download.kde.org/stable/frameworks/6.31/networkmanager-qt-6.31.0.tar.xz"
+    "https://download.kde.org/stable/frameworks/6.32/networkmanager-qt-6.32.0.tar.xz"
   ],
   "work_sources": []
 }

@@ -17,7 +17,7 @@ lankebuild_prepare() {
         -Dvulkan-drivers=intel,amd,swrast,nouveau,virtio \
         -Dplatforms=x11,wayland \
         -Dexpat=enabled \
-        -Dvulkan-layers=device-select,intel-nullhw,overlay,screenshot,anti-lag,vram-report-limit \
+        -Dvulkan-layers=device-select,intel-nullhw,overlay,screenshot,vram-report-limit \
         -Dvulkan-manifest-per-architecture=false
 }
 lankebuild_build() {

@@ -1,6 +1,6 @@
 {
   "name": "milou",
-  "version": "6.8.2",
+  "version": "6.8.3",
   "release": 8,
   "deps": [
     "kf-kirigami",
@@ -34,7 +34,7 @@
     "qt6-declarative"
   ],
   "sources": [
-    "https://download.kde.org/stable/plasma/6.8.2/milou-6.8.2.tar.xz"
+    "https://download.kde.org/stable/plasma/6.8.3/milou-6.8.3.tar.xz"
   ],
   "work_sources": []
 }

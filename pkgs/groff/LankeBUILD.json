@@ -1,6 +1,6 @@
 {
   "name": "groff",
-  "version": "1.24.2",
+  "version": "1.25.0",
   "release": 3,
   "deps": [
     "bash",
@@ -18,7 +18,7 @@
     "git"
   ],
   "sources": [
-    "https://ftp.gnu.org/gnu/groff/groff-1.24.2.tar.gz"
+    "https://ftp.gnu.org/gnu/groff/groff-1.25.0.tar.gz"
   ],
   "work_sources": []
 }

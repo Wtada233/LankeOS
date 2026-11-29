@@ -1,6 +1,6 @@
 {
   "name": "python-pyqt6",
-  "version": "6.12.0",
+  "version": "6.12.1",
   "release": 9,
   "deps": [
     "python",
@@ -26,6 +26,7 @@
     "libQt6Quick3D.so.6@Qt_6",
     "libQt6Quick3DRuntimeRender.so.6",
     "libQt6Quick3DUtils.so.6",
+    "libQt6QuickControls2.so.6@Qt_6",
     "libQt6QuickWidgets.so.6@Qt_6",
     "libQt6ShaderTools.so.6",
     "libQt6SpatialAudio.so.6@Qt_6",
@@ -62,7 +63,7 @@
     "libxkbcommon"
   ],
   "sources": [
-    "https://files.pythonhosted.org/packages/8b/77/73ae0fd2ce7915ce87269743fd11f14f009b8db60a58759afc1c402327f2/pyqt6-6.12.0.tar.gz"
+    "https://files.pythonhosted.org/packages/61/5f/39d2cf3eabc36006a5c87df6e1ed34928025b4a1768d752859bf404ec341/pyqt6-6.12.1.tar.gz"
   ],
   "work_sources": []
 }

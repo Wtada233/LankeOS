@@ -1,6 +1,6 @@
 {
   "name": "ostree",
-  "version": "2026.6",
+  "version": "2026.7",
   "release": 6,
   "deps": [],
   "needed_so": [
@@ -43,7 +43,7 @@
     "zlib"
   ],
   "sources": [
-    "git+https://github.com/ostreedev/ostree@v2026.6"
+    "git+https://github.com/ostreedev/ostree@v2026.7"
   ],
   "work_sources": []
 }

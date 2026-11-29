@@ -115,8 +115,11 @@ lankebuild_prepare() {
         chromium-152-unbundle-minizip-undo-unicode.patch \
         chromium-152-unbundle-opus-devtools.patch \
         chromium-153-iamf-tools-unbundled-opus.patch \
-        chromium-156-revert-gn-check-includes.patch \
-        chromium-156-isolatedDeclarations.patch \
+        chromium-153-hermetic-python.patch \
+        chromium-158-isolatedDeclarations.patch \
+        chromium-158-revert-gn-check-includes.patch \
+        chromium-158-rust-cxx-public-deps.patch \
+        chromium-158-gn-generated-inputs.patch \
         openxr-vendored-vulkan-headers.patch \
         chromium-157-unbundle-brotli-headers.patch; do
         if patch -Np1 --dry-run -i "$_BD/$_p" >/dev/null 2>&1; then
@@ -152,6 +155,51 @@ lankebuild_prepare() {
     # 前时 sha 错位、宽 pattern 串 key），官方脚本内部正确处理。
     ./tools/rust/update_rust.py
     ./tools/clang/scripts/update.py
+
+    # tarball 不含 third_party/llvm-libclang；按 DEPS 锁定对象拉取与 bundled clang
+    # 同版本的 libclang + Python bindings，避免 V8 metagen 混用系统 clang
+    _llvm_libclang_object=$(python3 - <<'PY'
+import pathlib
+lines = pathlib.Path("DEPS").read_text().splitlines()
+for i, line in enumerate(lines):
+    if "src/third_party/llvm-libclang" in line:
+        for candidate in lines[i:]:
+            if "object_name" in candidate:
+                print(candidate.split("'")[3])
+                raise SystemExit
+PY
+)
+    _llvm_libclang_sha=$(python3 - <<'PY'
+import pathlib
+lines = pathlib.Path("DEPS").read_text().splitlines()
+for i, line in enumerate(lines):
+    if "src/third_party/llvm-libclang" in line:
+        for candidate in lines[i:]:
+            if "sha256sum" in candidate:
+                print(candidate.split("'")[3])
+                raise SystemExit
+PY
+)
+    _llvm_libclang_archive=$(mktemp /tmp/llvm-libclang.XXXXXX.tar.xz)
+    if ! curl --fail --location \
+            --retry 5 --retry-delay 2 --retry-connrefused --retry-all-errors \
+            --connect-timeout 30 --speed-limit 1024 --speed-time 60 \
+            --output "$_llvm_libclang_archive" \
+            "https://commondatastorage.googleapis.com/chromium-browser-clang/$_llvm_libclang_object"; then
+        rm -f "$_llvm_libclang_archive"
+        echo "chromium: 下载 llvm-libclang 失败" >&2
+        exit 1
+    fi
+    if ! printf '%s  %s\n' "$_llvm_libclang_sha" "$_llvm_libclang_archive" \
+            | sha256sum -c - >/dev/null; then
+        rm -f "$_llvm_libclang_archive"
+        echo "chromium: llvm-libclang sha256 校验失败" >&2
+        exit 1
+    fi
+    rm -rf third_party/llvm-libclang
+    mkdir -p third_party/llvm-libclang
+    tar -xJf "$_llvm_libclang_archive" -C third_party/llvm-libclang
+    rm -f "$_llvm_libclang_archive"
 
     rm -f third_party/gperf/cipd/bin/gperf
     ln -sf /usr/bin/gperf third_party/gperf/cipd/bin/

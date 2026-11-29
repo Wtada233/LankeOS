@@ -1,6 +1,6 @@
 {
   "name": "krb5",
-  "version": "1.22.2",
+  "version": "1.22.3",
   "release": 4,
   "deps": [
     "bash"
@@ -42,7 +42,7 @@
     "base-devel"
   ],
   "sources": [
-    "https://web.mit.edu/kerberos/dist/krb5/1.22/krb5-1.22.2.tar.gz"
+    "https://web.mit.edu/kerberos/dist/krb5/1.22/krb5-1.22.3.tar.gz"
   ],
   "work_sources": []
 }

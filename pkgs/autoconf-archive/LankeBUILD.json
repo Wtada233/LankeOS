@@ -1,6 +1,6 @@
 {
   "name": "autoconf-archive",
-  "version": "2024.10.16",
+  "version": "2026.11.11",
   "release": 1,
   "deps": [],
   "needed_so": [],
@@ -9,7 +9,7 @@
     "base-devel"
   ],
   "sources": [
-    "https://ftpmirror.gnu.org/autoconf-archive/autoconf-archive-2024.10.16.tar.xz"
+    "https://ftp.gnu.org/gnu/autoconf-archive/autoconf-archive-2026.11.11.tar.xz"
   ],
   "work_sources": []
 }

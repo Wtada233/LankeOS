@@ -37,6 +37,15 @@ lankebuild_prepare() {
 
     # USD 26.11 移走了旧的 pxr/imaging/glf/drawTarget.h；Arch 的补丁删掉
     # Hydra viewport_engine 里多余的 include，Hydra 保持启用。
+    if ! patch -Np1 -i "{WORK_DIR}/../blender-cmake-install-code-no-depends.patch"; then
+        if patch -R -p1 --dry-run -i "{WORK_DIR}/../blender-cmake-install-code-no-depends.patch" >/dev/null 2>&1; then
+            echo "CMake install(CODE) DEPENDS 补丁已应用，跳过"
+        else
+            echo "CMake install(CODE) DEPENDS 补丁应用失败" >&2
+            exit 1
+        fi
+    fi
+
     cmake -B build -G Ninja -S . \
         -C build_files/cmake/config/blender_release.cmake \
         -D CMAKE_BUILD_TYPE=Release \

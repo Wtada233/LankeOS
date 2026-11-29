@@ -1,6 +1,6 @@
 {
   "name": "firefox",
-  "version": "159.0.1",
+  "version": "160.0.1",
   "release": 8,
   "deps": [
     "ffmpeg"
@@ -29,14 +29,14 @@
     "libjpeg.so.62@LIBJPEG_6.2",
     "libm.so.6@{GLIBC_2.2.5,GLIBC_2.27,GLIBC_2.29,GLIBC_2.35,GLIBC_2.38,GLIBC_2.43,GLIBC_2.44}",
     "libnspr4.so",
-    "libnss3.so@{NSS_3.10,NSS_3.10.2,NSS_3.101,NSS_3.107,NSS_3.11,NSS_3.11.2,NSS_3.113,NSS_3.12,NSS_3.12.4,NSS_3.12.5,NSS_3.126,NSS_3.13,NSS_3.13.2,NSS_3.15,NSS_3.16.1,NSS_3.16.2,NSS_3.19,NSS_3.2,NSS_3.21,NSS_3.22,NSS_3.3,NSS_3.30,NSS_3.4,NSS_3.45,NSS_3.47,NSS_3.5,NSS_3.52,NSS_3.55,NSS_3.58,NSS_3.6,NSS_3.7,NSS_3.79,NSS_3.8,NSS_3.9,NSS_3.9.2,NSS_3.9.3}",
+    "libnss3.so@{NSS_3.10,NSS_3.10.2,NSS_3.101,NSS_3.107,NSS_3.11,NSS_3.11.2,NSS_3.113,NSS_3.12,NSS_3.12.4,NSS_3.12.5,NSS_3.126,NSS_3.13,NSS_3.13.2,NSS_3.131,NSS_3.15,NSS_3.16.1,NSS_3.16.2,NSS_3.19,NSS_3.2,NSS_3.21,NSS_3.22,NSS_3.3,NSS_3.30,NSS_3.31,NSS_3.4,NSS_3.45,NSS_3.47,NSS_3.5,NSS_3.52,NSS_3.55,NSS_3.58,NSS_3.6,NSS_3.7,NSS_3.79,NSS_3.8,NSS_3.9,NSS_3.9.2,NSS_3.9.3}",
     "libnssutil3.so@{NSSUTIL_3.108,NSSUTIL_3.12,NSSUTIL_3.12.3,NSSUTIL_3.12.5,NSSUTIL_3.13,NSSUTIL_3.15}",
     "libpango-1.0.so.0",
     "libpixman-1.so.0",
     "libplc4.so",
     "libsmime3.so@{NSS_3.13,NSS_3.16,NSS_3.2,NSS_3.4}",
     "libssl3.so@{NSS_3.12.6,NSS_3.13,NSS_3.13.2,NSS_3.14,NSS_3.15,NSS_3.15.4,NSS_3.2,NSS_3.21,NSS_3.22,NSS_3.23,NSS_3.27,NSS_3.28,NSS_3.30.0.1,NSS_3.33,NSS_3.4,NSS_3.80}",
-    "libstdc++.so.6@{CXXABI_1.3,CXXABI_1.3.5,CXXABI_1.3.7,GLIBCXX_3.4,GLIBCXX_3.4.11,GLIBCXX_3.4.14,GLIBCXX_3.4.15,GLIBCXX_3.4.17,GLIBCXX_3.4.18,GLIBCXX_3.4.19,GLIBCXX_3.4.20,GLIBCXX_3.4.21,GLIBCXX_3.4.22,GLIBCXX_3.4.26,GLIBCXX_3.4.29,GLIBCXX_3.4.30,GLIBCXX_3.4.9}",
+    "libstdc++.so.6@{CXXABI_1.3,CXXABI_1.3.5,CXXABI_1.3.7,GLIBCXX_3.4,GLIBCXX_3.4.11,GLIBCXX_3.4.15,GLIBCXX_3.4.17,GLIBCXX_3.4.18,GLIBCXX_3.4.19,GLIBCXX_3.4.20,GLIBCXX_3.4.21,GLIBCXX_3.4.22,GLIBCXX_3.4.26,GLIBCXX_3.4.29,GLIBCXX_3.4.30,GLIBCXX_3.4.9}",
     "libvpx.so.12",
     "libwebp.so.7",
     "libwebpdemux.so.2",
@@ -81,7 +81,7 @@
     "zlib"
   ],
   "sources": [
-    "https://archive.mozilla.org/pub/firefox/releases/159.0.1/source/firefox-159.0.1.source.tar.xz"
+    "https://archive.mozilla.org/pub/firefox/releases/160.0.1/source/firefox-160.0.1.source.tar.xz"
   ],
   "work_sources": []
 }

@@ -1,6 +1,6 @@
 {
   "name": "obs-studio",
-  "version": "33.0.1",
+  "version": "33.0.3",
   "deps": [
     "python",
     "xwayland"
@@ -121,7 +121,7 @@
     "zlib"
   ],
   "sources": [
-    "git+https://github.com/obsproject/obs-studio@33.0.1"
+    "git+https://github.com/obsproject/obs-studio@33.0.3"
   ],
   "work_sources": [],
   "release": 11

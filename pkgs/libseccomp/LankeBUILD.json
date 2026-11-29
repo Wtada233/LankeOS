@@ -1,6 +1,6 @@
 {
   "name": "libseccomp",
-  "version": "2.6.1",
+  "version": "2.6.2",
   "release": 1,
   "deps": [],
   "needed_so": [
@@ -16,7 +16,7 @@
     "python-cython"
   ],
   "sources": [
-    "https://github.com/seccomp/libseccomp/releases/download/v2.6.1/libseccomp-2.6.1.tar.gz"
+    "https://github.com/seccomp/libseccomp/releases/download/v2.6.2/libseccomp-2.6.2.tar.gz"
   ],
   "work_sources": []
 }

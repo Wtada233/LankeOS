@@ -1,28 +1,27 @@
 {
   "name": "liborcus",
-  "version": "0.21.0",
-  "release": 6,
+  "version": "0.22.0",
+  "release": 7,
   "deps": [],
   "needed_so": [
-    "libboost_date_time.so.1.92.0",
     "libboost_iostreams.so.1.92.0",
     "libboost_program_options.so.1.92.0",
-    "libc.so.6@{GLIBC_2.14,GLIBC_2.2.5,GLIBC_2.3.4,GLIBC_2.32,GLIBC_2.33,GLIBC_2.34,GLIBC_2.38,GLIBC_ABI_DT_RELR}",
+    "libc.so.6@{GLIBC_2.14,GLIBC_2.2.5,GLIBC_2.3.4,GLIBC_2.32,GLIBC_2.33,GLIBC_2.34,GLIBC_ABI_DT_RELR}",
     "libgcc_s.so.1@GCC_3.0",
-    "libixion-0.20.so.0",
+    "libixion-0.21.so.0",
     "libm.so.6@GLIBC_2.29",
-    "libstdc++.so.6@{CXXABI_1.3,CXXABI_1.3.15,CXXABI_1.3.5,CXXABI_1.3.9,GLIBCXX_3.4,GLIBCXX_3.4.11,GLIBCXX_3.4.14,GLIBCXX_3.4.15,GLIBCXX_3.4.18,GLIBCXX_3.4.20,GLIBCXX_3.4.21,GLIBCXX_3.4.22,GLIBCXX_3.4.26,GLIBCXX_3.4.29,GLIBCXX_3.4.30,GLIBCXX_3.4.32,GLIBCXX_3.4.9}",
+    "libstdc++.so.6@{CXXABI_1.3,CXXABI_1.3.15,CXXABI_1.3.5,CXXABI_1.3.9,GLIBCXX_3.4,GLIBCXX_3.4.11,GLIBCXX_3.4.14,GLIBCXX_3.4.15,GLIBCXX_3.4.18,GLIBCXX_3.4.20,GLIBCXX_3.4.21,GLIBCXX_3.4.22,GLIBCXX_3.4.26,GLIBCXX_3.4.29,GLIBCXX_3.4.30,GLIBCXX_3.4.32,GLIBCXX_3.4.35,GLIBCXX_3.4.9}",
     "libz.so.1"
   ],
   "provides_soname": [
-    "liborcus-0.21.so",
-    "liborcus-0.21.so.0",
-    "liborcus-mso-0.21.so",
-    "liborcus-mso-0.21.so.0",
-    "liborcus-parser-0.21.so",
-    "liborcus-parser-0.21.so.0",
-    "liborcus-spreadsheet-model-0.21.so",
-    "liborcus-spreadsheet-model-0.21.so.0"
+    "liborcus-0.22.so",
+    "liborcus-0.22.so.0",
+    "liborcus-mso-0.22.so",
+    "liborcus-mso-0.22.so.0",
+    "liborcus-parser-0.22.so",
+    "liborcus-parser-0.22.so.0",
+    "liborcus-spreadsheet-model-0.22.so",
+    "liborcus-spreadsheet-model-0.22.so.0"
   ],
   "build_deps": [
     "base-devel",
@@ -33,7 +32,7 @@
     "zlib"
   ],
   "sources": [
-    "https://gitlab.com/api/v4/projects/orcus%2Forcus/packages/generic/source/0.21.0/liborcus-0.21.0.tar.xz"
+    "https://gitlab.com/orcus/orcus/-/archive/0.22.0/orcus-0.22.0.tar.gz"
   ],
   "work_sources": []
 }

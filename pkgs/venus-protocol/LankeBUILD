@@ -1,0 +1,17 @@
+lankebuild_prepare() {
+    # archive 无 .git；vcs_tag 取不到 commit，用版本号 fallback
+    patch -Np1 -i "{WORK_DIR}/../fix-vcs-tag-no-git.patch"
+}
+
+lankebuild_build() {
+    meson setup build \
+        --prefix={PREFIX} \
+        --libdir={LIBDIR} \
+        --buildtype=release \
+        -Dwerror=false
+    ninja -C build
+}
+
+lankebuild_package() {
+    DESTDIR={STAGING_ROOT} meson install -C build
+}

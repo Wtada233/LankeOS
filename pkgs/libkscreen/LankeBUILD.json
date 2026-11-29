@@ -1,6 +1,6 @@
 {
   "name": "libkscreen",
-  "version": "6.8.2",
+  "version": "6.8.3",
   "release": 4,
   "deps": [],
   "needed_so": [
@@ -32,7 +32,7 @@
     "wayland"
   ],
   "sources": [
-    "https://download.kde.org/stable/plasma/6.8.2/libkscreen-6.8.2.tar.xz"
+    "https://download.kde.org/stable/plasma/6.8.3/libkscreen-6.8.3.tar.xz"
   ],
   "work_sources": []
 }

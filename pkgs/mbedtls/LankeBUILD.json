@@ -1,6 +1,6 @@
 {
   "name": "mbedtls",
-  "version": "3.6.7",
+  "version": "3.6.8",
   "release": 2,
   "deps": [
     "bash"
@@ -10,10 +10,10 @@
   ],
   "provides_soname": [
     "libmbedcrypto.so.16",
-    "libmbedcrypto.so.3.6.7",
+    "libmbedcrypto.so.3.6.8",
     "libmbedtls.so.21",
-    "libmbedtls.so.3.6.7",
-    "libmbedx509.so.3.6.7",
+    "libmbedtls.so.3.6.8",
+    "libmbedx509.so.3.6.8",
     "libmbedx509.so.7"
   ],
   "build_deps": [
@@ -23,7 +23,7 @@
     "ninja"
   ],
   "sources": [
-    "git+https://github.com/Mbed-TLS/mbedtls@v3.6.7"
+    "git+https://github.com/Mbed-TLS/mbedtls@v3.6.8"
   ],
   "work_sources": [],
   "farm_flags": [

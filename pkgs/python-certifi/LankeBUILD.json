@@ -1,6 +1,6 @@
 {
   "name": "python-certifi",
-  "version": "2026.10.23",
+  "version": "2026.11.20",
   "release": 3,
   "deps": [
     "make-ca",
@@ -16,7 +16,7 @@
     "python-wheel"
   ],
   "sources": [
-    "https://files.pythonhosted.org/packages/fd/11/b524cbd9bbdaca58608e4cf4053fd463417549e1959fa8d3aa18319f9555/certifi-2026.10.23.tar.gz"
+    "https://files.pythonhosted.org/packages/51/33/4cd27639502f010084bcef7a2036391dd637439901341ce1a530f36f6e51/certifi-2026.11.20.tar.gz"
   ],
   "work_sources": []
 }

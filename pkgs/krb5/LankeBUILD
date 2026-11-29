@@ -1,12 +1,5 @@
 lankebuild_prepare() {
-    # OpenSSL 4 兼容补丁（Arch 同款）
-    for patch in "{WORK_DIR}"/../*.patch; do
-        [ -f "$patch" ] || continue
-        echo "Applying patch: $patch"
-        patch -Np1 < "$patch" \
-            || patch -R --dry-run -p1 < "$patch" >/dev/null 2>&1 \
-            || exit 1
-    done
+    :
 }
 
 lankebuild_build() {

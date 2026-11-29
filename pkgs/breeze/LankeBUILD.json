@@ -1,6 +1,6 @@
 {
   "name": "breeze",
-  "version": "6.8.2",
+  "version": "6.8.3",
   "release": 4,
   "deps": [],
   "needed_so": [
@@ -51,7 +51,7 @@
     "qt6-svg"
   ],
   "sources": [
-    "https://download.kde.org/stable/plasma/6.8.2/breeze-6.8.2.tar.xz"
+    "https://download.kde.org/stable/plasma/6.8.3/breeze-6.8.3.tar.xz"
   ],
   "work_sources": []
 }

@@ -1,6 +1,6 @@
 {
   "name": "hwloc",
-  "version": "2.15.0",
+  "version": "2.16.0",
   "release": 1,
   "deps": [],
   "needed_so": [
@@ -26,7 +26,7 @@
     "ncurses"
   ],
   "sources": [
-    "https://www.open-mpi.org/software/hwloc/v2.15/downloads/hwloc-2.15.0.tar.bz2"
+    "https://www.open-mpi.org/software/hwloc/v2.16/downloads/hwloc-2.16.0.tar.bz2"
   ],
   "work_sources": []
 }

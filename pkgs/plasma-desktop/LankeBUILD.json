@@ -1,7 +1,7 @@
 {
   "name": "plasma-desktop",
-  "version": "6.8.2",
-  "release": 7,
+  "version": "6.8.3",
+  "release": 8,
   "deps": [
     "qt5compat",
     "kf-kdeclarative",
@@ -13,7 +13,8 @@
     "kf-kwindowsystem",
     "libplasma",
     "kf-kconfig",
-    "kscreenlocker"
+    "kscreenlocker",
+    "qt6-virtualkeyboard"
   ],
   "needed_so": [
     "ld-linux-x86-64.so.2@GLIBC_2.3",
@@ -172,7 +173,7 @@
     "xkeyboard-config"
   ],
   "sources": [
-    "https://download.kde.org/stable/plasma/6.8.2/plasma-desktop-6.8.2.tar.xz"
+    "https://download.kde.org/stable/plasma/6.8.3/plasma-desktop-6.8.3.tar.xz"
   ],
   "work_sources": [],
   "farm_flags": [

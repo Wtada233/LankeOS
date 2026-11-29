@@ -1,0 +1,15 @@
+--- a/third_party/rust/cxx/chromium_integration/rust_cxx.gni
++++ b/third_party/rust/cxx/chromium_integration/rust_cxx.gni
+@@ -180,10 +180,8 @@
+     if (!defined(deps)) {
+       deps = []
+     }
+-    deps += [
+-      ":${target_name}_gen",
+-      "//build/rust:cxx_cppdeps",
+-    ]
++    public_deps = [ ":${target_name}_gen" ]
++    deps += [ "//build/rust:cxx_cppdeps" ]
+     if (defined(invoker.configs)) {
+       configs = []
+       configs = invoker.configs
