@@ -1,6 +1,6 @@
 {
   "name": "qt6-virtualkeyboard",
-  "version": "6.12.0",
+  "version": "6.12.1",
   "release": 4,
   "deps": [
     "qt6-multimedia"
@@ -37,7 +37,7 @@
     "qt6-svg"
   ],
   "sources": [
-    "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtvirtualkeyboard-everywhere-src-6.12.0.tar.xz"
+    "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtvirtualkeyboard-everywhere-src-6.12.1.tar.xz"
   ],
   "work_sources": []
 }

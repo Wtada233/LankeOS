@@ -1,7 +1,7 @@
 {
   "name": "kde-cli-tools",
   "version": "6.8.3",
-  "release": 6,
+  "release": 7,
   "deps": [],
   "needed_so": [
     "libKF6Completion.so.6",

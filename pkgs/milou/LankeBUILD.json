@@ -1,7 +1,7 @@
 {
   "name": "milou",
   "version": "6.8.3",
-  "release": 8,
+  "release": 9,
   "deps": [
     "kf-kirigami",
     "kf-ksvg",

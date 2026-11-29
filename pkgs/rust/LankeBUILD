@@ -53,6 +53,9 @@ static-libstdcpp = false
 link-shared = true
 
 [rust]
+# Arch 同款：Rust 1.100 的 Cargo unused-dependencies / unfulfilled-expect
+# 会在 sysroot/rustc-main 上触发 warning，bootstrap 默认 -Dwarnings 直接失败
+deny-warnings = false
 debug = false
 debug-assertions = false
 debuginfo-level = 0

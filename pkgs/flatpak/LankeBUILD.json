@@ -1,6 +1,6 @@
 {
   "name": "flatpak",
-  "version": "1.19.2",
+  "version": "1.19.4",
   "release": 4,
   "deps": [
     "bubblewrap",
@@ -69,7 +69,7 @@
     "zstd"
   ],
   "sources": [
-    "https://github.com/flatpak/flatpak/archive/refs/tags/1.19.2.tar.gz"
+    "https://github.com/flatpak/flatpak/archive/refs/tags/1.19.4.tar.gz"
   ],
   "work_sources": []
 }

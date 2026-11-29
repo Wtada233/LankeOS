@@ -1,6 +1,6 @@
 {
   "name": "openexr",
-  "version": "3.5.4",
+  "version": "3.5.5",
   "release": 6,
   "deps": [
     "imath"
@@ -43,7 +43,7 @@
     "zstd"
   ],
   "sources": [
-    "https://github.com/openexr/openexr/archive/refs/tags/v3.5.4.tar.gz"
+    "https://github.com/openexr/openexr/archive/refs/tags/v3.5.5.tar.gz"
   ],
   "work_sources": []
 }

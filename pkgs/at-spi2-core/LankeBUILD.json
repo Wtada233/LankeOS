@@ -1,6 +1,6 @@
 {
   "name": "at-spi2-core",
-  "version": "2.62.1",
+  "version": "2.62.2",
   "release": 4,
   "deps": [
     "bash",
@@ -16,7 +16,8 @@
     "libgio-2.0.so.0",
     "libglib-2.0.so.0",
     "libgmodule-2.0.so.0",
-    "libgobject-2.0.so.0"
+    "libgobject-2.0.so.0",
+    "libsystemd.so.0@LIBSYSTEMD_209"
   ],
   "provides_soname": [
     "libatk-1.0.so",
@@ -41,7 +42,7 @@
     "python-setuptools"
   ],
   "sources": [
-    "https://download.gnome.org/sources/at-spi2-core/2.62/at-spi2-core-2.62.1.tar.xz"
+    "https://download.gnome.org/sources/at-spi2-core/2.62/at-spi2-core-2.62.2.tar.xz"
   ],
   "work_sources": []
 }

@@ -1,0 +1,9 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["hatchling~=1.27.0"]  # Bump when no longer Python 3.9
++requires = ["hatchling>=1.27.0"]
+ build-backend = "hatchling.build"
+ 
+ [project]

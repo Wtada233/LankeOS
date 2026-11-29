@@ -1,6 +1,6 @@
 {
   "name": "python-babel",
-  "version": "2.18.0",
+  "version": "2.19.0",
   "release": 1,
   "deps": [],
   "needed_so": [],
@@ -11,10 +11,11 @@
     "python-build",
     "python-installer",
     "python-setuptools",
-    "python-wheel"
+    "python-wheel",
+    "python-hatchling"
   ],
   "sources": [
-    "https://files.pythonhosted.org/packages/7d/b2/51899539b6ceeeb420d40ed3cd4b7a40519404f9baf3d4ac99dc413a834b/babel-2.18.0.tar.gz"
+    "https://files.pythonhosted.org/packages/32/44/744169ce3677a541439bc9506ef08bd85674e9d6e3895ebe5a87ff65fb7a/babel-2.19.0.tar.gz"
   ],
   "work_sources": []
 }

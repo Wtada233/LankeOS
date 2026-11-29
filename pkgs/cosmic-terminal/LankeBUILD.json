@@ -1,6 +1,6 @@
 {
   "name": "cosmic-terminal",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "release": 2,
   "deps": [
     "cosmic-icon-theme",
@@ -27,7 +27,7 @@
     "zstd"
   ],
   "sources": [
-    "https://github.com/pop-os/cosmic-term/archive/refs/tags/epoch-1.11.0.tar.gz"
+    "https://github.com/pop-os/cosmic-term/archive/refs/tags/epoch-1.12.0.tar.gz"
   ],
   "work_sources": []
 }

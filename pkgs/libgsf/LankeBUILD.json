@@ -1,11 +1,12 @@
 {
   "name": "libgsf",
-  "version": "1.14.60",
+  "version": "1.14.61",
   "release": 2,
   "deps": [],
   "needed_so": [
     "libbz2.so.1.0",
     "libc.so.6@{GLIBC_2.14,GLIBC_2.2.5,GLIBC_2.3.4,GLIBC_2.33,GLIBC_2.34,GLIBC_2.38,GLIBC_ABI_DT_RELR}",
+    "libgdk_pixbuf-2.0.so.0",
     "libgio-2.0.so.0",
     "libglib-2.0.so.0",
     "libgobject-2.0.so.0",
@@ -25,7 +26,7 @@
     "bzip2"
   ],
   "sources": [
-    "https://download.gnome.org/sources/libgsf/1.14/libgsf-1.14.60.tar.xz"
+    "https://download.gnome.org/sources/libgsf/1.14/libgsf-1.14.61.tar.xz"
   ],
   "work_sources": []
 }

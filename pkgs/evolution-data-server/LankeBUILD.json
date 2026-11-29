@@ -1,6 +1,6 @@
 {
   "name": "evolution-data-server",
-  "version": "3.62.1",
+  "version": "3.62.2",
   "release": 12,
   "deps": [],
   "needed_so": [
@@ -90,7 +90,7 @@
     "zlib"
   ],
   "sources": [
-    "https://download.gnome.org/sources/evolution-data-server/3.62/evolution-data-server-3.62.1.tar.xz"
+    "https://download.gnome.org/sources/evolution-data-server/3.62/evolution-data-server-3.62.2.tar.xz"
   ],
   "work_sources": []
 }

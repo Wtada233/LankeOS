@@ -1,7 +1,7 @@
 {
   "name": "fcitx5-qt",
-  "version": "5.1.16",
-  "release": 4,
+  "version": "5.1.17",
+  "release": 5,
   "deps": [],
   "needed_so": [
     "libFcitx5Utils.so.2",
@@ -35,7 +35,7 @@
     "qt6-wayland"
   ],
   "sources": [
-    "https://github.com/fcitx/fcitx5-qt/archive/refs/tags/5.1.16.tar.gz"
+    "https://github.com/fcitx/fcitx5-qt/archive/refs/tags/5.1.17.tar.gz"
   ],
   "work_sources": []
 }

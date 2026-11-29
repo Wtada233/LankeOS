@@ -1,6 +1,6 @@
 {
   "name": "libetonyek",
-  "version": "0.1.13",
+  "version": "0.1.15",
   "release": 5,
   "deps": [],
   "needed_so": [
@@ -32,7 +32,7 @@
     "cppunit"
   ],
   "sources": [
-    "https://dev-www.libreoffice.org/src/libetonyek/libetonyek-0.1.13.tar.xz"
+    "https://dev-www.libreoffice.org/src/libetonyek/libetonyek-0.1.15.tar.xz"
   ],
   "work_sources": []
 }

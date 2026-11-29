@@ -1,5 +1,6 @@
 lankebuild_prepare() {
-    :
+    # 上游把 hatchling 钉在 ~=1.27.0（为 Python 3.9）；系统是 1.33，放宽上界
+    patch -Np1 -i "{WORK_DIR}/../relax-hatchling.patch"
 }
 
 lankebuild_build() {

@@ -1,7 +1,7 @@
 {
   "name": "kwin",
   "version": "6.8.3",
-  "release": 10,
+  "release": 11,
   "deps": [
     "qt5compat",
     "kf-kirigami",

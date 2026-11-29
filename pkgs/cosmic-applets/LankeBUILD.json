@@ -1,6 +1,6 @@
 {
   "name": "cosmic-applets",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "release": 2,
   "deps": [
     "cosmic-icon-theme",
@@ -34,7 +34,7 @@
     "wayland"
   ],
   "sources": [
-    "https://github.com/pop-os/cosmic-applets/archive/refs/tags/epoch-1.11.0.tar.gz"
+    "https://github.com/pop-os/cosmic-applets/archive/refs/tags/epoch-1.12.0.tar.gz"
   ],
   "work_sources": []
 }

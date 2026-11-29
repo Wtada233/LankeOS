@@ -1,6 +1,6 @@
 {
   "name": "python-argcomplete",
-  "version": "3.7.2",
+  "version": "3.8.0",
   "release": 6,
   "deps": [
     "python"
@@ -15,7 +15,7 @@
     "python-installer"
   ],
   "sources": [
-    "https://files.pythonhosted.org/packages/87/6f/5a73f04007ca950701765949209f068da628bd11f9c2da287278ce91e0ee/argcomplete-3.7.2.tar.gz"
+    "https://files.pythonhosted.org/packages/19/0d/ca63f1b8b706c70590d0a4acc9c3c94ea8ed4dd9c83b4f7af195868abe76/argcomplete-3.8.0.tar.gz"
   ],
   "work_sources": []
 }

@@ -1,6 +1,6 @@
 {
   "name": "firefox",
-  "version": "160.0.1",
+  "version": "161.0",
   "release": 8,
   "deps": [
     "ffmpeg"
@@ -81,7 +81,7 @@
     "zlib"
   ],
   "sources": [
-    "https://archive.mozilla.org/pub/firefox/releases/160.0.1/source/firefox-160.0.1.source.tar.xz"
+    "https://archive.mozilla.org/pub/firefox/releases/161.0/source/firefox-161.0.source.tar.xz"
   ],
   "work_sources": []
 }

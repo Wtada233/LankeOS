@@ -1,7 +1,7 @@
 {
   "name": "libplasma",
   "version": "6.8.3",
-  "release": 8,
+  "release": 9,
   "deps": [
     "qt5compat",
     "kf-kconfig",

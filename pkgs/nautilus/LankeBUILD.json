@@ -1,6 +1,6 @@
 {
   "name": "nautilus",
-  "version": "51.1",
+  "version": "51.2",
   "release": 5,
   "deps": [
     "gvfs",
@@ -9,7 +9,7 @@
   "needed_so": [
     "libX11.so.6",
     "libadwaita-1.so.0@LIBADWAITA_1_0",
-    "libc.so.6@{GLIBC_2.14,GLIBC_2.2.5,GLIBC_2.3.4,GLIBC_2.34,GLIBC_2.38,GLIBC_ABI_DT_RELR}",
+    "libc.so.6@{GLIBC_2.14,GLIBC_2.2.5,GLIBC_2.3.4,GLIBC_2.33,GLIBC_2.34,GLIBC_2.38,GLIBC_2.4,GLIBC_ABI_DT_RELR}",
     "libcairo.so.2",
     "libcloudproviders.so.0",
     "libgcc_s.so.1@{GCC_3.0,GCC_3.3.1}",
@@ -71,7 +71,7 @@
     "xdg-user-dirs-gtk"
   ],
   "sources": [
-    "https://download.gnome.org/sources/nautilus/51/nautilus-51.1.tar.xz"
+    "https://download.gnome.org/sources/nautilus/51/nautilus-51.2.tar.xz"
   ],
   "work_sources": []
 }

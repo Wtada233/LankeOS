@@ -1,7 +1,7 @@
 {
   "name": "plasma-pa",
   "version": "6.8.3",
-  "release": 6,
+  "release": 7,
   "deps": [
     "kirigami-addons",
     "sound-theme-freedesktop",

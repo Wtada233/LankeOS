@@ -1,6 +1,6 @@
 {
   "name": "cosmic-idle",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "release": 1,
   "deps": [
     "libxkbcommon",
@@ -23,7 +23,7 @@
     "wayland"
   ],
   "sources": [
-    "https://github.com/pop-os/cosmic-idle/archive/refs/tags/epoch-1.11.0.tar.gz"
+    "https://github.com/pop-os/cosmic-idle/archive/refs/tags/epoch-1.12.0.tar.gz"
   ],
   "work_sources": []
 }

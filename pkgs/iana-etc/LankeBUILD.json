@@ -1,6 +1,6 @@
 {
   "name": "iana-etc",
-  "version": "20261110",
+  "version": "20261119",
   "release": 3,
   "deps": [],
   "needed_so": [],
@@ -9,7 +9,7 @@
     "base-devel"
   ],
   "sources": [
-    "https://github.com/Mic92/iana-etc/releases/download/20261110/iana-etc-20261110.tar.gz"
+    "https://github.com/Mic92/iana-etc/releases/download/20261119/iana-etc-20261119.tar.gz"
   ],
   "work_sources": []
 }

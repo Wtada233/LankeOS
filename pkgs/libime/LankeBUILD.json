@@ -1,6 +1,6 @@
 {
   "name": "libime",
-  "version": "1.1.17",
+  "version": "1.1.18",
   "release": 4,
   "deps": [],
   "needed_so": [
@@ -30,7 +30,7 @@
     "zstd"
   ],
   "sources": [
-    "git+https://github.com/fcitx/libime@1.1.17"
+    "git+https://github.com/fcitx/libime@1.1.18"
   ],
   "work_sources": []
 }

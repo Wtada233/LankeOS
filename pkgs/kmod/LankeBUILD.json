@@ -1,6 +1,6 @@
 {
   "name": "kmod",
-  "version": "34.3",
+  "version": "34.4",
   "release": 4,
   "deps": [],
   "needed_so": [
@@ -23,7 +23,7 @@
     "zstd"
   ],
   "sources": [
-    "https://www.kernel.org/pub/linux/utils/kernel/kmod/kmod-34.3.tar.xz"
+    "https://www.kernel.org/pub/linux/utils/kernel/kmod/kmod-34.4.tar.xz"
   ],
   "work_sources": []
 }

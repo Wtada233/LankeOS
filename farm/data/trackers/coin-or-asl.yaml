@@ -6,3 +6,13 @@ sources:
     mode: tags
     tag-prefix: releases/
     template: https://github.com/coin-or-tools/ThirdParty-ASL/archive/refs/tags/{tag}.tar.gz
+  - tracker-template: script
+    version-var:
+      ver: sources[0]
+    script: |
+      set -e
+      # solver 版本由主源 tag 内的 get.ASL 决定，不能锁死 hash
+      script=$(curl -fsSL "https://raw.githubusercontent.com/coin-or-tools/ThirdParty-ASL/releases/${ver}/get.ASL")
+      solver=$(printf '%s\n' "$script" | sed -n 's/^coinasl=//p' | head -1)
+      test -n "$solver" || exit 1
+      echo "${ver}|https://coin-or-tools.github.io/ThirdParty-ASL/${solver}.tgz"

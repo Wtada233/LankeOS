@@ -1,20 +1,20 @@
 {
   "name": "libyaml",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "release": 3,
   "deps": [],
   "needed_so": [
     "libc.so.6@{GLIBC_2.14,GLIBC_2.2.5,GLIBC_2.3.4,GLIBC_ABI_DT_RELR}"
   ],
   "provides_soname": [
-    "libyaml-0.so.1",
+    "libyaml-0.so.2",
     "libyaml.so"
   ],
   "build_deps": [
     "base-devel"
   ],
   "sources": [
-    "https://github.com/yaml/libyaml/releases/download/0.2.6/yaml-0.2.6.tar.gz"
+    "https://github.com/yaml/libyaml/releases/download/0.2.7/yaml-0.2.7.tar.gz"
   ],
   "no_strip": false,
   "work_sources": []

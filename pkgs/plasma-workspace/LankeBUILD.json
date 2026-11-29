@@ -1,7 +1,7 @@
 {
   "name": "plasma-workspace",
   "version": "6.8.3",
-  "release": 12,
+  "release": 13,
   "deps": [
     "kf-kded",
     "kio-fuse",

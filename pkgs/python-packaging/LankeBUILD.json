@@ -1,6 +1,6 @@
 {
   "name": "python-packaging",
-  "version": "26.3",
+  "version": "26.4",
   "release": 6,
   "deps": [
     "python"
@@ -12,7 +12,7 @@
     "lanke-py-bootstrap"
   ],
   "sources": [
-    "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
+    "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
   ],
   "work_sources": []
 }

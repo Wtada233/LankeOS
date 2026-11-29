@@ -1,7 +1,7 @@
 {
   "name": "xdg-desktop-portal-kde",
   "version": "6.8.3",
-  "release": 5,
+  "release": 6,
   "deps": [
     "kio-fuse"
   ],

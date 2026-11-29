@@ -1,6 +1,6 @@
 {
   "name": "fcitx5-gtk",
-  "version": "5.1.7",
+  "version": "5.1.8",
   "release": 8,
   "deps": [
     "xwayland"
@@ -49,7 +49,7 @@
     "zlib"
   ],
   "sources": [
-    "https://github.com/fcitx/fcitx5-gtk/archive/refs/tags/5.1.7.tar.gz"
+    "https://github.com/fcitx/fcitx5-gtk/archive/refs/tags/5.1.8.tar.gz"
   ],
   "work_sources": []
 }

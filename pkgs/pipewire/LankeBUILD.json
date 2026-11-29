@@ -1,6 +1,6 @@
 {
   "name": "pipewire",
-  "version": "1.6.11",
+  "version": "1.6.12",
   "release": 6,
   "deps": [
     "bash"
@@ -63,7 +63,7 @@
     "sbc"
   ],
   "sources": [
-    "https://gitlab.freedesktop.org/pipewire/pipewire/-/archive/1.6.11/pipewire-1.6.11.tar.gz"
+    "https://gitlab.freedesktop.org/pipewire/pipewire/-/archive/1.6.12/pipewire-1.6.12.tar.gz"
   ],
   "work_sources": []
 }

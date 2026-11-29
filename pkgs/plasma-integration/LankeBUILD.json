@@ -1,7 +1,7 @@
 {
   "name": "plasma-integration",
   "version": "6.8.3",
-  "release": 8,
+  "release": 9,
   "deps": [
     "kf-qqc2-desktop-style",
     "qqc2-breeze-style"

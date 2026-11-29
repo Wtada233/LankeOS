@@ -1,7 +1,7 @@
 {
   "name": "libksysguard",
   "version": "6.8.3",
-  "release": 7,
+  "release": 8,
   "deps": [
     "qt5compat",
     "kf-kirigami",

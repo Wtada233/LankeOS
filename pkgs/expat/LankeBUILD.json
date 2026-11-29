@@ -1,6 +1,6 @@
 {
   "name": "expat",
-  "version": "2.10.0",
+  "version": "2.11.0",
   "release": 4,
   "deps": [],
   "needed_so": [
@@ -15,7 +15,7 @@
     "git"
   ],
   "sources": [
-    "https://github.com/libexpat/libexpat/releases/download/R_2_10_0/expat-2.10.0.tar.gz"
+    "https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.gz"
   ],
   "work_sources": []
 }

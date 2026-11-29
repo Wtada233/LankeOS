@@ -1,6 +1,6 @@
 {
   "name": "ripgrep",
-  "version": "15.2.0",
+  "version": "16.0.0",
   "release": 1,
   "deps": [],
   "needed_so": [
@@ -16,7 +16,7 @@
     "rust"
   ],
   "sources": [
-    "https://github.com/BurntSushi/ripgrep/archive/refs/tags/15.2.0.tar.gz"
+    "https://github.com/BurntSushi/ripgrep/archive/refs/tags/16.0.0.tar.gz"
   ],
   "work_sources": []
 }

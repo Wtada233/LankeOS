@@ -1,6 +1,6 @@
 {
   "name": "uasm",
-  "version": "2.57r",
+  "version": "2.60",
   "release": 2,
   "deps": [],
   "needed_so": [
@@ -11,7 +11,7 @@
     "base-devel"
   ],
   "sources": [
-    "https://github.com/Terraspace/UASM/archive/refs/tags/v2.57r.tar.gz"
+    "https://github.com/Terraspace/UASM/archive/refs/tags/v2.60.tar.gz"
   ],
   "work_sources": []
 }

@@ -1,6 +1,6 @@
 {
   "name": "which",
-  "version": "2.25",
+  "version": "2.26",
   "release": 3,
   "deps": [],
   "needed_so": [
@@ -11,7 +11,7 @@
     "base-devel"
   ],
   "sources": [
-    "https://ftpmirror.gnu.org/which/which-2.25.tar.gz"
+    "https://ftp.gnu.org/gnu/which/which-2.26.tar.gz"
   ],
   "work_sources": []
 }

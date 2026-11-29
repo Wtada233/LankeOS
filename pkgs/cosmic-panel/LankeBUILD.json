@@ -1,6 +1,6 @@
 {
   "name": "cosmic-panel",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "release": 2,
   "deps": [],
   "needed_so": [
@@ -20,7 +20,7 @@
     "wayland"
   ],
   "sources": [
-    "https://github.com/pop-os/cosmic-panel/archive/refs/tags/epoch-1.11.0.tar.gz"
+    "https://github.com/pop-os/cosmic-panel/archive/refs/tags/epoch-1.12.0.tar.gz"
   ],
   "work_sources": []
 }

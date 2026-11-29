@@ -1,13 +1,15 @@
 lankebuild_prepare() {
-    # mdds 3.x API（is_tree_valid → valid_tree），Arch 同款 mdds3.patch（-p0）
-    patch -N -p0 -i {WORK_DIR}/../mdds3.patch || patch -R --dry-run -p0 -i {WORK_DIR}/../mdds3.patch >/dev/null 2>&1 || exit 1
+    # 0.1.15 已内置 mdds 2/3 的 isTreeValid() 兼容层，无需补丁
+    :
 }
 
 lankebuild_build() {
-    # openSUSE 同款：gcc>=16 + mdds 3.x 需要 C++17（configure 的 C++11 探测首个空参通过，不覆盖）
-    export CXXFLAGS="$CXXFLAGS -std=gnu++17"
-    # 我们 mdds 是 3.x，显式 --with-mdds=3.0（默认 2.1 会找不到）
-    ./configure --prefix={PREFIX} --with-mdds=3.0
+    # mdds 4.0 的基线是 C++20
+    export CXXFLAGS="$CXXFLAGS -std=gnu++20"
+    # 不写死版本：取系统里最高的 mdds-<ver> pkg-config 模块
+    _mdds_pc=$(pkg-config --list-all | awk '$1 ~ /^mdds-[0-9]/ {print $1}' | sort -V | tail -1)
+    test -n "$_mdds_pc" || { echo "找不到 mdds pkg-config 模块" >&2; exit 1; }
+    ./configure --prefix={PREFIX} --with-mdds="${_mdds_pc#mdds-}"
     make -j$(nproc)
     make DESTDIR={STAGING_ROOT} install
 }

@@ -3,9 +3,8 @@
 # 基于 Arch Linux PKGBUILD 适配 LankeOS
 #
 # 用途：7-Zip 的 x86_64 构建要用它汇编 Asm/x86/*.asm（MASM 语法，nasm/yasm 不兼容）。
-# 上游 v2.57r（2024-08）之后未再发版，Arch 用 11 个 PR #216 的 cherry-pick 让它能在
-# GCC 14 / Clang 18 上构建 —— 这里把那些 cherry-pick 合成单条补丁（0001），
-# 构建期不再需要 git（源用 tag tarball而不是 git+ 克隆）。
+# 2.60 上游已重写 Linux 构建系统并自带 GCC/Clang、C99 修复；
+# 仅保留固定构建日期的 0002（可复现）。
 #
 # 与 Arch 的差异：
 #  - 不装 uasm-nocolor：那只是给终端用户去 ANSI 色的便捷 wrapper（内含从 superuser
@@ -26,14 +25,14 @@ lankebuild_prepare() {
             || { echo "补丁应用失败: $_p"; exit 1; }
     done
 
-    # 0002 把 __DATE__ 换成 @COMMIT_DATE@，这里填 tag v2.57r 的提交日期。
+    # 0002 把 __DATE__ 换成 @COMMIT_DATE@，这里填固定日期。
     # 写死而非取 git 时间：构建期不需要 git，且结果可复现（不受 locale / 构建日期影响）。
     sed -i 's/@COMMIT_DATE@/Aug 10 2024/' H/msgdef.h
 }
 
 lankebuild_build() {
-    # Makefile-Linux.mak 是 0001 里重命名出来的（上游叫 Makefile_Linux.mak）
-    make -f Makefile-Linux.mak CC="cc {CFLAGS}" LDFLAGS="{LDFLAGS}"
+    # 2.60 的标准 GCC 入口（Makefile_Linux.mak 只是转发）
+    make -f Makefile-Linux-GCC-64.mak CC="cc {CFLAGS}" LDFLAGS="{LDFLAGS}"
 }
 
 lankebuild_package() {

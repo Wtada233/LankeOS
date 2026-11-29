@@ -1,7 +1,7 @@
 {
   "name": "kdeplasma-addons",
   "version": "6.8.3",
-  "release": 11,
+  "release": 12,
   "deps": [
     "qt6-quick3d",
     "kwin",

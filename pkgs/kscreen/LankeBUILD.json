@@ -1,7 +1,7 @@
 {
   "name": "kscreen",
   "version": "6.8.3",
-  "release": 7,
+  "release": 8,
   "deps": [],
   "needed_so": [
     "libKF6ConfigCore.so.6",

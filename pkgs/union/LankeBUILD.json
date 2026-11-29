@@ -1,7 +1,7 @@
 {
   "name": "union",
   "version": "6.8.3",
-  "release": 1,
+  "release": 2,
   "deps": [],
   "needed_so": [
     "libKF6ColorScheme.so.6",

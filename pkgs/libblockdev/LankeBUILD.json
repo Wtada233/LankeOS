@@ -1,7 +1,7 @@
 {
   "name": "libblockdev",
   "version": "3.6.0",
-  "release": 5,
+  "release": 6,
   "deps": [],
   "needed_so": [
     "ld-linux-x86-64.so.2@GLIBC_2.3",
@@ -31,7 +31,7 @@
     "libudev.so.1@LIBUDEV_183",
     "libuuid.so.1@UUID_1.0",
     "libvolume_key.so.1",
-    "libyaml-0.so.1"
+    "libyaml-0.so.2"
   ],
   "provides_soname": [
     "libbd_btrfs.so",

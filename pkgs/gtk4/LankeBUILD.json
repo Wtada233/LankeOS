@@ -1,6 +1,6 @@
 {
   "name": "gtk4",
-  "version": "4.24.1",
+  "version": "4.24.2",
   "release": 4,
   "deps": [
     "xwayland"
@@ -98,7 +98,7 @@
     "wayland-protocols"
   ],
   "sources": [
-    "https://download.gnome.org/sources/gtk/4.24/gtk-4.24.1.tar.xz"
+    "https://download.gnome.org/sources/gtk/4.24/gtk-4.24.2.tar.xz"
   ],
   "work_sources": []
 }

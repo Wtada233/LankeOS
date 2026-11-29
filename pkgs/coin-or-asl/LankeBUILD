@@ -1,7 +1,12 @@
 lankebuild_prepare() {
     # solvers.tgz 解压到 work_root/solvers，链进 ThirdParty-ASL（Arch 同款）
     cd ThirdParty-ASL-*
-    ln -sf ../solvers .
+    # get.ASL 在解包 solvers 后会应用 errjmp.patch；这里对真实 solvers 目录处理
+    patch -d "{WORK_DIR}/solvers" -Np1 -i "$PWD/errjmp.patch" \
+        || patch -d "{WORK_DIR}/solvers" -R --dry-run -p1 -i "$PWD/errjmp.patch" >/dev/null 2>&1 \
+        || exit 1
+    rm -f solvers
+    ln -s "{WORK_DIR}/solvers" solvers
 }
 
 lankebuild_build() {
