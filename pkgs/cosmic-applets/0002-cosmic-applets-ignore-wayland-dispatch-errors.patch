@@ -1,0 +1,86 @@
+diff -ruN a/cosmic-applet-input-sources/src/wayland.rs b/cosmic-applet-input-sources/src/wayland.rs
+--- a/cosmic-applet-input-sources/src/wayland.rs	2026-11-25 05:12:03.000000000 +0800
++++ b/cosmic-applet-input-sources/src/wayland.rs	2026-12-04 20:08:53.839049936 +0800
+@@ -147,7 +147,11 @@
+         sender,
+     };
+     loop {
+-        event_queue.blocking_dispatch(&mut app_data).unwrap();
++        // A fatal dispatch error means the compositor connection is gone
++// (normally session logout); exit instead of panicking in a worker.
++        if event_queue.blocking_dispatch(&mut app_data).is_err() {
++            std::process::exit(0);
++        }
+     }
+ }
+ 
+diff -ruN a/cosmic-applet-minimize/src/wayland_handler.rs b/cosmic-applet-minimize/src/wayland_handler.rs
+--- a/cosmic-applet-minimize/src/wayland_handler.rs	2026-11-25 05:12:03.000000000 +0800
++++ b/cosmic-applet-minimize/src/wayland_handler.rs	2026-12-04 20:08:53.839158426 +0800
+@@ -158,7 +158,9 @@
+                 },
+             )
+             .unwrap();
+-        self.conn.flush().unwrap();
++        if self.conn.flush().is_err() {
++            return None;
++        }
+ 
+         let formats = session
+             .wait_while(|data| data.formats.is_none())
+@@ -207,7 +209,9 @@
+                 session: capture_session.clone(),
+             },
+         );
+-        self.conn.flush().unwrap();
++        if self.conn.flush().is_err() {
++            return None;
++        }
+ 
+         // TODO: wait for server to release buffer?
+         let res = session
+@@ -488,7 +492,11 @@
+         if app_data.exit {
+             break;
+         }
+-        event_loop.dispatch(None, &mut app_data).unwrap();
++        // A fatal dispatch error means the compositor connection is gone
++        // (normally session logout); exit instead of panicking in a worker.
++        if event_loop.dispatch(None, &mut app_data).is_err() {
++            std::process::exit(0);
++        }
+     }
+ }
+ 
+diff -ruN a/cosmic-applet-tiling/src/wayland.rs b/cosmic-applet-tiling/src/wayland.rs
+--- a/cosmic-applet-tiling/src/wayland.rs	2026-11-25 05:12:03.000000000 +0800
++++ b/cosmic-applet-tiling/src/wayland.rs	2026-12-04 20:08:53.839093556 +0800
+@@ -142,7 +142,11 @@
+                 })
+                 .unwrap();
+             while state.running {
+-                event_loop.dispatch(None, &mut state).unwrap();
++                // A fatal dispatch error means the compositor connection is gone
++// (normally session logout); exit instead of panicking in a worker.
++                if event_loop.dispatch(None, &mut state).is_err() {
++                    std::process::exit(0);
++                }
+             }
+         });
+     } else {
+diff -ruN a/cosmic-applet-workspaces/src/wayland.rs b/cosmic-applet-workspaces/src/wayland.rs
+--- a/cosmic-applet-workspaces/src/wayland.rs	2026-11-25 05:12:03.000000000 +0800
++++ b/cosmic-applet-workspaces/src/wayland.rs	2026-12-04 20:08:53.839112936 +0800
+@@ -100,7 +100,11 @@
+                 })
+                 .unwrap();
+             while state.running {
+-                event_loop.dispatch(None, &mut state).unwrap();
++                // A fatal dispatch error means the compositor connection is gone
++// (normally session logout); exit instead of panicking in a worker.
++                if event_loop.dispatch(None, &mut state).is_err() {
++                    std::process::exit(0);
++                }
+             }
+         });
+     } else {

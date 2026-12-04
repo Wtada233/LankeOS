@@ -1,0 +1,44 @@
+diff -ruN a/src/backend/mock.rs b/src/backend/mock.rs
+--- a/src/backend/mock.rs	2026-11-25 05:13:16.000000000 +0800
++++ b/src/backend/mock.rs	2026-12-04 20:08:53.876828437 +0800
+@@ -219,7 +219,9 @@
+         ]));
+         app_data.send_event(Event::CmdSender(cmd_sender));
+         loop {
+-            event_loop.dispatch(None, &mut app_data).unwrap();
++            if event_loop.dispatch(None, &mut app_data).is_err() {
++                break;
++            }
+         }
+     });
+     receiver
+diff -ruN a/src/backend/wayland/mod.rs b/src/backend/wayland/mod.rs
+--- a/src/backend/wayland/mod.rs	2026-11-25 05:13:16.000000000 +0800
++++ b/src/backend/wayland/mod.rs	2026-12-04 20:08:53.876800117 +0800
+@@ -335,7 +335,11 @@
+             .unwrap();
+ 
+         loop {
+-            event_loop.dispatch(None, &mut app_data).unwrap();
++            // A fatal dispatch error means the compositor connection is gone
++// (normally session logout); exit instead of panicking in a worker.
++            if event_loop.dispatch(None, &mut app_data).is_err() {
++                std::process::exit(0);
++            }
+         }
+     });
+ 
+diff -ruN a/src/backend/wayland/screencopy.rs b/src/backend/wayland/screencopy.rs
+--- a/src/backend/wayland/screencopy.rs	2026-11-25 05:13:16.000000000 +0800
++++ b/src/backend/wayland/screencopy.rs	2026-12-04 20:08:53.876848987 +0800
+@@ -72,7 +72,9 @@
+                 capture: Arc::downgrade(capture),
+             },
+         );
+-        conn.flush().unwrap();
++        if conn.flush().is_err() {
++            return;
++        }
+     }
+ }
+ 

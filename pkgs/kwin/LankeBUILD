@@ -1,5 +1,25 @@
 lankebuild_prepare() {
-    :
+    # 6.8.3 回归：input backend 在 InputRedirection 构造期间初始化，libinput 会同步派发
+    # 积压事件，此时 input() 返回的 s_self 尚未赋值，指针一动就在 syncTabletWithMouse
+    # 空指针崩溃（BUG 528824 / 重复 529251）。两处都在 6.8.4 修，这里按 Arch 6.8.3-3
+    # 的做法 cherry-pick。
+    #
+    # 容错：patch -N 对"已应用"返回非 0。forward 失败 + 反向 dry-run 成功 = 已应用 → 跳过；
+    # 两者都失败才报错。上游将来纳入这两个修复后，补丁自动变 no-op。
+    _apply_patch() {
+        patch -Np1 -i "$1" && return 0
+        if patch -R --dry-run -p1 -i "$1" >/dev/null 2>&1; then
+            echo ":: 补丁已应用，跳过：$1"
+            return 0
+        fi
+        echo ":: 补丁应用失败：$1" >&2
+        return 1
+    }
+
+    # 把 setupInputBackends() 从构造函数挪到 s_self 赋值之后
+    _apply_patch "{WORK_DIR}/../0001-input-only-init-backends-after-InputRedirection.patch"
+    # 启动时只派发 ADDED 事件，其余事件推迟到 KWin 初始化完成
+    _apply_patch "{WORK_DIR}/../0002-backends-libinput-only-process-device-add-events-on-startup.patch"
 }
 
 lankebuild_build() {

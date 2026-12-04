@@ -1,6 +1,12 @@
 lankebuild_prepare() {
-    # Prepare environment
-    :
+    # VT release 后 seat->cur_vt 被置为 -1；此时客户端断开，seat_remove_client 仍拿
+    # 它去 vt_close()，terminal_open(-1) 触发 get_tty_path 里的 assert 使 seatd abort。
+    # 上游 master 已改成用 client->session（客户端打开 seat 时记下的 VT），这里回移。
+    #
+    # 容错：forward 失败 + 反向 dry-run 成功 = 已应用 → 跳过。
+    patch -Np1 -i "{WORK_DIR}/../0001-seat-close-client-session-vt.patch" \
+        || patch -R --dry-run -p1 -i "{WORK_DIR}/../0001-seat-close-client-session-vt.patch" >/dev/null 2>&1 \
+        || exit 1
 }
 
 lankebuild_build() {

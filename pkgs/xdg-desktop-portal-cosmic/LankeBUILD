@@ -1,4 +1,14 @@
 lankebuild_prepare() {
+    # 注销时主线程先返回、进入 exit() 跑 atexit 析构（Mesa 等），而 iced 的
+    # Wayland 辅助线程还在派发/析构 proxy，wl_proxy_destroy 踩到已释放对象
+    # （SIGSEGV）。改成 app::run() 返回后直接 _exit，跳掉 exit handlers；
+    # 辅助线程的致命 dispatch 错误也直接 _exit，避免 unwind 时析构 proxy。
+    #
+    # 容错：forward 失败 + 反向 dry-run 成功 = 已应用 → 跳过。
+    patch -Np1 -i "{WORK_DIR}/../0001-portal-exit-without-atexit.patch" \
+        || patch -R --dry-run -p1 -i "{WORK_DIR}/../0001-portal-exit-without-atexit.patch" >/dev/null 2>&1 \
+        || exit 1
+
     cargo fetch --locked
 }
 

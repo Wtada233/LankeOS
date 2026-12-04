@@ -1,0 +1,16 @@
+diff -ruN a/src/wayland.rs b/src/wayland.rs
+--- a/src/wayland.rs	2026-11-25 06:07:07.000000000 +0800
++++ b/src/wayland.rs	2026-12-04 20:08:53.870163161 +0800
+@@ -181,7 +181,11 @@
+         current_layout: 0,
+     };
+     while app_data.running {
+-        event_loop.dispatch(None, &mut app_data).unwrap();
++        // A fatal dispatch error means the compositor connection is gone
++// (normally session logout); exit instead of panicking in a worker.
++        if event_loop.dispatch(None, &mut app_data).is_err() {
++            std::process::exit(0);
++        }
+     }
+ }
+ 

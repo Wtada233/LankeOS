@@ -1,0 +1,48 @@
+diff -ruN a/src/lib.rs b/src/lib.rs
+--- a/src/lib.rs	2026-11-25 06:36:09.000000000 +0800
++++ b/src/lib.rs	2026-12-04 20:08:53.885679269 +0800
+@@ -810,11 +810,9 @@
+                     device.frame(0, 1); // TODO
+                 }
+                 if frame_pointer | frame_scroll {
+-                    self.ei_conn
+-                        .as_ref()
+-                        .unwrap()
+-                        .flush()
+-                        .expect("failed to flush EI connection");
++                    if let Some(conn) = self.ei_conn.as_ref() {
++                        let _ = conn.flush();
++                    }
+                 }
+             }
+             Message::Focus(id) => {
+@@ -896,11 +894,9 @@
+ 
+                     // TODO device frame
+                     device.frame(0, 1); // TODO
+-                    self.ei_conn
+-                        .as_ref()
+-                        .unwrap()
+-                        .flush()
+-                        .expect("failed to flush EI connection");
++                    if let Some(conn) = self.ei_conn.as_ref() {
++                        let _ = conn.flush();
++                    }
+                 }
+             }
+             Message::SetAppTheme(app_theme) => {
+@@ -1226,11 +1222,9 @@
+ 
+                                     // TODO device frame
+                                     device.frame(0, 1); // TODO
+-                                    self.ei_conn
+-                                        .as_ref()
+-                                        .unwrap()
+-                                        .flush()
+-                                        .expect("failed to flush EI connection");
++                                    if let Some(conn) = self.ei_conn.as_ref() {
++                                        let _ = conn.flush();
++                                    }
+                                 }
+                             }
+                             // Toggle scrolling on right thumb

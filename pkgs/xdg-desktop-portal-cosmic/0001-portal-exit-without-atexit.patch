@@ -1,0 +1,56 @@
+diff -ruN a/src/main.rs b/src/main.rs
+--- a/src/main.rs	2026-11-25 06:37:02.000000000 +0800
++++ b/src/main.rs	2026-12-04 21:37:25.803256636 +0800
+@@ -338,6 +338,10 @@
+     }
+ }
+ 
++unsafe extern "C" {
++    fn _exit(status: i32) -> !;
++}
++
+ fn main() -> cosmic::iced::Result {
+     let trace = tracing_subscriber::registry();
+     let env_filter = EnvFilter::builder()
+@@ -370,5 +374,9 @@
+ 
+     localize::localize();
+ 
+-    app::run()
++    let result = app::run();
++    // iced's Wayland helper thread can still be dispatching while the
++    // normal exit path runs atexit handlers (Mesa etc.); that races with
++    // proxy teardown and crashes in wl_proxy_destroy. Skip those handlers.
++    unsafe { _exit(if result.is_ok() { 0 } else { 1 }) }
+ }
+diff -ruN a/src/wayland/mod.rs b/src/wayland/mod.rs
+--- a/src/wayland/mod.rs	2026-11-25 06:37:02.000000000 +0800
++++ b/src/wayland/mod.rs	2026-12-04 21:37:25.803349275 +0800
+@@ -37,6 +37,10 @@
+ 
+ use crate::buffer;
+ 
++unsafe extern "C" {
++    fn _exit(status: i32) -> !;
++}
++
+ mod cursor_stream;
+ pub use cursor_stream::{CursorFrame, CursorStream};
+ mod gbm_devices;
+@@ -351,8 +355,14 @@
+                     Err(err @ DispatchError::BadMessage { .. }) => {
+                         tracing::error!("wayland dispatch: {}", err);
+                     }
+-                    // Protocol or I/O error; the connection is unusable
+-                    Err(err) => panic!("wayland dispatch: {}", err),
++                    // Protocol or I/O error; the connection is unusable.
++                    Err(err) => {
++                        tracing::error!("wayland dispatch: {}", err);
++                        // Unwinding drops the proxy handles while the main
++                        // thread may be tearing down the same display, which
++                        // crashes in wl_proxy_destroy. Terminate immediately.
++                        unsafe { _exit(1) }
++                    }
+                 }
+             }
+         });

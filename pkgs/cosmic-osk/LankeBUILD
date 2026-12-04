@@ -1,4 +1,10 @@
 lankebuild_prepare() {
+    # libei 连接在会话结束时断开，flush 失败；原来 flush 失败直接 expect
+    # panic（ei_conn 还先 unwrap）。改为连接不存在或 flush 失败都安静跳过。
+    patch -Np1 -i "{WORK_DIR}/../0001-cosmic-osk-ignore-ei-flush-errors.patch" \
+        || patch -R --dry-run -p1 -i "{WORK_DIR}/../0001-cosmic-osk-ignore-ei-flush-errors.patch" >/dev/null 2>&1 \
+        || exit 1
+
     cargo fetch --locked
 }
 

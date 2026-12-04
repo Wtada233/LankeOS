@@ -5,6 +5,13 @@ lankebuild_prepare() {
         || patch -R --dry-run -p1 -i "{WORK_DIR}/../0001-cosmic-applets-reset-sigpipe.patch" >/dev/null 2>&1 \
         || exit 1
 
+    # 注销时 Wayland socket 断开，dispatch 返回 BrokenPipe；各 applet 的
+    # 事件线程直接 .unwrap()，panic=abort 后又是一个 SIGABRT core。
+    # 改成致命错误直接退出进程（连接已不可用，退出是正确结果）。
+    patch -Np1 -i "{WORK_DIR}/../0002-cosmic-applets-ignore-wayland-dispatch-errors.patch" \
+        || patch -R --dry-run -p1 -i "{WORK_DIR}/../0002-cosmic-applets-ignore-wayland-dispatch-errors.patch" >/dev/null 2>&1 \
+        || exit 1
+
     cargo fetch --locked
 }
 

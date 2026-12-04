@@ -1,6 +1,14 @@
 lankebuild_prepare() {
     patch -Np1 -i "{WORK_DIR}/../cosmic-greeter-display-manager.patch"
     patch -Np1 -i "{WORK_DIR}/../cosmic-greeter-use-login-pam.patch"
+
+    # 会话结束时 Wayland 连接断开，键盘布局线程的 blocking_dispatch 返回
+    # BrokenPipe；原来直接 unwrap，panic 后连带 greeter 死掉。连接已不可用，
+    # 致命错误直接退出进程。
+    patch -Np1 -i "{WORK_DIR}/../cosmic-greeter-ignore-wayland-dispatch-errors.patch" \
+        || patch -R --dry-run -p1 -i "{WORK_DIR}/../cosmic-greeter-ignore-wayland-dispatch-errors.patch" >/dev/null 2>&1 \
+        || exit 1
+
     cargo fetch --locked
 }
 
