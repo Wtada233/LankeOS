@@ -1,6 +1,6 @@
 {
   "name": "drkonqi",
-  "version": "6.8.3",
+  "version": "6.8.4",
   "release": 6,
   "deps": [],
   "needed_so": [
@@ -68,7 +68,7 @@
     "qt6-declarative"
   ],
   "sources": [
-    "https://download.kde.org/stable/plasma/6.8.3/drkonqi-6.8.3.tar.xz"
+    "https://download.kde.org/stable/plasma/6.8.4/drkonqi-6.8.4.tar.xz"
   ],
   "work_sources": []
 }

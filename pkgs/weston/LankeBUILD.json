@@ -1,6 +1,6 @@
 {
   "name": "weston",
-  "version": "16.0.2",
+  "version": "16.0.91",
   "release": 6,
   "deps": [],
   "needed_so": [
@@ -9,6 +9,7 @@
     "libXcursor.so.1",
     "libc.so.6@{GLIBC_2.11,GLIBC_2.14,GLIBC_2.17,GLIBC_2.2.5,GLIBC_2.22,GLIBC_2.27,GLIBC_2.28,GLIBC_2.3,GLIBC_2.3.2,GLIBC_2.3.4,GLIBC_2.32,GLIBC_2.33,GLIBC_2.34,GLIBC_2.38,GLIBC_2.4,GLIBC_2.7,GLIBC_2.8,GLIBC_2.9,GLIBC_ABI_DT_RELR}",
     "libcairo.so.2",
+    "libdecor-0.so.0",
     "libdisplay-info.so.3",
     "libdrm.so.2",
     "libevdev.so.2@LIBEVDEV_1",
@@ -42,8 +43,8 @@
     "libxkbcommon.so.0@V_0.5.0"
   ],
   "provides_soname": [
-    "libweston-16.so",
-    "libweston-16.so.0"
+    "libweston-17.so",
+    "libweston-17.so.0"
   ],
   "build_deps": [
     "base-devel",
@@ -53,6 +54,7 @@
     "glib",
     "glslang",
     "lcms2",
+    "libdecor",
     "libdisplay-info",
     "libdrm",
     "libevdev",
@@ -83,7 +85,7 @@
     "wayland-protocols"
   ],
   "sources": [
-    "https://gitlab.freedesktop.org/wayland/weston/-/releases/16.0.2/downloads/weston-16.0.2.tar.xz"
+    "https://gitlab.freedesktop.org/wayland/weston/-/releases/16.0.91/downloads/weston-16.0.91.tar.xz"
   ],
   "work_sources": []
 }

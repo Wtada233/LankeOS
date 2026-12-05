@@ -1,6 +1,6 @@
 {
   "name": "kdeplasma-addons",
-  "version": "6.8.3",
+  "version": "6.8.4",
   "release": 12,
   "deps": [
     "qt6-quick3d",
@@ -107,7 +107,7 @@
     "rust"
   ],
   "sources": [
-    "https://download.kde.org/stable/plasma/6.8.3/kdeplasma-addons-6.8.3.tar.xz"
+    "https://download.kde.org/stable/plasma/6.8.4/kdeplasma-addons-6.8.4.tar.xz"
   ],
   "work_sources": [],
   "farm_flags": [

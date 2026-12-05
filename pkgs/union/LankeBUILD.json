@@ -1,6 +1,6 @@
 {
   "name": "union",
-  "version": "6.8.3",
+  "version": "6.8.4",
   "release": 2,
   "deps": [],
   "needed_so": [
@@ -48,7 +48,7 @@
     "zlib"
   ],
   "sources": [
-    "https://download.kde.org/stable/plasma/6.8.3/union-6.8.3.tar.xz"
+    "https://download.kde.org/stable/plasma/6.8.4/union-6.8.4.tar.xz"
   ],
   "work_sources": []
 }

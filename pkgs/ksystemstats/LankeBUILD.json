@@ -1,6 +1,6 @@
 {
   "name": "ksystemstats",
-  "version": "6.8.3",
+  "version": "6.8.4",
   "release": 3,
   "deps": [],
   "needed_so": [
@@ -41,7 +41,7 @@
     "qt6-base"
   ],
   "sources": [
-    "https://download.kde.org/stable/plasma/6.8.3/ksystemstats-6.8.3.tar.xz"
+    "https://download.kde.org/stable/plasma/6.8.4/ksystemstats-6.8.4.tar.xz"
   ],
   "work_sources": []
 }

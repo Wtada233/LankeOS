@@ -1,6 +1,6 @@
 {
   "name": "b3sum",
-  "version": "1.8.8",
+  "version": "1.8.9",
   "release": 1,
   "deps": [],
   "needed_so": [
@@ -19,7 +19,7 @@
     "rust"
   ],
   "sources": [
-    "https://github.com/BLAKE3-team/BLAKE3/archive/refs/tags/1.8.8.tar.gz"
+    "https://github.com/BLAKE3-team/BLAKE3/archive/refs/tags/1.8.9.tar.gz"
   ],
   "work_sources": []
 }

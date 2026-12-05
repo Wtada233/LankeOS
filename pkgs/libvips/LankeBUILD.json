@@ -1,6 +1,6 @@
 {
   "name": "libvips",
-  "version": "8.18.8",
+  "version": "8.19.0",
   "release": 3,
   "deps": [],
   "needed_so": [
@@ -83,7 +83,7 @@
     "zlib"
   ],
   "sources": [
-    "https://github.com/libvips/libvips/releases/download/v8.18.8/vips-8.18.8.tar.xz"
+    "https://github.com/libvips/libvips/releases/download/v8.19.0/vips-8.19.0.tar.xz"
   ],
   "work_sources": []
 }

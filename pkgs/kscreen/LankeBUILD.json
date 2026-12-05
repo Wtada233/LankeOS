@@ -1,6 +1,6 @@
 {
   "name": "kscreen",
-  "version": "6.8.3",
+  "version": "6.8.4",
   "release": 8,
   "deps": [],
   "needed_so": [
@@ -59,7 +59,7 @@
     "wayland-protocols"
   ],
   "sources": [
-    "https://download.kde.org/stable/plasma/6.8.3/kscreen-6.8.3.tar.xz"
+    "https://download.kde.org/stable/plasma/6.8.4/kscreen-6.8.4.tar.xz"
   ],
   "work_sources": []
 }

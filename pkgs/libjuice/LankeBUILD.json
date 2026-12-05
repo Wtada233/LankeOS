@@ -1,6 +1,6 @@
 {
   "name": "libjuice",
-  "version": "1.7.5",
+  "version": "1.7.6",
   "release": 1,
   "deps": [],
   "needed_so": [
@@ -16,7 +16,7 @@
     "ninja"
   ],
   "sources": [
-    "https://github.com/paullouisageneau/libjuice/archive/refs/tags/v1.7.5.tar.gz"
+    "https://github.com/paullouisageneau/libjuice/archive/refs/tags/v1.7.6.tar.gz"
   ],
   "work_sources": []
 }

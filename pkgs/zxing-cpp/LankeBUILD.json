@@ -1,6 +1,6 @@
 {
   "name": "zxing-cpp",
-  "version": "3.2.0",
+  "version": "3.2.1-pod1",
   "release": 2,
   "deps": [],
   "needed_so": [
@@ -23,7 +23,7 @@
     "zint"
   ],
   "sources": [
-    "https://github.com/zxing-cpp/zxing-cpp/archive/refs/tags/v3.2.0.tar.gz"
+    "https://github.com/zxing-cpp/zxing-cpp/archive/refs/tags/v3.2.1-pod1.tar.gz"
   ],
   "work_sources": []
 }

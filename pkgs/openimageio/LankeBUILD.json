@@ -1,11 +1,12 @@
 {
   "name": "openimageio",
-  "version": "3.2.2.0",
+  "version": "3.2.3.0",
   "release": 8,
   "deps": [],
   "needed_so": [
     "ld-linux-x86-64.so.2@GLIBC_2.3",
     "libIex-3_5.so.34",
+    "libIlmThread-3_5.so.34",
     "libImath-3_2.so.30",
     "libOpenColorIO.so.2.6",
     "libOpenEXR-3_5.so.34",
@@ -77,7 +78,7 @@
     "imath"
   ],
   "sources": [
-    "https://github.com/OpenImageIO/oiio/archive/refs/tags/v3.2.2.0.tar.gz"
+    "https://github.com/OpenImageIO/oiio/archive/refs/tags/v3.2.3.0.tar.gz"
   ],
   "work_sources": []
 }

@@ -1,6 +1,6 @@
 {
   "name": "wpa_supplicant",
-  "version": "2.12",
+  "version": "2.12.1",
   "release": 5,
   "deps": [],
   "needed_so": [
@@ -22,7 +22,7 @@
     "readline"
   ],
   "sources": [
-    "https://w1.fi/releases/wpa_supplicant-2.12.tar.gz"
+    "https://w1.fi/releases/wpa_supplicant-2.12.1.tar.gz"
   ],
   "work_sources": []
 }

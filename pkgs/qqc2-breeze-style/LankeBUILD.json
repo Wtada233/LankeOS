@@ -1,6 +1,6 @@
 {
   "name": "qqc2-breeze-style",
-  "version": "6.8.3",
+  "version": "6.8.4",
   "release": 8,
   "deps": [],
   "needed_so": [
@@ -33,7 +33,7 @@
     "qt6-declarative"
   ],
   "sources": [
-    "https://download.kde.org/stable/plasma/6.8.3/qqc2-breeze-style-6.8.3.tar.xz"
+    "https://download.kde.org/stable/plasma/6.8.4/qqc2-breeze-style-6.8.4.tar.xz"
   ],
   "work_sources": []
 }

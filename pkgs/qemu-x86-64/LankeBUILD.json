@@ -1,6 +1,6 @@
 {
   "name": "qemu-x86-64",
-  "version": "11.1.3",
+  "version": "11.1.4",
   "release": 5,
   "deps": [
     "xwayland"
@@ -41,7 +41,7 @@
     "libseccomp.so.2",
     "libslirp.so.0@{SLIRP_4.0,SLIRP_4.1,SLIRP_4.5,SLIRP_4.7,SLIRP_4.9}",
     "libudev.so.1@LIBUDEV_183",
-    "liburing.so.2@{LIBURING_2.0,LIBURING_2.3}",
+    "liburing.so.2@{LIBURING_2.0,LIBURING_2.10,LIBURING_2.3}",
     "libusb-1.0.so.0",
     "libvirglrenderer.so.1",
     "libxkbcommon.so.0@V_0.5.0",
@@ -90,7 +90,7 @@
     "zstd"
   ],
   "sources": [
-    "https://download.qemu.org/qemu-11.1.3.tar.xz"
+    "https://download.qemu.org/qemu-11.1.4.tar.xz"
   ],
   "work_sources": []
 }

@@ -1,6 +1,6 @@
 {
   "name": "libpathrs",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "release": 1,
   "deps": [],
   "needed_so": [
@@ -11,14 +11,14 @@
   "provides_soname": [
     "libpathrs.so",
     "libpathrs.so.0",
-    "libpathrs.so.0.2.6"
+    "libpathrs.so.0.2.7"
   ],
   "build_deps": [
     "base-devel",
     "rust"
   ],
   "sources": [
-    "https://github.com/cyphar/libpathrs/releases/download/v0.2.6/libpathrs-0.2.6.tar.xz"
+    "https://github.com/cyphar/libpathrs/releases/download/v0.2.7/libpathrs-0.2.7.tar.xz"
   ],
   "work_sources": []
 }

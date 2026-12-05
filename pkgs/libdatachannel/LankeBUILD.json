@@ -1,6 +1,6 @@
 {
   "name": "libdatachannel",
-  "version": "0.24.8",
+  "version": "0.25.0",
   "release": 3,
   "deps": [],
   "needed_so": [
@@ -16,7 +16,7 @@
   ],
   "provides_soname": [
     "libdatachannel.so",
-    "libdatachannel.so.0.24"
+    "libdatachannel.so.0.25"
   ],
   "build_deps": [
     "base-devel",
@@ -26,7 +26,7 @@
     "ninja"
   ],
   "sources": [
-    "git+https://github.com/paullouisageneau/libdatachannel@v0.24.8"
+    "git+https://github.com/paullouisageneau/libdatachannel@v0.25.0"
   ],
   "work_sources": []
 }

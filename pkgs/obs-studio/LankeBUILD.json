@@ -26,7 +26,7 @@
     "libavutil.so.61@LIBAVUTIL_61",
     "libc.so.6@{GLIBC_2.14,GLIBC_2.15,GLIBC_2.16,GLIBC_2.17,GLIBC_2.2.5,GLIBC_2.27,GLIBC_2.3,GLIBC_2.3.2,GLIBC_2.32,GLIBC_2.33,GLIBC_2.34,GLIBC_2.38,GLIBC_2.7,GLIBC_ABI_DT_RELR}",
     "libcurl.so.4",
-    "libdatachannel.so.0.24",
+    "libdatachannel.so.0.25",
     "libdrm.so.2",
     "libfontconfig.so.1",
     "libfreetype.so.6",
@@ -124,5 +124,5 @@
     "git+https://github.com/obsproject/obs-studio@33.0.3"
   ],
   "work_sources": [],
-  "release": 11
+  "release": 12
 }

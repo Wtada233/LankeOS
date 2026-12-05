@@ -1,6 +1,6 @@
 {
   "name": "samba",
-  "version": "4.25.1",
+  "version": "4.25.2",
   "release": 13,
   "deps": [
     "python-dnspython",
@@ -51,8 +51,8 @@
     "libndr-nbt.so@NDR_NBT_0.0.1",
     "libndr-standard.so.0@NDR_STANDARD_0.0.1",
     "libndr-standard.so@NDR_STANDARD_0.0.1",
-    "libndr.so.6@{NDR_0.0.1,NDR_0.0.2,NDR_0.0.3,NDR_0.0.4,NDR_0.0.5,NDR_0.0.6,NDR_0.0.7,NDR_0.0.8,NDR_0.0.9,NDR_0.1.0,NDR_0.1.1,NDR_0.1.2,NDR_0.2.0,NDR_0.2.1,NDR_1.0.0,NDR_1.0.1,NDR_1.0.2,NDR_2.0.0,NDR_3.0.0,NDR_3.0.1,NDR_3.0.2,NDR_4.0.0,NDR_5.0.0,NDR_6.0.0,NDR_6.1.0}",
-    "libndr.so@{NDR_0.0.1,NDR_0.0.2,NDR_0.0.3,NDR_0.0.4,NDR_0.0.5,NDR_0.0.6,NDR_0.0.7,NDR_0.0.8,NDR_0.0.9,NDR_0.1.0,NDR_0.1.1,NDR_0.1.2,NDR_0.2.0,NDR_0.2.1,NDR_1.0.0,NDR_1.0.1,NDR_1.0.2,NDR_2.0.0,NDR_3.0.0,NDR_3.0.1,NDR_3.0.2,NDR_4.0.0,NDR_5.0.0,NDR_6.0.0,NDR_6.1.0}",
+    "libndr.so.6@{NDR_0.0.1,NDR_0.0.2,NDR_0.0.3,NDR_0.0.4,NDR_0.0.5,NDR_0.0.6,NDR_0.0.7,NDR_0.0.8,NDR_0.0.9,NDR_0.1.0,NDR_0.1.1,NDR_0.1.2,NDR_0.2.0,NDR_0.2.1,NDR_1.0.0,NDR_1.0.1,NDR_1.0.2,NDR_2.0.0,NDR_3.0.0,NDR_3.0.1,NDR_3.0.2,NDR_4.0.0,NDR_5.0.0,NDR_6.0.0,NDR_6.1.0,NDR_6.2.0}",
+    "libndr.so@{NDR_0.0.1,NDR_0.0.2,NDR_0.0.3,NDR_0.0.4,NDR_0.0.5,NDR_0.0.6,NDR_0.0.7,NDR_0.0.8,NDR_0.0.9,NDR_0.1.0,NDR_0.1.1,NDR_0.1.2,NDR_0.2.0,NDR_0.2.1,NDR_1.0.0,NDR_1.0.1,NDR_1.0.2,NDR_2.0.0,NDR_3.0.0,NDR_3.0.1,NDR_3.0.2,NDR_4.0.0,NDR_5.0.0,NDR_6.0.0,NDR_6.1.0,NDR_6.2.0}",
     "libnetapi.so.1@NETAPI_1.0.0",
     "libnetapi.so@NETAPI_1.0.0",
     "libnss_winbind.so.2@NSS_WINBIND_2",
@@ -115,7 +115,7 @@
     "zlib"
   ],
   "sources": [
-    "https://github.com/samba-team/samba/archive/refs/tags/samba-4.25.1.tar.gz"
+    "https://github.com/samba-team/samba/archive/refs/tags/samba-4.25.2.tar.gz"
   ],
   "work_sources": [],
   "farm_flags": [

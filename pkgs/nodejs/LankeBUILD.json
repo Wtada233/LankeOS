@@ -1,6 +1,6 @@
 {
   "name": "nodejs",
-  "version": "26.13.1",
+  "version": "26.14.0",
   "release": 7,
   "deps": [
     "bash",
@@ -10,7 +10,7 @@
     "ld-linux-x86-64.so.2@GLIBC_2.2.5",
     "libbrotlidec.so.1",
     "libbrotlienc.so.1",
-    "libc.so.6@{GLIBC_2.10,GLIBC_2.12,GLIBC_2.14,GLIBC_2.15,GLIBC_2.16,GLIBC_2.17,GLIBC_2.2.5,GLIBC_2.25,GLIBC_2.27,GLIBC_2.28,GLIBC_2.3,GLIBC_2.3.2,GLIBC_2.3.4,GLIBC_2.32,GLIBC_2.33,GLIBC_2.34,GLIBC_2.38,GLIBC_2.4,GLIBC_2.6,GLIBC_2.7,GLIBC_2.9}",
+    "libc.so.6@{GLIBC_2.10,GLIBC_2.12,GLIBC_2.14,GLIBC_2.15,GLIBC_2.16,GLIBC_2.17,GLIBC_2.2.5,GLIBC_2.25,GLIBC_2.27,GLIBC_2.28,GLIBC_2.3,GLIBC_2.3.2,GLIBC_2.3.4,GLIBC_2.32,GLIBC_2.33,GLIBC_2.34,GLIBC_2.38,GLIBC_2.4,GLIBC_2.6,GLIBC_2.7,GLIBC_2.9,GLIBC_ABI_DT_RELR}",
     "libcrypto.so.4@{OPENSSL_4.0.0,OPENSSL_4.1.0}",
     "libffi.so.8@{LIBFFI_BASE_8.0,LIBFFI_CALL_PLAN_8.4,LIBFFI_CLOSURE_8.0}",
     "libgcc_s.so.1@{GCC_12.0.0,GCC_3.0}",
@@ -36,7 +36,7 @@
     "zstd"
   ],
   "sources": [
-    "https://nodejs.org/dist/v26.13.1/node-v26.13.1.tar.xz"
+    "https://nodejs.org/dist/v26.14.0/node-v26.14.0.tar.xz"
   ],
   "work_sources": []
 }

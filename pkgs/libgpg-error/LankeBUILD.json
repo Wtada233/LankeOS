@@ -1,6 +1,6 @@
 {
   "name": "libgpg-error",
-  "version": "1.61",
+  "version": "1.62",
   "release": 3,
   "deps": [
     "bash"
@@ -16,7 +16,8 @@
     "base-devel"
   ],
   "sources": [
-    "https://www.gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-1.61.tar.bz2"
+    "https://www.gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-1.62.tar.bz2"
   ],
-  "no_strip": false
+  "no_strip": false,
+  "work_sources": []
 }

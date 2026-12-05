@@ -1,6 +1,6 @@
 {
   "name": "plasma-workspace",
-  "version": "6.8.3",
+  "version": "6.8.4",
   "release": 13,
   "deps": [
     "kf-kded",
@@ -257,7 +257,7 @@
     "zlib"
   ],
   "sources": [
-    "https://download.kde.org/stable/plasma/6.8.3/plasma-workspace-6.8.3.tar.xz"
+    "https://download.kde.org/stable/plasma/6.8.4/plasma-workspace-6.8.4.tar.xz"
   ],
   "work_sources": []
 }

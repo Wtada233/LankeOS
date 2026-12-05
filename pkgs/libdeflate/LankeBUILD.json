@@ -1,6 +1,6 @@
 {
   "name": "libdeflate",
-  "version": "1.26",
+  "version": "1.27",
   "release": 2,
   "deps": [],
   "needed_so": [
@@ -16,7 +16,7 @@
     "ninja"
   ],
   "sources": [
-    "https://github.com/ebiggers/libdeflate/archive/refs/tags/v1.26.tar.gz"
+    "https://github.com/ebiggers/libdeflate/archive/refs/tags/v1.27.tar.gz"
   ],
   "work_sources": []
 }

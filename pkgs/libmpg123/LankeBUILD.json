@@ -1,6 +1,6 @@
 {
   "name": "libmpg123",
-  "version": "1.33.7",
+  "version": "1.34.1",
   "release": 2,
   "deps": [],
   "needed_so": [
@@ -26,7 +26,7 @@
     "pipewire"
   ],
   "sources": [
-    "https://www.mpg123.de/download/mpg123-1.33.7.tar.bz2"
+    "https://www.mpg123.de/download/mpg123-1.34.1.tar.bz2"
   ],
   "work_sources": []
 }

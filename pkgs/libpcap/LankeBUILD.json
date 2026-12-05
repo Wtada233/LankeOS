@@ -15,7 +15,8 @@
     "libpcap.so.1"
   ],
   "build_deps": [
-    "base-devel"
+    "base-devel",
+    "dbus"
   ],
   "sources": [
     "https://www.tcpdump.org/release/libpcap-1.11.1.tar.gz"

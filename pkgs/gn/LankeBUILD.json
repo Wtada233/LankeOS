@@ -1,6 +1,6 @@
 {
   "name": "gn",
-  "version": "20261127.5471d517",
+  "version": "20261204.7a47910a",
   "release": 3,
   "deps": [],
   "needed_so": [
@@ -15,7 +15,7 @@
     "ninja"
   ],
   "sources": [
-    "https://gn.googlesource.com/gn/+archive/5471d5170db5af2d4254ee982a969a06a460aedb.tar.gz"
+    "https://gn.googlesource.com/gn/+archive/7a47910abe409c182157155f733ce531710787b0.tar.gz"
   ],
   "work_sources": [],
   "no_strip": false

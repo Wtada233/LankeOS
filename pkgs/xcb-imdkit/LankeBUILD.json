@@ -1,6 +1,6 @@
 {
   "name": "xcb-imdkit",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "release": 2,
   "deps": [
     "xcb-util",
@@ -27,7 +27,7 @@
     "xorgproto"
   ],
   "sources": [
-    "https://github.com/fcitx/xcb-imdkit/archive/refs/tags/1.0.10.tar.gz"
+    "https://github.com/fcitx/xcb-imdkit/archive/refs/tags/1.0.11.tar.gz"
   ],
   "work_sources": []
 }

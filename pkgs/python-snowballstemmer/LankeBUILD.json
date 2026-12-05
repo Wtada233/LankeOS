@@ -1,6 +1,6 @@
 {
   "name": "python-snowballstemmer",
-  "version": "3.1.1",
+  "version": "3.2.1",
   "release": 1,
   "deps": [],
   "needed_so": [],
@@ -14,7 +14,7 @@
     "python-wheel"
   ],
   "sources": [
-    "https://files.pythonhosted.org/packages/43/f8/0a71edf031f03c40db17503cb8ca78a69a171254e568e7db241b0ab57ea1/snowballstemmer-3.1.1.tar.gz"
+    "https://files.pythonhosted.org/packages/d3/f5/04e7d0d3e5a8c4cb340e79379b84660ef9e68d080d786e56bbfe8a4a9eac/snowballstemmer-3.2.1.tar.gz"
   ],
   "work_sources": []
 }

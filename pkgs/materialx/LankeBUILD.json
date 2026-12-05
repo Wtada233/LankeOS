@@ -1,6 +1,6 @@
 {
   "name": "materialx",
-  "version": "1.39.5",
+  "version": "1.39.6",
   "release": 3,
   "deps": [
     "hicolor-icon-theme",
@@ -69,7 +69,7 @@
     "python-setuptools"
   ],
   "sources": [
-    "git+https://github.com/AcademySoftwareFoundation/MaterialX@v1.39.5"
+    "git+https://github.com/AcademySoftwareFoundation/MaterialX@v1.39.6"
   ],
   "work_sources": []
 }

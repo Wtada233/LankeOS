@@ -1,6 +1,6 @@
 {
   "name": "cmocka",
-  "version": "2.0.2",
+  "version": "2.0.4",
   "release": 2,
   "deps": [],
   "needed_so": [
@@ -16,7 +16,7 @@
     "cmake"
   ],
   "sources": [
-    "https://cmocka.org/files/2.0/cmocka-2.0.2.tar.xz"
+    "https://cmocka.org/files/2.0/cmocka-2.0.4.tar.xz"
   ],
   "work_sources": []
 }

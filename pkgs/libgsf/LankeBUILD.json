@@ -23,7 +23,8 @@
     "gobject-introspection",
     "libxml2",
     "zlib",
-    "bzip2"
+    "bzip2",
+    "gdk-pixbuf"
   ],
   "sources": [
     "https://download.gnome.org/sources/libgsf/1.14/libgsf-1.14.61.tar.xz"

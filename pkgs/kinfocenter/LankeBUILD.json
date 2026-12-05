@@ -1,6 +1,6 @@
 {
   "name": "kinfocenter",
-  "version": "6.8.3",
+  "version": "6.8.4",
   "release": 8,
   "deps": [
     "kf-kirigami",
@@ -65,7 +65,7 @@
     "vulkan-headers"
   ],
   "sources": [
-    "https://download.kde.org/stable/plasma/6.8.3/kinfocenter-6.8.3.tar.xz"
+    "https://download.kde.org/stable/plasma/6.8.4/kinfocenter-6.8.4.tar.xz"
   ],
   "work_sources": []
 }

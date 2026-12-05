@@ -1,6 +1,6 @@
 {
   "name": "perl-xml-parser",
-  "version": "2.59",
+  "version": "2.61",
   "release": 4,
   "deps": [
     "perl-file-sharedir"
@@ -17,7 +17,7 @@
     "perl-file-sharedir-install"
   ],
   "sources": [
-    "https://cpan.metacpan.org/authors/id/T/TO/TODDR/XML-Parser-2.59.tar.gz"
+    "https://cpan.metacpan.org/authors/id/T/TO/TODDR/XML-Parser-2.61.tar.gz"
   ],
   "work_sources": []
 }

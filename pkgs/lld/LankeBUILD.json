@@ -1,6 +1,6 @@
 {
   "name": "lld",
-  "version": "23.1.6",
+  "version": "23.1.7",
   "release": 2,
   "deps": [],
   "provides_soname": [
@@ -37,7 +37,7 @@
     "zstd"
   ],
   "sources": [
-    "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/llvm-project-23.1.6.src.tar.xz"
+    "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz"
   ],
   "work_sources": [],
   "no_strip": false
