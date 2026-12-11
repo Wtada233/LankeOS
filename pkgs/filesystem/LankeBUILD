@@ -8,6 +8,7 @@ lankebuild_build() {
     # 不用 cp -a：cp 遇到已存在的目标目录默认复制成其子目录，不做合并。
     rsync -a "{SRC_DIR}/../src/" "{STAGING_ROOT}/"
     chown -R root:root "{STAGING_ROOT}"
+    chmod 1777 "{STAGING_ROOT}"/tmp
     rm "{STAGING_ROOT}"/*/.gitkeep
 }
 
