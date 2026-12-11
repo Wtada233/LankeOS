@@ -1,7 +1,7 @@
 {
   "name": "adw-gtk-theme",
   "version": "6.5",
-  "release": 1,
+  "release": 2,
   "deps": [],
   "needed_so": [],
   "provides_soname": [],

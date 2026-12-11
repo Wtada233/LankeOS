@@ -1,7 +1,7 @@
 {
   "name": "kf-kpeople",
   "version": "6.32.0",
-  "release": 4,
+  "release": 5,
   "deps": [],
   "needed_so": [
     "libKF6Contacts.so.6",

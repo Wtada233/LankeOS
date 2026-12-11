@@ -1,7 +1,7 @@
 {
   "name": "automake",
   "version": "1.20",
-  "release": 3,
+  "release": 4,
   "deps": [
     "bash",
     "perl"

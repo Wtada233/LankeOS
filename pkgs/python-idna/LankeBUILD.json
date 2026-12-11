@@ -1,7 +1,7 @@
 {
   "name": "python-idna",
-  "version": "3.21",
-  "release": 1,
+  "version": "3.22",
+  "release": 2,
   "deps": [
     "python"
   ],
@@ -15,7 +15,7 @@
     "python-wheel"
   ],
   "sources": [
-    "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
   ],
   "work_sources": []
 }

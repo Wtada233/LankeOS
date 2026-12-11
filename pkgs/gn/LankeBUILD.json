@@ -1,7 +1,7 @@
 {
   "name": "gn",
-  "version": "20261204.7a47910a",
-  "release": 3,
+  "version": "20261210.b8110851",
+  "release": 4,
   "deps": [],
   "needed_so": [
     "libc.so.6@{GLIBC_2.14,GLIBC_2.15,GLIBC_2.17,GLIBC_2.2.5,GLIBC_2.28,GLIBC_2.3.4,GLIBC_2.32,GLIBC_2.33,GLIBC_2.34,GLIBC_2.4,GLIBC_2.7,GLIBC_ABI_DT_RELR}",
@@ -15,7 +15,7 @@
     "ninja"
   ],
   "sources": [
-    "https://gn.googlesource.com/gn/+archive/7a47910abe409c182157155f733ce531710787b0.tar.gz"
+    "https://gn.googlesource.com/gn/+archive/b81108519d9a556ae5a36f055214470d8cc7af11.tar.gz"
   ],
   "work_sources": [],
   "no_strip": false

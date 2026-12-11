@@ -1,7 +1,7 @@
 {
   "name": "python-sentry-sdk",
-  "version": "3.0.2",
-  "release": 3,
+  "version": "3.1.0",
+  "release": 4,
   "deps": [
     "python",
     "python-certifi",
@@ -19,7 +19,7 @@
     "python-wheel"
   ],
   "sources": [
-    "https://files.pythonhosted.org/packages/63/94/c83bcad2118a98b6d4c2dd095323a5cc464f773531bbdc8daf4e8fbb3439/sentry_sdk-3.0.2.tar.gz"
+    "https://files.pythonhosted.org/packages/0c/35/9e197be685a532adcb86a4cf7f791b2a590e072b9b65389429e5fdec9c47/sentry_sdk-3.1.0.tar.gz"
   ],
   "work_sources": []
 }

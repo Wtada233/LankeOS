@@ -1,7 +1,7 @@
 {
   "name": "cups",
-  "version": "2.4.20",
-  "release": 3,
+  "version": "2.4.21",
+  "release": 4,
   "deps": [
     "bash"
   ],
@@ -16,6 +16,7 @@
     "libpaper.so.2",
     "libstdc++.so.6@{CXXABI_1.3,CXXABI_1.3.8,CXXABI_1.3.9,GLIBCXX_3.4}",
     "libsystemd.so.0@LIBSYSTEMD_209",
+    "libusb-1.0.so.0",
     "libz.so.1@ZLIB_1.2.0"
   ],
   "provides_soname": [
@@ -32,10 +33,11 @@
     "libpaper",
     "libxcrypt",
     "linux-pam",
-    "zlib"
+    "zlib",
+    "libusb"
   ],
   "sources": [
-    "https://github.com/OpenPrinting/cups/releases/download/v2.4.20/cups-2.4.20-source.tar.gz"
+    "https://github.com/OpenPrinting/cups/releases/download/v2.4.21/cups-2.4.21-source.tar.gz"
   ],
   "work_sources": [],
   "no_strip": false

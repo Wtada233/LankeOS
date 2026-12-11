@@ -1,7 +1,7 @@
 {
   "name": "nodejs",
-  "version": "26.14.0",
-  "release": 7,
+  "version": "26.15.0",
+  "release": 8,
   "deps": [
     "bash",
     "python"
@@ -36,7 +36,7 @@
     "zstd"
   ],
   "sources": [
-    "https://nodejs.org/dist/v26.14.0/node-v26.14.0.tar.xz"
+    "https://nodejs.org/dist/v26.15.0/node-v26.15.0.tar.xz"
   ],
   "work_sources": []
 }

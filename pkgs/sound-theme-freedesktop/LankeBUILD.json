@@ -1,7 +1,7 @@
 {
   "name": "sound-theme-freedesktop",
   "version": "0.8",
-  "release": 2,
+  "release": 3,
   "deps": [],
   "needed_so": [],
   "provides_soname": [],

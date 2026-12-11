@@ -1,7 +1,7 @@
 {
   "name": "quazip-qt6",
   "version": "1.7.2",
-  "release": 2,
+  "release": 3,
   "deps": [],
   "needed_so": [
     "libQt6Core.so.6@{Qt_6,Qt_6.12}",

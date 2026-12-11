@@ -1,7 +1,7 @@
 {
   "name": "qt6-multimedia",
   "version": "6.12.1",
-  "release": 3,
+  "release": 4,
   "deps": [
     "gst-plugins-good",
     "qt6-base"

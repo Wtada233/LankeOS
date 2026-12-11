@@ -1,7 +1,7 @@
 {
   "name": "gjs",
   "version": "1.90.2",
-  "release": 2,
+  "release": 3,
   "deps": [],
   "needed_so": [
     "libX11.so.6",

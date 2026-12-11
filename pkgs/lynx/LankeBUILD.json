@@ -1,7 +1,7 @@
 {
   "name": "lynx",
   "version": "2.9.3",
-  "release": 3,
+  "release": 4,
   "deps": [],
   "needed_so": [
     "libbrotlidec.so.1",

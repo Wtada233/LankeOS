@@ -1,7 +1,7 @@
 {
   "name": "autoconf-archive",
   "version": "2026.11.11",
-  "release": 1,
+  "release": 2,
   "deps": [],
   "needed_so": [],
   "provides_soname": [],

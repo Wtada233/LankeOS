@@ -1,7 +1,7 @@
 {
   "name": "xz",
   "version": "5.8.5",
-  "release": 3,
+  "release": 4,
   "deps": [
     "bash"
   ],

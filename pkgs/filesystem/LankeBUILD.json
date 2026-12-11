@@ -1,7 +1,7 @@
 {
   "name": "filesystem",
   "version": "1.5.1",
-  "release": 7,
+  "release": 8,
   "deps": [],
   "needed_so": [],
   "provides_soname": [],

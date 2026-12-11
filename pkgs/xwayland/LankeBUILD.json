@@ -1,7 +1,7 @@
 {
   "name": "xwayland",
   "version": "26.0.99.904",
-  "release": 4,
+  "release": 5,
   "deps": [],
   "needed_so": [
     "libGL.so.1",

@@ -1,7 +1,7 @@
 {
   "name": "libaccounts-qt",
   "version": "1.17",
-  "release": 2,
+  "release": 3,
   "deps": [],
   "needed_so": [
     "libQt6Core.so.6@{Qt_6,Qt_6.12}",

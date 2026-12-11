@@ -1,7 +1,7 @@
 {
   "name": "python-requests",
   "version": "2.34.2",
-  "release": 1,
+  "release": 2,
   "deps": [
     "make-ca",
     "python",

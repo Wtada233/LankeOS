@@ -1,7 +1,7 @@
 {
   "name": "mesa",
-  "version": "26.3.1",
-  "release": 10,
+  "version": "26.3.2",
+  "release": 11,
   "deps": [
     "libclc",
     "python"
@@ -55,7 +55,7 @@
     "libVkLayer_MESA_overlay.so",
     "libVkLayer_MESA_screenshot.so",
     "libVkLayer_MESA_vram_report_limit.so",
-    "libgallium-26.3.1.so@libgallium-26.3.1.so",
+    "libgallium-26.3.2.so@libgallium-26.3.2.so",
     "libgbm.so",
     "libgbm.so.1",
     "libvulkan_intel.so",
@@ -106,7 +106,7 @@
     "zstd"
   ],
   "sources": [
-    "https://archive.mesa3d.org/mesa-26.3.1.tar.xz"
+    "https://archive.mesa3d.org/mesa-26.3.2.tar.xz"
   ],
   "work_sources": []
 }

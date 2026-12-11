@@ -1,7 +1,7 @@
 {
   "name": "clang",
   "version": "23.1.7",
-  "release": 3,
+  "release": 4,
   "deps": [
     "compiler-rt",
     "python"

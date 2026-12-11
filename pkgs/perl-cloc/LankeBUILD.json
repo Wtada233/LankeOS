@@ -1,7 +1,7 @@
 {
   "name": "perl-cloc",
   "version": "2.12",
-  "release": 1,
+  "release": 2,
   "deps": [
     "perl",
     "perl-algorithm-diff",

@@ -1,7 +1,7 @@
 {
   "name": "btrfs-progs",
   "version": "7.3",
-  "release": 5,
+  "release": 6,
   "deps": [
     "bash",
     "python"

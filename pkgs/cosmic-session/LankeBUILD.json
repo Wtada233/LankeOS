@@ -1,7 +1,7 @@
 {
   "name": "cosmic-session",
   "version": "1.12.0",
-  "release": 4,
+  "release": 5,
   "deps": [
     "cosmic-app-library",
     "cosmic-applets",

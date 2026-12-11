@@ -1,7 +1,7 @@
 {
   "name": "vala",
   "version": "0.56.19",
-  "release": 5,
+  "release": 6,
   "deps": [
     "bash"
   ],

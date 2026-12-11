@@ -1,7 +1,7 @@
 {
   "name": "python-hatch-fancy-pypi-readme",
   "version": "25.1.0",
-  "release": 1,
+  "release": 2,
   "deps": [
     "python",
     "python-hatchling"

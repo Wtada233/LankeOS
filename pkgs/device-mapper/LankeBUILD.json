@@ -1,7 +1,7 @@
 {
   "name": "device-mapper",
   "version": "2.03.44",
-  "release": 2,
+  "release": 3,
   "deps": [
     "bash",
     "systemd"

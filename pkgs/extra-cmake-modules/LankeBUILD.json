@@ -1,7 +1,7 @@
 {
   "name": "extra-cmake-modules",
   "version": "6.32.0",
-  "release": 5,
+  "release": 6,
   "deps": [
     "bash",
     "cmake",

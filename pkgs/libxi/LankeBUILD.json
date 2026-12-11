@@ -1,7 +1,7 @@
 {
   "name": "libxi",
   "version": "1.8.4",
-  "release": 4,
+  "release": 5,
   "deps": [
     "libxfixes",
     "xorgproto"

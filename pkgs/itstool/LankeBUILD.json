@@ -1,7 +1,7 @@
 {
   "name": "itstool",
   "version": "2.0.7",
-  "release": 2,
+  "release": 3,
   "deps": [
     "python",
     "python-lxml"

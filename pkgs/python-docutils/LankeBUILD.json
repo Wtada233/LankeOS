@@ -1,7 +1,7 @@
 {
   "name": "python-docutils",
   "version": "0.23.1",
-  "release": 5,
+  "release": 6,
   "deps": [
     "python"
   ],

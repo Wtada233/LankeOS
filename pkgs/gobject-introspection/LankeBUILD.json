@@ -1,7 +1,7 @@
 {
   "name": "gobject-introspection",
   "version": "1.86.0",
-  "release": 7,
+  "release": 8,
   "deps": [
     "python",
     "python-setuptools"

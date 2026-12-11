@@ -1,7 +1,7 @@
 {
   "name": "libxcursor",
   "version": "1.2.3",
-  "release": 3,
+  "release": 4,
   "deps": [
     "xorgproto"
   ],

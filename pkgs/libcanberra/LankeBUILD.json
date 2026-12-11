@@ -1,7 +1,7 @@
 {
   "name": "libcanberra",
   "version": "0.30.20",
-  "release": 2,
+  "release": 3,
   "deps": [],
   "needed_so": [
     "libX11.so.6",

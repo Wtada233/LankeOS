@@ -1,7 +1,7 @@
 {
   "name": "perl-sub-quote",
   "version": "2.006009",
-  "release": 1,
+  "release": 2,
   "deps": [
     "perl"
   ],

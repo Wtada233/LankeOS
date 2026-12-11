@@ -1,6 +1,6 @@
 {
   "name": "bash-completion",
-  "version": "2.18.0",
+  "version": "2.19.0",
   "deps": [
     "perl"
   ],
@@ -10,8 +10,8 @@
     "base-devel"
   ],
   "sources": [
-    "https://github.com/scop/bash-completion/releases/download/2.18.0/bash-completion-2.18.0.tar.xz"
+    "https://github.com/scop/bash-completion/releases/download/2.19.0/bash-completion-2.19.0.tar.xz"
   ],
   "work_sources": [],
-  "release": 2
+  "release": 3
 }

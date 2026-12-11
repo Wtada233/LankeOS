@@ -1,7 +1,7 @@
 {
   "name": "starship",
-  "version": "1.27.0",
-  "release": 4,
+  "version": "1.28.0",
+  "release": 5,
   "deps": [],
   "needed_so": [
     "libc.so.6@{GLIBC_2.13,GLIBC_2.14,GLIBC_2.15,GLIBC_2.16,GLIBC_2.17,GLIBC_2.18,GLIBC_2.2.5,GLIBC_2.25,GLIBC_2.28,GLIBC_2.29,GLIBC_2.3,GLIBC_2.3.4,GLIBC_2.30,GLIBC_2.32,GLIBC_2.33,GLIBC_2.34,GLIBC_2.39,GLIBC_2.4,GLIBC_2.9}",
@@ -16,7 +16,7 @@
     "rust"
   ],
   "sources": [
-    "https://github.com/starship/starship/archive/refs/tags/v1.27.0.tar.gz"
+    "https://github.com/starship/starship/archive/refs/tags/v1.28.0.tar.gz"
   ],
   "work_sources": []
 }

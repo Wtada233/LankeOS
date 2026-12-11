@@ -1,7 +1,7 @@
 {
   "name": "python-sphinx",
   "version": "9.2.0",
-  "release": 1,
+  "release": 2,
   "deps": [
     "python-alabaster",
     "python-babel",

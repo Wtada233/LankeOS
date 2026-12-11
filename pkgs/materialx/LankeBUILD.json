@@ -1,7 +1,7 @@
 {
   "name": "materialx",
   "version": "1.39.6",
-  "release": 3,
+  "release": 4,
   "deps": [
     "hicolor-icon-theme",
     "python",

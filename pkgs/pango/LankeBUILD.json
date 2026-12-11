@@ -1,7 +1,7 @@
 {
   "name": "pango",
-  "version": "1.58.2",
-  "release": 3,
+  "version": "1.58.3",
+  "release": 4,
   "deps": [],
   "needed_so": [
     "libc.so.6@{GLIBC_2.14,GLIBC_2.2.5,GLIBC_2.3.4,GLIBC_2.34,GLIBC_2.38,GLIBC_ABI_DT_RELR}",
@@ -36,7 +36,7 @@
     "ninja"
   ],
   "sources": [
-    "https://gitlab.gnome.org/GNOME/pango/-/archive/1.58.2/pango-1.58.2.tar.gz"
+    "https://gitlab.gnome.org/GNOME/pango/-/archive/1.58.3/pango-1.58.3.tar.gz"
   ],
   "work_sources": []
 }

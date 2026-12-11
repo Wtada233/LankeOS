@@ -1,7 +1,7 @@
 {
   "name": "qt6-tools",
   "version": "6.12.1",
-  "release": 2,
+  "release": 3,
   "deps": [],
   "needed_so": [
     "libLLVM.so.23.1@LLVM_23.1",

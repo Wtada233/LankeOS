@@ -1,7 +1,7 @@
 {
   "name": "python-feedgen",
   "version": "1.0.0",
-  "release": 1,
+  "release": 2,
   "deps": [
     "python-dateutil",
     "python-lxml"

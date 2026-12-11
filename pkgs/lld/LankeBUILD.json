@@ -1,7 +1,7 @@
 {
   "name": "lld",
   "version": "23.1.7",
-  "release": 2,
+  "release": 3,
   "deps": [],
   "provides_soname": [
     "liblldCOFF.so",

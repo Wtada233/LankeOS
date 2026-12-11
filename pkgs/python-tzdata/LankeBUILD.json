@@ -1,7 +1,7 @@
 {
   "name": "python-tzdata",
   "version": "2026.6",
-  "release": 1,
+  "release": 2,
   "deps": [],
   "needed_so": [],
   "provides_soname": [],

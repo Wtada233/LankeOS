@@ -1,7 +1,7 @@
 {
   "name": "coreutils",
   "version": "9.12",
-  "release": 4,
+  "release": 5,
   "deps": [],
   "needed_so": [
     "libacl.so.1@ACL_1.0",

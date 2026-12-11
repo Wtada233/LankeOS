@@ -1,7 +1,7 @@
 {
   "name": "libxfixes",
   "version": "6.0.2",
-  "release": 3,
+  "release": 4,
   "deps": [
     "xorgproto"
   ],

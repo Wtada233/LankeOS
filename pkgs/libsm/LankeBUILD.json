@@ -1,7 +1,7 @@
 {
   "name": "libsm",
   "version": "1.2.6",
-  "release": 3,
+  "release": 4,
   "deps": [],
   "needed_so": [
     "libICE.so.6",

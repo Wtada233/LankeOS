@@ -1,7 +1,7 @@
 {
   "name": "gimp",
   "version": "3.2.8",
-  "release": 4,
+  "release": 5,
   "deps": [
     "mypaint-brushes",
     "python-cairo",

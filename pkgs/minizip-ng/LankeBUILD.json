@@ -1,7 +1,7 @@
 {
   "name": "minizip-ng",
   "version": "4.2.2",
-  "release": 3,
+  "release": 4,
   "deps": [],
   "needed_so": [
     "libbz2.so.1.0",

@@ -1,7 +1,7 @@
 {
   "name": "gegl",
   "version": "0.4.72",
-  "release": 3,
+  "release": 4,
   "deps": [],
   "needed_so": [
     "libSDL2-2.0.so.0",

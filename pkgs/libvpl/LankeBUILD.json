@@ -1,7 +1,7 @@
 {
   "name": "libvpl",
   "version": "2023.4.0",
-  "release": 1,
+  "release": 2,
   "deps": [
     "bash"
   ],

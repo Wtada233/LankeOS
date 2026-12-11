@@ -1,7 +1,7 @@
 {
   "name": "opentimelineio",
   "version": "0.18.1",
-  "release": 4,
+  "release": 5,
   "deps": [
     "python",
     "python-aaf2"

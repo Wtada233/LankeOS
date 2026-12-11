@@ -1,7 +1,7 @@
 {
   "name": "kaccounts-integration",
-  "version": "26.08.3",
-  "release": 2,
+  "version": "26.12.0",
+  "release": 3,
   "deps": [],
   "needed_so": [
     "libKF6ConfigCore.so.6",
@@ -47,7 +47,7 @@
     "qt6-declarative"
   ],
   "sources": [
-    "https://download.kde.org/stable/release-service/26.08.3/src/kaccounts-integration-26.08.3.tar.xz"
+    "https://download.kde.org/stable/release-service/26.12.0/src/kaccounts-integration-26.12.0.tar.xz"
   ],
   "work_sources": []
 }

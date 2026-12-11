@@ -293,6 +293,40 @@ fn source_missing_aborts_build_in_non_interactive() {
 }
 
 #[test]
+fn manual_sort_keeps_explicit_target_order_not_build_deps() {
+    // manual-sort 必须严格保留命令行顺序：c 依赖 b 依赖 a，但显式传入 c,b,a 时
+    // 不能按 build_deps 重排成 a,b,c。
+    let dir = std::env::temp_dir().join("farm-build-manual-sort");
+    let _ = fs::remove_dir_all(&dir);
+    fs::create_dir_all(&dir).unwrap();
+    write_pkg(&dir, "a", &["liba.so.1"], &[], &[]);
+    write_pkg(&dir, "b", &["libb.so.1"], &["liba.so.1"], &["a"]);
+    write_pkg(&dir, "c", &[], &["libb.so.1"], &["b"]);
+    let old = index_of(&[
+        ("a", vec!["liba.so.1"], vec![]),
+        ("b", vec!["libb.so.1"], vec!["liba.so.1"]),
+        ("c", vec![], vec!["libb.so.1"]),
+    ]);
+    let opts = BuildOptions {
+        pkgs_dir: dir.clone(),
+        out_dir: dir.join("out"),
+        targets: vec!["c".into(), "b".into(), "a".into()],
+        arch: "x86_64".into(),
+        image: String::new(),
+        download_retries: 1,
+        interactive: false,
+        build_data_dir: std::path::PathBuf::from("data/build"),
+        validate: false,
+        manual_sort: true,
+    };
+    let all = ["a".to_string(), "b".to_string(), "c".to_string()];
+    let (queue, _) = build_plan(&opts, &old, &RebuildGroups::default(), &all);
+    let order: Vec<&str> = queue.iter().map(|(n, _)| n.as_str()).collect();
+    assert_eq!(order, vec!["c", "b", "a"]);
+    fs::remove_dir_all(&dir).ok();
+}
+
+#[test]
 fn topo_order_respects_build_deps() {
     let dir = std::env::temp_dir().join("farm-build-topo");
     let _ = fs::remove_dir_all(&dir);
@@ -1261,6 +1295,65 @@ fn abi_break_rebuilds_direct_victim_and_bumps_release() {
         idx.contains("b|1.0-1"),
         "index 应反映 b 的 release bump: {idx}"
     );
+    fs::remove_dir_all(&dir).ok();
+    fs::remove_dir_all(&out).ok();
+}
+
+#[test]
+fn manual_sort_reports_but_does_not_auto_enqueue_abi_victim() {
+    // manual-sort 下 ABI 受害者只报告、不自动入队；否则 dep-a 会被追加进队列，
+    // 破坏 operator 显式指定的 pkg-a → dep-a 顺序。
+    let dir = temp_dir("farm-build-manual-abi");
+    let out = temp_dir("farm-build-manual-abi-out");
+    write_baseline(
+        &out,
+        "a|1.0:h:::libfoo.so,libfoo.so.1:|\nb|1.0:h:::libb.so:libfoo.so.1,libc.so.6|\n",
+    );
+    write_pkg(&dir, "a", &["libfoo.so", "libfoo.so.1"], &[], &[]);
+    write_pkg(
+        &dir,
+        "b",
+        &["libb.so"],
+        &["libfoo.so.1", "libc.so.6"],
+        &["a"],
+    );
+    let a_lpkg = stage_lpkg(
+        &out,
+        "a",
+        "1.0",
+        &["libc.so.6"],
+        &["libfoo.so", "libfoo.so.1"],
+    );
+    let mut outcomes = HashMap::new();
+    outcomes.insert(
+        "a".into(),
+        BuildOutcome {
+            ok: true,
+            needed_so: vec!["libc.so.6".into()],
+            provides: vec![],
+            provides_soname: vec!["libfoo.so".into(), "libfoo.so.2".into()],
+            deps: vec![],
+            failure_stage: None,
+            lpkg_path: Some(a_lpkg),
+        },
+    );
+    let mut binding = StubBinding::new(outcomes);
+    let opts = BuildOptions {
+        pkgs_dir: dir.clone(),
+        out_dir: out.clone(),
+        targets: vec!["a".into()],
+        arch: "x86_64".into(),
+        image: String::new(),
+        download_retries: 3,
+        interactive: false,
+        build_data_dir: std::path::PathBuf::from("data/build"),
+        validate: false,
+        manual_sort: true,
+    };
+    let report = run_build(&opts, &mut binding, None).unwrap();
+    assert!(report.abi_broken.contains(&"a".to_string()));
+    assert_eq!(report.built, vec!["a".to_string()]);
+    assert!(!report.built.contains(&"b".to_string()));
     fs::remove_dir_all(&dir).ok();
     fs::remove_dir_all(&out).ok();
 }

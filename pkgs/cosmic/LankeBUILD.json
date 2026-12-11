@@ -1,7 +1,7 @@
 {
   "name": "cosmic",
   "version": "1.0",
-  "release": 1,
+  "release": 2,
   "deps": [
     "cosmic-app-library",
     "cosmic-applets",

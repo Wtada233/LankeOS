@@ -1,7 +1,7 @@
 {
   "name": "help2man",
   "version": "1.49.3",
-  "release": 1,
+  "release": 2,
   "deps": [
     "perl"
   ],

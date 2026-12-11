@@ -1,7 +1,7 @@
 {
   "name": "at-spi2-core",
   "version": "2.62.2",
-  "release": 4,
+  "release": 5,
   "deps": [
     "bash",
     "xwayland"

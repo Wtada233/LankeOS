@@ -1,7 +1,7 @@
 {
   "name": "oniguruma",
   "version": "6.9.10",
-  "release": 3,
+  "release": 4,
   "deps": [
     "bash"
   ],

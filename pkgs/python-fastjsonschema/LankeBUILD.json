@@ -1,7 +1,7 @@
 {
   "name": "python-fastjsonschema",
   "version": "2.22.3",
-  "release": 3,
+  "release": 4,
   "deps": [
     "python"
   ],

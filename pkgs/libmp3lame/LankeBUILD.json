@@ -1,12 +1,13 @@
 {
   "name": "libmp3lame",
-  "version": "4.0",
-  "release": 3,
+  "version": "4.1",
+  "release": 4,
   "deps": [],
   "needed_so": [
-    "libc.so.6@{GLIBC_2.14,GLIBC_2.2.5,GLIBC_2.3,GLIBC_2.3.4,GLIBC_2.33,GLIBC_2.34,GLIBC_2.38,GLIBC_ABI_DT_RELR}",
+    "libc.so.6@{GLIBC_2.14,GLIBC_2.2.5,GLIBC_2.3,GLIBC_2.3.4,GLIBC_2.33,GLIBC_2.34,GLIBC_2.38,GLIBC_2.4,GLIBC_ABI_DT_RELR}",
     "libm.so.6@{GLIBC_2.2.5,GLIBC_2.27,GLIBC_2.29,GLIBC_2.43}",
     "libmpg123.so.0",
+    "libmvec.so.1@{GLIBC_2.22,GLIBC_2.35}",
     "libncursesw.so.6"
   ],
   "provides_soname": [
@@ -19,7 +20,7 @@
     "ncurses"
   ],
   "sources": [
-    "https://downloads.sourceforge.net/project/lame/lame/4.0/lame-4.0.tar.gz"
+    "https://downloads.sourceforge.net/project/lame/lame/4.1/lame-4.1.tar.gz"
   ],
   "work_sources": []
 }

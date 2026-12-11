@@ -3,6 +3,12 @@ lankebuild_prepare() {
     # 且 GetDBusAppName 改用 remotingName）。revert D210285。
     patch -Np1 < "{WORK_DIR}/../0001-Install-under-remoting-name.patch"
 
+    # 162.0 BufferSurface.cpp 使用 GdkIsWaylandDisplay() 但未 include 声明所在的
+    # WidgetUtilsGtk.h（unified build 下依赖泄漏的 include 顺序）
+    patch -Np1 < "{WORK_DIR}/../0002-BufferSurface-include-WidgetUtilsGtk.patch" \
+        || patch -R --dry-run -Np1 < "{WORK_DIR}/../0002-BufferSurface-include-WidgetUtilsGtk.patch" >/dev/null 2>&1 \
+        || exit 1
+
     # ------------------------------------------------------------
     # 1. 创建 mozconfig (核心构建配置)
     # ------------------------------------------------------------

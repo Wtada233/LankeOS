@@ -1,7 +1,7 @@
 {
   "name": "kde-gtk-config",
   "version": "6.8.4",
-  "release": 3,
+  "release": 4,
   "deps": [],
   "needed_so": [
     "libKF6ColorScheme.so.6",

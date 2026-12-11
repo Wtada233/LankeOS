@@ -1,7 +1,7 @@
 {
   "name": "libime",
   "version": "1.1.18",
-  "release": 4,
+  "release": 5,
   "deps": [],
   "needed_so": [
     "libFcitx5Utils.so.2",

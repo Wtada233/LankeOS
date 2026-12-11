@@ -1,7 +1,7 @@
 {
   "name": "libical",
-  "version": "4.0.8",
-  "release": 7,
+  "version": "4.0.9",
+  "release": 8,
   "deps": [],
   "needed_so": [
     "libc.so.6@{GLIBC_2.14,GLIBC_2.2.5,GLIBC_2.3,GLIBC_2.3.4,GLIBC_2.33,GLIBC_2.34,GLIBC_2.38,GLIBC_2.4,GLIBC_ABI_DT_RELR}",
@@ -46,7 +46,7 @@
     "vala"
   ],
   "sources": [
-    "https://github.com/libical/libical/releases/download/v4.0.8/libical-4.0.8.tar.gz"
+    "https://github.com/libical/libical/releases/download/v4.0.9/libical-4.0.9.tar.gz"
   ],
   "work_sources": []
 }

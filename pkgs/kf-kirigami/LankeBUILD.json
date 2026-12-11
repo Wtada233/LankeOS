@@ -1,7 +1,7 @@
 {
   "name": "kf-kirigami",
   "version": "6.32.0",
-  "release": 9,
+  "release": 10,
   "deps": [
     "kf-kitemmodels"
   ],

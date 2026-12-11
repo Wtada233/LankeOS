@@ -1,7 +1,7 @@
 {
   "name": "unifdef",
   "version": "2.12",
-  "release": 3,
+  "release": 4,
   "deps": [
     "bash"
   ],

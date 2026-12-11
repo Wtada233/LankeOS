@@ -1,7 +1,7 @@
 {
   "name": "niri",
   "version": "26.04",
-  "release": 6,
+  "release": 7,
   "deps": [
     "bash"
   ],

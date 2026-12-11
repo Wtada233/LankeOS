@@ -1,7 +1,7 @@
 {
   "name": "python-distlib",
-  "version": "0.4.4",
-  "release": 3,
+  "version": "0.4.5",
+  "release": 4,
   "deps": [
     "python"
   ],
@@ -16,7 +16,7 @@
     "python-wheel"
   ],
   "sources": [
-    "https://files.pythonhosted.org/packages/68/bc/d36966de7304047a1001a7559fbf266c464bb5d8cc85464536ef8c9bcc32/distlib-0.4.4.tar.gz"
+    "https://files.pythonhosted.org/packages/45/30/f92307340139a1313826cf048b116353d3d188b2df690f4c67cfbcfd23e2/distlib-0.4.5.tar.gz"
   ],
   "work_sources": []
 }

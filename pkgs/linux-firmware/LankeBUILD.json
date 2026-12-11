@@ -1,7 +1,7 @@
 {
   "name": "linux-firmware",
   "version": "20261124",
-  "release": 5,
+  "release": 6,
   "deps": [],
   "needed_so": [],
   "provides_soname": [],

@@ -1,7 +1,7 @@
 {
   "name": "kf-qqc2-desktop-style",
   "version": "6.32.0",
-  "release": 9,
+  "release": 10,
   "deps": [
     "kf-sonnet"
   ],

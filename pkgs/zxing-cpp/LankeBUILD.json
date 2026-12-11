@@ -1,7 +1,7 @@
 {
   "name": "zxing-cpp",
-  "version": "3.2.1-pod1",
-  "release": 2,
+  "version": "3.2.2",
+  "release": 3,
   "deps": [],
   "needed_so": [
     "ld-linux-x86-64.so.2@GLIBC_2.3",
@@ -23,7 +23,7 @@
     "zint"
   ],
   "sources": [
-    "https://github.com/zxing-cpp/zxing-cpp/archive/refs/tags/v3.2.1-pod1.tar.gz"
+    "https://github.com/zxing-cpp/zxing-cpp/archive/refs/tags/v3.2.2.tar.gz"
   ],
   "work_sources": []
 }

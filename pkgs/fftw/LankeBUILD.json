@@ -1,7 +1,7 @@
 {
   "name": "fftw",
   "version": "3.3.11",
-  "release": 5,
+  "release": 6,
   "deps": [
     "bash"
   ],

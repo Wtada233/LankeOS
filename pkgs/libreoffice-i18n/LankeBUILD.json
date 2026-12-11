@@ -1,7 +1,7 @@
 {
   "name": "libreoffice-i18n",
   "version": "26.8.2.2",
-  "release": 2,
+  "release": 3,
   "deps": [
     "libreoffice"
   ],

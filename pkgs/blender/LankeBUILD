@@ -17,20 +17,20 @@ lankebuild_prepare() {
         fi
     fi
 
-    if ! patch -Np1 -i "{WORK_DIR}/../blender-tbb-const-comparator.patch"; then
-        if patch -R -p1 --dry-run -i "{WORK_DIR}/../blender-tbb-const-comparator.patch" >/dev/null 2>&1; then
-            echo "oneTBB 比较器补丁已应用，跳过"
-        else
-            echo "oneTBB 比较器补丁应用失败" >&2
-            exit 1
-        fi
-    fi
-
     if ! patch -Np1 -i "{WORK_DIR}/../blender-usd-26.11.patch"; then
         if patch -R -p1 --dry-run -i "{WORK_DIR}/../blender-usd-26.11.patch" >/dev/null 2>&1; then
             echo "USD 26.11 兼容补丁已应用，跳过"
         else
             echo "USD 26.11 兼容补丁应用失败" >&2
+            exit 1
+        fi
+    fi
+
+    if ! patch -Np1 -i "{WORK_DIR}/../blender-manifold4-no-tolerance.patch"; then
+        if patch -R -p1 --dry-run -i "{WORK_DIR}/../blender-manifold4-no-tolerance.patch" >/dev/null 2>&1; then
+            echo "manifold 4 tolerance 补丁已应用，跳过"
+        else
+            echo "manifold 4 tolerance 补丁应用失败" >&2
             exit 1
         fi
     fi

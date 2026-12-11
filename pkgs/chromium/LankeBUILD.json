@@ -1,7 +1,7 @@
 {
   "name": "chromium",
   "version": "158.0.8127.36",
-  "release": 7,
+  "release": 8,
   "deps": [
     "desktop-file-utils",
     "gtk3",

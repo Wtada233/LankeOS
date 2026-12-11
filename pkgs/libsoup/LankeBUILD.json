@@ -1,7 +1,7 @@
 {
   "name": "libsoup",
   "version": "3.8.1",
-  "release": 6,
+  "release": 7,
   "deps": [
     "sysprof"
   ],

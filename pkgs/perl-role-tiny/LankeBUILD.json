@@ -1,7 +1,7 @@
 {
   "name": "perl-role-tiny",
   "version": "2.002005",
-  "release": 1,
+  "release": 2,
   "deps": [
     "perl"
   ],

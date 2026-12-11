@@ -1,7 +1,7 @@
 {
   "name": "newt",
   "version": "0.52.25",
-  "release": 4,
+  "release": 5,
   "deps": [
     "python"
   ],

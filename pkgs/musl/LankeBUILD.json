@@ -1,7 +1,7 @@
 {
   "name": "musl",
   "version": "1.2.6",
-  "release": 2,
+  "release": 3,
   "deps": [],
   "needed_so": [],
   "provides_soname": [

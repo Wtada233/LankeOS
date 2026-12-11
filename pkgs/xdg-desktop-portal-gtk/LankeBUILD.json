@@ -1,7 +1,7 @@
 {
   "name": "xdg-desktop-portal-gtk",
   "version": "1.15.3",
-  "release": 1,
+  "release": 2,
   "deps": [
     "gsettings-desktop-schemas"
   ],

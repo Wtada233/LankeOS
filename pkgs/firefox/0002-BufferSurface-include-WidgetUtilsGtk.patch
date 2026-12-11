@@ -1,0 +1,10 @@
+--- a/widget/gtk/BufferSurface.cpp
++++ b/widget/gtk/BufferSurface.cpp
+@@ -13,6 +13,7 @@
+ 
+ #ifdef MOZ_WAYLAND
+ #  include "nsWaylandDisplay.h"
++#  include "WidgetUtilsGtk.h"
+ #endif
+ #include "GLContextEGL.h"
+ #include "GLContextProvider.h"

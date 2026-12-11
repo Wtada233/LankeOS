@@ -1,7 +1,7 @@
 {
   "name": "xorriso",
   "version": "1.5.8",
-  "release": 1,
+  "release": 2,
   "deps": [],
   "needed_so": [
     "libacl.so.1@ACL_1.0",

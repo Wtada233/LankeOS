@@ -1,7 +1,7 @@
 {
   "name": "python-setuptools-rust",
   "version": "1.14.0",
-  "release": 3,
+  "release": 4,
   "deps": [
     "python",
     "python-semantic-version",

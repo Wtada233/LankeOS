@@ -1,7 +1,7 @@
 {
   "name": "plasma-nm",
   "version": "6.8.4",
-  "release": 8,
+  "release": 9,
   "deps": [
     "kf-kquickcharts",
     "kirigami-addons",

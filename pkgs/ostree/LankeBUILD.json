@@ -1,7 +1,7 @@
 {
   "name": "ostree",
   "version": "2026.7",
-  "release": 6,
+  "release": 7,
   "deps": [],
   "needed_so": [
     "libarchive.so.13",

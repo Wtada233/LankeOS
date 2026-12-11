@@ -1,7 +1,7 @@
 {
   "name": "wpa_supplicant",
-  "version": "2.12.1",
-  "release": 5,
+  "version": "2.12.2",
+  "release": 6,
   "deps": [],
   "needed_so": [
     "libc.so.6@{GLIBC_2.14,GLIBC_2.15,GLIBC_2.17,GLIBC_2.2.5,GLIBC_2.3,GLIBC_2.3.4,GLIBC_2.33,GLIBC_2.34,GLIBC_2.38,GLIBC_2.4}",
@@ -22,7 +22,7 @@
     "readline"
   ],
   "sources": [
-    "https://w1.fi/releases/wpa_supplicant-2.12.1.tar.gz"
+    "https://w1.fi/releases/wpa_supplicant-2.12.2.tar.gz"
   ],
   "work_sources": []
 }

@@ -1,7 +1,7 @@
 {
   "name": "glycin",
   "version": "2.2.6",
-  "release": 3,
+  "release": 4,
   "deps": [
     "bubblewrap"
   ],

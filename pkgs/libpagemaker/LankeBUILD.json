@@ -1,7 +1,7 @@
 {
   "name": "libpagemaker",
-  "version": "0.0.4",
-  "release": 3,
+  "version": "0.0.5",
+  "release": 4,
   "deps": [],
   "needed_so": [
     "libc.so.6@{GLIBC_2.14,GLIBC_2.2.5,GLIBC_2.32,GLIBC_2.34,GLIBC_ABI_DT_RELR}",
@@ -10,7 +10,7 @@
     "librevenge-0.0.so.0",
     "librevenge-generators-0.0.so.0",
     "librevenge-stream-0.0.so.0",
-    "libstdc++.so.6@{CXXABI_1.3,CXXABI_1.3.9,GLIBCXX_3.4,GLIBCXX_3.4.11,GLIBCXX_3.4.20,GLIBCXX_3.4.30,GLIBCXX_3.4.32,GLIBCXX_3.4.9}"
+    "libstdc++.so.6@{CXXABI_1.3,GLIBCXX_3.4,GLIBCXX_3.4.11,GLIBCXX_3.4.20,GLIBCXX_3.4.30,GLIBCXX_3.4.32,GLIBCXX_3.4.9}"
   ],
   "provides_soname": [
     "libpagemaker-0.0.so",
@@ -22,7 +22,7 @@
     "librevenge"
   ],
   "sources": [
-    "https://dev-www.libreoffice.org/src/libpagemaker/libpagemaker-0.0.4.tar.xz"
+    "https://dev-www.libreoffice.org/src/libpagemaker/libpagemaker-0.0.5.tar.xz"
   ],
   "work_sources": []
 }

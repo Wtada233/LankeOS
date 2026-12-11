@@ -1,7 +1,7 @@
 {
   "name": "stb",
-  "version": "20261119",
-  "release": 3,
+  "version": "20261211",
+  "release": 4,
   "deps": [],
   "needed_so": [],
   "provides_soname": [],
@@ -9,7 +9,7 @@
     "base-devel"
   ],
   "sources": [
-    "https://github.com/nothings/stb/archive/6b5799bae8a1fe3792691ef4b72ae26434c3e799.tar.gz"
+    "https://github.com/nothings/stb/archive/4c6095f57d010274cc0a6f0365ef491822d62ba3.tar.gz"
   ],
   "work_sources": []
 }

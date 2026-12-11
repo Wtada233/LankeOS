@@ -1,7 +1,7 @@
 {
   "name": "signon-kwallet-extension",
-  "version": "26.08.3",
-  "release": 2,
+  "version": "26.12.0",
+  "release": 3,
   "deps": [],
   "needed_so": [
     "libKF6Wallet.so.6",
@@ -22,7 +22,7 @@
     "signond"
   ],
   "sources": [
-    "https://download.kde.org/stable/release-service/26.08.3/src/signon-kwallet-extension-26.08.3.tar.xz"
+    "https://download.kde.org/stable/release-service/26.12.0/src/signon-kwallet-extension-26.12.0.tar.xz"
   ],
   "work_sources": []
 }

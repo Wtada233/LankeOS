@@ -1,7 +1,7 @@
 {
   "name": "ant",
   "version": "1.10.18",
-  "release": 3,
+  "release": 4,
   "deps": [],
   "needed_so": [],
   "provides_soname": [],

@@ -1,7 +1,7 @@
 {
   "name": "cosmic-terminal",
   "version": "1.12.0",
-  "release": 2,
+  "release": 3,
   "deps": [
     "cosmic-icon-theme",
     "libxkbcommon",

@@ -1,7 +1,7 @@
 {
   "name": "libgsf",
   "version": "1.14.61",
-  "release": 2,
+  "release": 3,
   "deps": [],
   "needed_so": [
     "libbz2.so.1.0",

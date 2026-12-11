@@ -1,7 +1,7 @@
 {
   "name": "gnome",
   "version": "1.0",
-  "release": 3,
+  "release": 4,
   "deps": [
     "adwaita-icon-theme",
     "gdm",

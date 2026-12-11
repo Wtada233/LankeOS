@@ -1,7 +1,7 @@
 {
   "name": "python-pyqt-builder",
   "version": "1.21.0",
-  "release": 3,
+  "release": 4,
   "deps": [
     "python",
     "python-packaging",

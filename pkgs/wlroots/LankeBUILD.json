@@ -1,7 +1,7 @@
 {
   "name": "wlroots",
   "version": "0.20.2",
-  "release": 8,
+  "release": 9,
   "deps": [
     "wayland-protocols",
     "xwayland"

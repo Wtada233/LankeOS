@@ -748,7 +748,14 @@ pub fn run_build(
                             v
                         ))
                     );
-                    queue.push_back((v, true)); // 传播重建 → 触发 release bump
+                    // manual-sort 只按命令行顺序；自动入队 ABI 受害者会混进队列
+                    // （例如只点名 provider 时，dep-a 被追加并先于显式 pkg-a），
+                    // 破坏手工编排。因此只报告，不自动入队——要重建就显式点名。
+                    if opts.manual_sort {
+                        println!("{}", ux::yellow(&tr!("build.manual_victim_skip", v)));
+                    } else {
+                        queue.push_back((v, true)); // 传播重建 → 触发 release bump
+                    }
                 }
             }
             // 受害者按**依赖算法**重排：被依赖的受害者先建，依赖它们的后建。

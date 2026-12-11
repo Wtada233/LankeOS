@@ -1,7 +1,7 @@
 {
   "name": "wireplumber",
-  "version": "0.5.19",
-  "release": 3,
+  "version": "0.5.21",
+  "release": 4,
   "deps": [],
   "needed_so": [
     "libc.so.6@{GLIBC_2.14,GLIBC_2.2.5,GLIBC_2.3,GLIBC_2.3.4,GLIBC_2.30,GLIBC_2.33,GLIBC_2.34,GLIBC_2.38,GLIBC_2.4,GLIBC_ABI_DT_RELR}",
@@ -32,7 +32,7 @@
     "python-lxml"
   ],
   "sources": [
-    "https://gitlab.freedesktop.org/pipewire/wireplumber/-/archive/0.5.19/wireplumber-0.5.19.tar.gz"
+    "https://gitlab.freedesktop.org/pipewire/wireplumber/-/archive/0.5.21/wireplumber-0.5.21.tar.gz"
   ],
   "work_sources": []
 }

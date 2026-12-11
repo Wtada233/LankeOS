@@ -1,7 +1,7 @@
 {
   "name": "p11-kit",
   "version": "0.26.6",
-  "release": 3,
+  "release": 4,
   "deps": [
     "bash"
   ],

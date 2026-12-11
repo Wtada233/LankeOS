@@ -1,7 +1,7 @@
 {
   "name": "qt6-speech",
   "version": "6.12.1",
-  "release": 2,
+  "release": 3,
   "deps": [
     "qt6-base"
   ],

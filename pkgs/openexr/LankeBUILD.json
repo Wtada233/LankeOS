@@ -1,7 +1,7 @@
 {
   "name": "openexr",
   "version": "3.5.5",
-  "release": 6,
+  "release": 7,
   "deps": [
     "imath"
   ],

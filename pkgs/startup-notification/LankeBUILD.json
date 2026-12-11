@@ -1,7 +1,7 @@
 {
   "name": "startup-notification",
   "version": "0.12",
-  "release": 3,
+  "release": 4,
   "deps": [],
   "needed_so": [
     "libX11-xcb.so.1",

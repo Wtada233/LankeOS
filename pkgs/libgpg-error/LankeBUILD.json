@@ -1,7 +1,7 @@
 {
   "name": "libgpg-error",
   "version": "1.62",
-  "release": 3,
+  "release": 4,
   "deps": [
     "bash"
   ],

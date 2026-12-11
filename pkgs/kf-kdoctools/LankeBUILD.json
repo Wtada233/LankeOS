@@ -1,7 +1,7 @@
 {
   "name": "kf-kdoctools",
   "version": "6.32.0",
-  "release": 3,
+  "release": 4,
   "deps": [
     "libxslt",
     "docbook-xsl"

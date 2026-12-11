@@ -1,7 +1,7 @@
 {
   "name": "python-dnspython",
   "version": "2.9.2",
-  "release": 3,
+  "release": 4,
   "deps": [
     "python"
   ],

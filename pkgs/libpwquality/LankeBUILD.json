@@ -1,7 +1,7 @@
 {
   "name": "libpwquality",
   "version": "1.4.5",
-  "release": 9,
+  "release": 10,
   "deps": [
     "python"
   ],

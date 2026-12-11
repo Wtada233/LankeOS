@@ -1,7 +1,7 @@
 {
   "name": "libxkbfile",
   "version": "1.2.0",
-  "release": 3,
+  "release": 4,
   "deps": [
     "xorgproto"
   ],

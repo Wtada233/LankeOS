@@ -1,7 +1,7 @@
 {
   "name": "qt6-virtualkeyboard",
   "version": "6.12.1",
-  "release": 4,
+  "release": 5,
   "deps": [
     "qt6-multimedia"
   ],

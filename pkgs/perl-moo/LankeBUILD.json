@@ -1,7 +1,7 @@
 {
   "name": "perl-moo",
   "version": "2.005005",
-  "release": 1,
+  "release": 2,
   "deps": [
     "perl",
     "perl-class-method-modifiers",

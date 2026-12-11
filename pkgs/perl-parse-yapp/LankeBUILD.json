@@ -1,7 +1,7 @@
 {
   "name": "perl-parse-yapp",
   "version": "1.21",
-  "release": 3,
+  "release": 4,
   "deps": [
     "perl"
   ],

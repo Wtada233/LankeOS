@@ -1,7 +1,7 @@
 {
   "name": "perl-regexp-common",
   "version": "2024080801",
-  "release": 1,
+  "release": 2,
   "deps": [
     "perl"
   ],

@@ -1,7 +1,7 @@
 {
   "name": "dtc",
   "version": "1.8.1",
-  "release": 7,
+  "release": 8,
   "deps": [
     "bash",
     "python"

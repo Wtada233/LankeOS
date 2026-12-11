@@ -1,7 +1,7 @@
 {
   "name": "libnvme",
   "version": "1.16.2",
-  "release": 5,
+  "release": 6,
   "deps": [
     "python"
   ],

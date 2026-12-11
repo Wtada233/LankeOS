@@ -1,7 +1,7 @@
 {
   "name": "dbus",
-  "version": "1.16.4",
-  "release": 8,
+  "version": "1.16.6",
+  "release": 9,
   "deps": [
     "dbus-broker",
     "python",
@@ -14,8 +14,8 @@
     "libsystemd.so.0@LIBSYSTEMD_209"
   ],
   "provides_soname": [
-    "libdbus-1.so.3@{LIBDBUS_1_3,LIBDBUS_PRIVATE_1.16.4}",
-    "libdbus-1.so@{LIBDBUS_1_3,LIBDBUS_PRIVATE_1.16.4}"
+    "libdbus-1.so.3@{LIBDBUS_1_3,LIBDBUS_PRIVATE_1.16.6}",
+    "libdbus-1.so@{LIBDBUS_1_3,LIBDBUS_PRIVATE_1.16.6}"
   ],
   "build_deps": [
     "base-devel",
@@ -29,7 +29,7 @@
     "xmlto"
   ],
   "sources": [
-    "https://dbus.freedesktop.org/releases/dbus/dbus-1.16.4.tar.xz"
+    "https://dbus.freedesktop.org/releases/dbus/dbus-1.16.6.tar.xz"
   ],
   "work_sources": []
 }

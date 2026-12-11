@@ -1,7 +1,7 @@
 {
   "name": "patch",
   "version": "2.8.1",
-  "release": 3,
+  "release": 4,
   "deps": [],
   "needed_so": [
     "libattr.so.1@{ATTR_1.1,ATTR_1.3}",

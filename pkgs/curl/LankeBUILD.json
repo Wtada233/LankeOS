@@ -1,13 +1,13 @@
 {
   "name": "curl",
-  "version": "8.23.0",
-  "release": 6,
+  "version": "8.24.0",
+  "release": 7,
   "deps": [
     "bash"
   ],
   "needed_so": [
     "libbrotlidec.so.1",
-    "libc.so.6@{GLIBC_2.10,GLIBC_2.14,GLIBC_2.15,GLIBC_2.17,GLIBC_2.2.5,GLIBC_2.3,GLIBC_2.3.2,GLIBC_2.3.4,GLIBC_2.33,GLIBC_2.34,GLIBC_2.43,GLIBC_2.7,GLIBC_ABI_DT_RELR}",
+    "libc.so.6@{GLIBC_2.10,GLIBC_2.14,GLIBC_2.15,GLIBC_2.17,GLIBC_2.2.5,GLIBC_2.25,GLIBC_2.3,GLIBC_2.3.2,GLIBC_2.3.4,GLIBC_2.33,GLIBC_2.34,GLIBC_2.7,GLIBC_ABI_DT_RELR}",
     "libcrypto.so.4@{OPENSSL_4.0.0,OPENSSL_4.1.0}",
     "libidn2.so.0@IDN2_0.0.0",
     "libnghttp2.so.14",
@@ -34,7 +34,7 @@
     "zstd"
   ],
   "sources": [
-    "https://curl.se/download/curl-8.23.0.tar.xz"
+    "https://curl.se/download/curl-8.24.0.tar.xz"
   ],
   "work_sources": []
 }

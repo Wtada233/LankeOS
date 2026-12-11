@@ -1,7 +1,7 @@
 {
   "name": "bluez",
   "version": "5.88",
-  "release": 2,
+  "release": 3,
   "deps": [],
   "needed_so": [
     "libasound.so.2@ALSA_0.9",

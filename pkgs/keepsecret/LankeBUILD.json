@@ -1,7 +1,7 @@
 {
   "name": "keepsecret",
-  "version": "26.08.3",
-  "release": 7,
+  "version": "26.12.0",
+  "release": 8,
   "deps": [
     "kf-kirigami",
     "kf-kitemmodels",
@@ -55,7 +55,7 @@
     "qt6-svg"
   ],
   "sources": [
-    "https://download.kde.org/stable/release-service/26.08.3/src/keepsecret-26.08.3.tar.xz"
+    "https://download.kde.org/stable/release-service/26.12.0/src/keepsecret-26.12.0.tar.xz"
   ],
   "work_sources": []
 }

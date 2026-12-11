@@ -1,7 +1,7 @@
 {
   "name": "gst-plugins-bad",
   "version": "1.29.2",
-  "release": 6,
+  "release": 7,
   "deps": [
     "xwayland"
   ],

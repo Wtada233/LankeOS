@@ -1,7 +1,7 @@
 {
   "name": "openssh",
   "version": "10.6p2",
-  "release": 6,
+  "release": 7,
   "deps": [
     "glibc",
     "krb5",

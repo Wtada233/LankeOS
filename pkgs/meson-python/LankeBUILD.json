@@ -1,7 +1,7 @@
 {
   "name": "meson-python",
   "version": "0.22.1",
-  "release": 1,
+  "release": 2,
   "deps": [
     "meson",
     "patchelf",

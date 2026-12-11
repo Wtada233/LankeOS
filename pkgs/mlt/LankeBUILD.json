@@ -1,7 +1,7 @@
 {
   "name": "mlt",
   "version": "7.42.0",
-  "release": 7,
+  "release": 8,
   "deps": [],
   "needed_so": [
     "ld-linux-x86-64.so.2@GLIBC_2.3",

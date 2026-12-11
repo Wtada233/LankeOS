@@ -1,7 +1,7 @@
 {
   "name": "perl-io-tty",
   "version": "1.31",
-  "release": 2,
+  "release": 3,
   "deps": [
     "perl"
   ],

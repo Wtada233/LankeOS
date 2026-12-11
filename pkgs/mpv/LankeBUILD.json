@@ -1,7 +1,7 @@
 {
   "name": "mpv",
   "version": "0.42.0",
-  "release": 12,
+  "release": 13,
   "deps": [
     "ffnvcodec-headers",
     "wayland-protocols",

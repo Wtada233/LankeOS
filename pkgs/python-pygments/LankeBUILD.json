@@ -1,7 +1,7 @@
 {
   "name": "python-pygments",
   "version": "2.21.0",
-  "release": 3,
+  "release": 4,
   "deps": [
     "python"
   ],

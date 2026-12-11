@@ -1,7 +1,7 @@
 {
   "name": "gnome-session",
   "version": "51.0",
-  "release": 2,
+  "release": 3,
   "deps": [
     "dconf",
     "gsettings-desktop-schemas",

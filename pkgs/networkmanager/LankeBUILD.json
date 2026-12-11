@@ -1,7 +1,7 @@
 {
   "name": "networkmanager",
-  "version": "1.58.1",
-  "release": 4,
+  "version": "1.59.2-dev",
+  "release": 5,
   "deps": [
     "mobile-broadband-provider-info",
     "modemmanager",
@@ -28,8 +28,8 @@
     "libudev.so.1@LIBUDEV_183"
   ],
   "provides_soname": [
-    "libnm.so.0@{libnm_1_0_0,libnm_1_0_4,libnm_1_0_6,libnm_1_10_0,libnm_1_10_14,libnm_1_10_2,libnm_1_12_0,libnm_1_12_2,libnm_1_14_0,libnm_1_14_8,libnm_1_16_0,libnm_1_18_0,libnm_1_20_0,libnm_1_20_6,libnm_1_22_0,libnm_1_22_2,libnm_1_22_8,libnm_1_24_0,libnm_1_26_0,libnm_1_26_4,libnm_1_28_0,libnm_1_2_0,libnm_1_2_4,libnm_1_30_0,libnm_1_30_8,libnm_1_32_0,libnm_1_32_4,libnm_1_34_0,libnm_1_36_0,libnm_1_38_0,libnm_1_40_0,libnm_1_40_20_bondp,libnm_1_40_4,libnm_1_42_0,libnm_1_42_2,libnm_1_44_0,libnm_1_46_0,libnm_1_46_8,libnm_1_48_0,libnm_1_48_18,libnm_1_4_0,libnm_1_50_0,libnm_1_50_4,libnm_1_52_0,libnm_1_52_2,libnm_1_54_0,libnm_1_54_2,libnm_1_54_3,libnm_1_56_0,libnm_1_58_0,libnm_1_6_0,libnm_1_8_0}",
-    "libnm.so@{libnm_1_0_0,libnm_1_0_4,libnm_1_0_6,libnm_1_10_0,libnm_1_10_14,libnm_1_10_2,libnm_1_12_0,libnm_1_12_2,libnm_1_14_0,libnm_1_14_8,libnm_1_16_0,libnm_1_18_0,libnm_1_20_0,libnm_1_20_6,libnm_1_22_0,libnm_1_22_2,libnm_1_22_8,libnm_1_24_0,libnm_1_26_0,libnm_1_26_4,libnm_1_28_0,libnm_1_2_0,libnm_1_2_4,libnm_1_30_0,libnm_1_30_8,libnm_1_32_0,libnm_1_32_4,libnm_1_34_0,libnm_1_36_0,libnm_1_38_0,libnm_1_40_0,libnm_1_40_20_bondp,libnm_1_40_4,libnm_1_42_0,libnm_1_42_2,libnm_1_44_0,libnm_1_46_0,libnm_1_46_8,libnm_1_48_0,libnm_1_48_18,libnm_1_4_0,libnm_1_50_0,libnm_1_50_4,libnm_1_52_0,libnm_1_52_2,libnm_1_54_0,libnm_1_54_2,libnm_1_54_3,libnm_1_56_0,libnm_1_58_0,libnm_1_6_0,libnm_1_8_0}"
+    "libnm.so.0@{libnm_1_0_0,libnm_1_0_4,libnm_1_0_6,libnm_1_10_0,libnm_1_10_14,libnm_1_10_2,libnm_1_12_0,libnm_1_12_2,libnm_1_14_0,libnm_1_14_8,libnm_1_16_0,libnm_1_18_0,libnm_1_20_0,libnm_1_20_6,libnm_1_22_0,libnm_1_22_2,libnm_1_22_8,libnm_1_24_0,libnm_1_26_0,libnm_1_26_4,libnm_1_28_0,libnm_1_2_0,libnm_1_2_4,libnm_1_30_0,libnm_1_30_8,libnm_1_32_0,libnm_1_32_4,libnm_1_34_0,libnm_1_36_0,libnm_1_38_0,libnm_1_40_0,libnm_1_40_20_bondp,libnm_1_40_4,libnm_1_42_0,libnm_1_42_2,libnm_1_44_0,libnm_1_46_0,libnm_1_46_8,libnm_1_48_0,libnm_1_48_18,libnm_1_4_0,libnm_1_50_0,libnm_1_50_4,libnm_1_52_0,libnm_1_52_2,libnm_1_54_0,libnm_1_54_2,libnm_1_54_3,libnm_1_54_5,libnm_1_56_0,libnm_1_56_2,libnm_1_58_0,libnm_1_58_2,libnm_1_60_0,libnm_1_6_0,libnm_1_8_0}",
+    "libnm.so@{libnm_1_0_0,libnm_1_0_4,libnm_1_0_6,libnm_1_10_0,libnm_1_10_14,libnm_1_10_2,libnm_1_12_0,libnm_1_12_2,libnm_1_14_0,libnm_1_14_8,libnm_1_16_0,libnm_1_18_0,libnm_1_20_0,libnm_1_20_6,libnm_1_22_0,libnm_1_22_2,libnm_1_22_8,libnm_1_24_0,libnm_1_26_0,libnm_1_26_4,libnm_1_28_0,libnm_1_2_0,libnm_1_2_4,libnm_1_30_0,libnm_1_30_8,libnm_1_32_0,libnm_1_32_4,libnm_1_34_0,libnm_1_36_0,libnm_1_38_0,libnm_1_40_0,libnm_1_40_20_bondp,libnm_1_40_4,libnm_1_42_0,libnm_1_42_2,libnm_1_44_0,libnm_1_46_0,libnm_1_46_8,libnm_1_48_0,libnm_1_48_18,libnm_1_4_0,libnm_1_50_0,libnm_1_50_4,libnm_1_52_0,libnm_1_52_2,libnm_1_54_0,libnm_1_54_2,libnm_1_54_3,libnm_1_54_5,libnm_1_56_0,libnm_1_56_2,libnm_1_58_0,libnm_1_58_2,libnm_1_60_0,libnm_1_6_0,libnm_1_8_0}"
   ],
   "build_deps": [
     "base-devel",
@@ -56,7 +56,7 @@
     "vala"
   ],
   "sources": [
-    "https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/releases/1.58.1/downloads/NetworkManager-1.58.1.tar.xz"
+    "https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/releases/1.59.2-dev/downloads/NetworkManager-1.59.2-dev.tar.xz"
   ],
   "work_sources": []
 }

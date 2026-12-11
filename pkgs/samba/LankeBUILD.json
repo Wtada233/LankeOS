@@ -1,7 +1,7 @@
 {
   "name": "samba",
-  "version": "4.25.2",
-  "release": 13,
+  "version": "4.25.3",
+  "release": 14,
   "deps": [
     "python-dnspython",
     "python-markdown"
@@ -115,7 +115,7 @@
     "zlib"
   ],
   "sources": [
-    "https://github.com/samba-team/samba/archive/refs/tags/samba-4.25.2.tar.gz"
+    "https://github.com/samba-team/samba/archive/refs/tags/samba-4.25.3.tar.gz"
   ],
   "work_sources": [],
   "farm_flags": [

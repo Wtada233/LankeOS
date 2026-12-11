@@ -1,7 +1,7 @@
 {
   "name": "cmocka",
-  "version": "2.0.4",
-  "release": 2,
+  "version": "2.0.5",
+  "release": 3,
   "deps": [],
   "needed_so": [
     "ld-linux-x86-64.so.2@GLIBC_2.3",
@@ -16,7 +16,7 @@
     "cmake"
   ],
   "sources": [
-    "https://cmocka.org/files/2.0/cmocka-2.0.4.tar.xz"
+    "https://cmocka.org/files/2.0/cmocka-2.0.5.tar.xz"
   ],
   "work_sources": []
 }

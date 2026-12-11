@@ -1,7 +1,7 @@
 {
   "name": "shaderc",
   "version": "2026.5",
-  "release": 4,
+  "release": 5,
   "deps": [],
   "needed_so": [
     "libSPIRV-Tools-opt.so",

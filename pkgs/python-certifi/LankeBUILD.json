@@ -1,7 +1,7 @@
 {
   "name": "python-certifi",
   "version": "2026.11.20",
-  "release": 3,
+  "release": 4,
   "deps": [
     "make-ca",
     "python"

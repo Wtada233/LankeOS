@@ -1,7 +1,7 @@
 {
   "name": "power-profiles-daemon",
   "version": "0.30",
-  "release": 3,
+  "release": 4,
   "deps": [
     "bash-completion",
     "python",

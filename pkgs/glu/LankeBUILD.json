@@ -1,7 +1,7 @@
 {
   "name": "glu",
   "version": "9.0.3",
-  "release": 3,
+  "release": 4,
   "deps": [],
   "needed_so": [
     "libOpenGL.so.0",

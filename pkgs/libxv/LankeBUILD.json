@@ -1,7 +1,7 @@
 {
   "name": "libxv",
   "version": "1.0.13",
-  "release": 3,
+  "release": 4,
   "deps": [
     "xorgproto"
   ],

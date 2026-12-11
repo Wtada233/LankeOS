@@ -1,7 +1,7 @@
 {
   "name": "perl-file-sharedir",
   "version": "1.118",
-  "release": 2,
+  "release": 3,
   "deps": [
     "perl",
     "perl-class-inspector"

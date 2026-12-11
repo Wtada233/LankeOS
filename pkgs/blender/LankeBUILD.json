@@ -1,7 +1,7 @@
 {
   "name": "blender",
-  "version": "5.3.0",
-  "release": 9,
+  "version": "5.3.1",
+  "release": 11,
   "deps": [],
   "needed_so": [
     "ld-linux-x86-64.so.2@GLIBC_2.3",
@@ -45,7 +45,7 @@
     "libhpdf.so.2.4",
     "libjpeg.so.62@LIBJPEG_6.2",
     "libm.so.6@{GLIBC_2.2.5,GLIBC_2.27,GLIBC_2.29,GLIBC_2.35,GLIBC_2.38,GLIBC_2.43}",
-    "libmanifold.so.3",
+    "libmanifold.so.4",
     "libopenal.so.1",
     "libopenjp2.so.7",
     "libopenpgl.so.0",
@@ -169,7 +169,7 @@
     "zstd"
   ],
   "sources": [
-    "https://download.blender.org/source/blender-5.3.0.tar.xz"
+    "https://download.blender.org/source/blender-5.3.1.tar.xz"
   ],
   "work_sources": []
 }

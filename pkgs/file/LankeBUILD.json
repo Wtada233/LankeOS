@@ -1,7 +1,7 @@
 {
   "name": "file",
   "version": "5.48",
-  "release": 3,
+  "release": 4,
   "deps": [],
   "needed_so": [
     "libbz2.so.1.0",

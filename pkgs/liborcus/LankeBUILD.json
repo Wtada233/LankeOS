@@ -1,7 +1,7 @@
 {
   "name": "liborcus",
   "version": "0.22.0",
-  "release": 7,
+  "release": 8,
   "deps": [],
   "needed_so": [
     "libboost_iostreams.so.1.92.0",

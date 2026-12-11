@@ -1,7 +1,7 @@
 {
   "name": "xmlto",
   "version": "0.0.29",
-  "release": 3,
+  "release": 4,
   "deps": [
     "bash",
     "docbook-xml",

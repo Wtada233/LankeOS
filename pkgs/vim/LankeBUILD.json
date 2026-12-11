@@ -1,7 +1,7 @@
 {
   "name": "vim",
-  "version": "9.2.1470",
-  "release": 3,
+  "version": "9.2.1514",
+  "release": 4,
   "deps": [
     "bash",
     "gawk",
@@ -54,7 +54,7 @@
     "zlib"
   ],
   "sources": [
-    "https://github.com/vim/vim/archive/refs/tags/v9.2.1470.tar.gz"
+    "https://github.com/vim/vim/archive/refs/tags/v9.2.1514.tar.gz"
   ],
   "work_sources": []
 }

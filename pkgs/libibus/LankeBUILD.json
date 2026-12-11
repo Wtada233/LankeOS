@@ -1,7 +1,7 @@
 {
   "name": "libibus",
   "version": "1.5.35",
-  "release": 10,
+  "release": 11,
   "deps": [
     "hicolor-icon-theme",
     "iso-codes",

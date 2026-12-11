@@ -1,7 +1,7 @@
 {
   "name": "python-pyproject-metadata",
   "version": "0.12.1",
-  "release": 1,
+  "release": 2,
   "deps": [
     "python",
     "python-packaging"

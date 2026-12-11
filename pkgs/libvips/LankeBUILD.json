@@ -1,7 +1,7 @@
 {
   "name": "libvips",
   "version": "8.19.0",
-  "release": 3,
+  "release": 4,
   "deps": [],
   "needed_so": [
     "libOpenEXR-3_5.so.34",

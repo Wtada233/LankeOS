@@ -1,7 +1,7 @@
 {
   "name": "smartmontools",
   "version": "7.5",
-  "release": 1,
+  "release": 2,
   "deps": [
     "bash"
   ],

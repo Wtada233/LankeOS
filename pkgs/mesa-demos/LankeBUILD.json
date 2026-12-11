@@ -1,7 +1,7 @@
 {
   "name": "mesa-demos",
   "version": "9.0.0",
-  "release": 3,
+  "release": 4,
   "deps": [
     "xwayland"
   ],

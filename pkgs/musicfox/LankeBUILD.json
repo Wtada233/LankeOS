@@ -1,7 +1,7 @@
 {
   "name": "musicfox",
-  "version": "5.2.1-nightly.20261203.a847e07",
-  "release": 4,
+  "version": "5.3.1-nightly.20261211.2984ce8",
+  "release": 5,
   "deps": [],
   "needed_so": [
     "libFLAC.so.14",
@@ -18,7 +18,7 @@
     "libogg"
   ],
   "sources": [
-    "https://github.com/go-musicfox/go-musicfox/archive/refs/tags/v5.2.1-nightly.20261203.a847e07.tar.gz"
+    "https://github.com/go-musicfox/go-musicfox/archive/refs/tags/v5.3.1-nightly.20261211.2984ce8.tar.gz"
   ],
   "work_sources": []
 }

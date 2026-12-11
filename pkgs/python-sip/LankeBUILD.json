@@ -1,7 +1,7 @@
 {
   "name": "python-sip",
   "version": "6.17.3",
-  "release": 3,
+  "release": 4,
   "deps": [
     "python",
     "python-packaging",

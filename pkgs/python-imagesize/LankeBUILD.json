@@ -1,7 +1,7 @@
 {
   "name": "python-imagesize",
   "version": "2.0.1",
-  "release": 1,
+  "release": 2,
   "deps": [],
   "needed_so": [],
   "provides_soname": [],

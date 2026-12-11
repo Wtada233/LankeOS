@@ -1,7 +1,7 @@
 {
   "name": "texinfo",
   "version": "7.3",
-  "release": 3,
+  "release": 4,
   "deps": [
     "bash",
     "perl"

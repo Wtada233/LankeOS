@@ -1,7 +1,7 @@
 {
   "name": "kf-kfilemetadata",
   "version": "6.32.0",
-  "release": 7,
+  "release": 8,
   "deps": [],
   "needed_so": [
     "libKF6Archive.so.6",

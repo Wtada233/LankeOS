@@ -1,7 +1,7 @@
 {
   "name": "python-dbus-deviation",
   "version": "0.6.1",
-  "release": 1,
+  "release": 2,
   "deps": [
     "python-lxml"
   ],

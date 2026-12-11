@@ -1,7 +1,7 @@
 {
   "name": "libdex",
   "version": "1.2.1",
-  "release": 5,
+  "release": 6,
   "deps": [
     "sysprof"
   ],

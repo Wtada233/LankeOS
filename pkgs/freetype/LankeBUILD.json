@@ -1,7 +1,7 @@
 {
   "name": "freetype",
   "version": "2.15.0",
-  "release": 3,
+  "release": 4,
   "deps": [
     "bash"
   ],
