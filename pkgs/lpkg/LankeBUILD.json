@@ -1,6 +1,6 @@
 {
   "name": "lpkg",
-  "version": "8.0.1",
+  "version": "8.0.2",
   "release": 1,
   "deps": [],
   "needed_so": [],
@@ -10,7 +10,7 @@
     "docker"
   ],
   "sources": [
-    "https://github.com/Wtada233/LankeOS/archive/7acf77c6917e8d89da06233b5260600df2d377fd.zip"
+    "https://github.com/Wtada233/LankeOS/archive/d5dd61480acbcf248197be06adec628f97336ec7.zip"
   ],
   "work_sources": [],
   "no_strip": true
