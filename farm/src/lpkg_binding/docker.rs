@@ -505,13 +505,10 @@ impl RealBinding {
         Ok(())
     }
 
-    /// 旧 .so 恢复（**commit/GC 之后**）：重新注入备份 → cp 进 /usr/lib → `ldconfig -X`。
-    /// 旧二进制（如链旧 libxml2.so.2 的 gettext）靠它继续运行，新构建用新 .so；放 commit 后 ⇒ 恢复的
-    /// 旧 .so 只存在于本次临时容器，绝不进 roll/base 镜像。
-    /// **`ldconfig` 必须加 `-X`（只重建缓存、不更新符号链接）**：真 ABI 断裂时被移除的 SONAME 链接
-    /// 本就在备份里（cp 已还原）；而伪 SONAME 备份（libvpx.so.12.0 → 实体真 SONAME libvpx.so.12）会让
-    /// 无 -X 的 ldconfig 在容器里**新建** /usr/lib/libvpx.so.12——lpkg 不追踪该文件，会与新包安装冲突
-    /// （"owned by package unknown (manual file)"）。-X 消除该合成。
+    /// 旧 .so overlay（**commit/GC 之后**）：把备份注入 `/backups`，但不复制进 `/usr/lib`。
+    /// lpkg 以 `--use-system-soname=/backups` 把该目录当作额外 provider；构建阶段由 lpkg 把
+    /// `/backups` 放到 `LD_LIBRARY_PATH` 最前，旧二进制/工具运行时加载旧 SONAME，链接器仍走系统
+    /// 默认库路径。放 commit 后 ⇒ overlay 只存在于本次临时容器，绝不进 roll/base 镜像。
     fn restore_backups(&self, pkg: &str, cid: &str) -> Result<(), FarmError> {
         let backups = self.out_dir.join("backups");
         if backups.is_dir() {
@@ -521,8 +518,8 @@ impl RealBinding {
                 &format!("{cid}:/backups"),
             ]);
         }
-        let restore_script =
-            "if [ -d /backups ]; then cp -a /backups/. /usr/lib/ && ldconfig -X; fi; true";
+        // 即使没有 backup 也创建空目录：lpkg 的 =DIR 模式要求 DIR 存在。
+        let restore_script = "mkdir -p /backups; true";
         let status = docker_stream(&["exec", cid, "sh", "-c", restore_script])
             .map_err(|e| crate::tr!("docker.restore_exec_failed", e))?;
         if !status.success() {
@@ -548,16 +545,18 @@ impl RealBinding {
         Ok(())
     }
 
-    /// 容器内 `lpkg build -y --use-system-soname --missing-so-no-error`（流式日志）。
-    /// `--use-system-soname`：build 的 needed_so 检测命中 /usr/lib 里备份恢复的旧 .so。
+    /// 容器内 `lpkg build -y --use-system-soname=/backups --missing-so-no-error`（流式日志）。
+    /// `--use-system-soname=/backups`：旧 SONAME overlay 作为额外 provider；构建子进程
+    /// `LD_LIBRARY_PATH=/backups` 优先加载旧库，链接器仍走系统默认库。
     /// `--missing-so-no-error`：build_deps 里尚未重编的包仍声明旧 SONAME（如 openssl 3→4 时
     /// git 仍写 libcrypto.so.3@OPENSSL_3.0.0）时，求解器容忍其缺失 provider。系统伪 provider
     /// （`@system-sonames`）只登记裸 SONAME，满足不了带符号版本的 need，单靠
     /// `--use-system-soname` 过不了求解。与 upgrade 的过渡期语义保持一致，否则构建会死锁——
     /// 重编依赖前得先能装上它们。
     fn run_lpkg_build(&self, pkg: &str, cid: &str) -> Result<(), FarmError> {
-        let build_script =
-            format!("cd /work/{pkg} && lpkg build -y --use-system-soname --missing-so-no-error");
+        let build_script = format!(
+            "cd /work/{pkg} && lpkg build -y --use-system-soname=/backups --missing-so-no-error"
+        );
         let status = docker_stream(&["exec", cid, "sh", "-c", &build_script])
             .map_err(|e| crate::tr!("docker.exec_failed", e))?;
         if !status.success() {

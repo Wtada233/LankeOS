@@ -92,6 +92,14 @@ exit 0
     assert!(outcome.ok, "假 docker 下 build 应成功: {outcome:?}");
 
     let calls = fs::read_to_string(&log).unwrap();
+    assert!(
+        calls.contains("--use-system-soname=/backups"),
+        "build 命令必须把备份目录作为 overlay 传给 lpkg: \n{calls}"
+    );
+    assert!(
+        !calls.contains("cp -a /backups/. /usr/lib/"),
+        "不应再把旧 .so 复制进 /usr/lib: \n{calls}"
+    );
     let verbs: Vec<&str> = calls
         .lines()
         .filter_map(|l| l.split_whitespace().next())

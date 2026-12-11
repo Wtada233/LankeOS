@@ -26,6 +26,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
 
+use goblin::elf::sym::{STB_WEAK, STT_FILE, STT_SECTION, STV_DEFAULT, STV_PROTECTED};
 use goblin::elf::Elf;
 
 /// provider 侧导出：版本名 → 符号集。
@@ -74,27 +75,56 @@ fn symbols(bytes: &[u8]) -> Result<(DefinedMap, UndefRefs), FarmError> {
     }
     let mut defined: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
     let mut undef: Vec<(String, String)> = Vec::new();
-    if let Some(vs) = &elf.versym {
-        for (i, sym) in elf.dynsyms.iter().enumerate() {
-            let Some(vsym) = vs.get_at(i) else { continue };
-            let idx = vsym.version();
-            if idx == 0 || idx == 1 {
-                continue; // VER_NDX_LOCAL / VER_NDX_GLOBAL：无版本
-            }
-            let Some(name) = strtab.get_at(sym.st_name) else {
+    // 同时处理 versioned / unversioned / 完全没有 .gnu.version 的 ELF。
+    // unversioned 用空串作为版本键；C++ mangled name 里的 namespace 变化（如
+    // MaterialX_v1_39_5 → _v1_39_6）没有 ELF symbol version，必须靠这一路抓。
+    for (i, sym) in elf.dynsyms.iter().enumerate() {
+        let Some(name) = strtab.get_at(sym.st_name) else {
+            continue;
+        };
+        if name.is_empty() {
+            continue;
+        }
+        let idx = elf
+            .versym
+            .as_ref()
+            .and_then(|vs| vs.get_at(i))
+            .map(|v| v.version())
+            .unwrap_or(0);
+        if sym.st_shndx == 0 {
+            // SHN_UNDEF：import，需外部库提供。弱引用允许悬空，跳过。
+            if sym.st_bind() == STB_WEAK {
                 continue;
-            };
-            if sym.st_shndx == 0 {
-                // SHN_UNDEF：import，需外部库提供
-                if let Some(ver) = needver.get(&idx) {
-                    undef.push((name.to_string(), ver.clone()));
-                }
-            } else if let Some(ver) = defver.get(&idx) {
-                defined
-                    .entry(ver.clone())
-                    .or_default()
-                    .insert(name.to_string());
             }
+            let typ = sym.st_type();
+            if typ == STT_FILE || typ == STT_SECTION {
+                continue;
+            }
+            let ver = if idx > 1 {
+                needver.get(&idx).cloned().unwrap_or_default()
+            } else {
+                String::new()
+            };
+            undef.push((name.to_string(), ver));
+        } else {
+            // defined：只收可被外部链接的全局/弱符号；local、hidden/internal 不算 provider。
+            if sym.st_bind() == 0 {
+                continue;
+            }
+            let vis = sym.st_visibility();
+            if vis != STV_DEFAULT && vis != STV_PROTECTED {
+                continue;
+            }
+            let typ = sym.st_type();
+            if typ == STT_FILE || typ == STT_SECTION {
+                continue;
+            }
+            let ver = if idx > 1 {
+                defver.get(&idx).cloned().unwrap_or_default()
+            } else {
+                String::new()
+            };
+            defined.entry(ver).or_default().insert(name.to_string());
         }
     }
     Ok((defined, undef))
@@ -105,7 +135,7 @@ fn symbols(bytes: &[u8]) -> Result<(DefinedMap, UndefRefs), FarmError> {
 /// （`needed` 本就在里面），但旧缓存是"上一版判定"扫出来的世代，递增以强制按新判定全量重扫。
 /// 6 → 7：analysis 新增 `links`（包内**符号链接名**）——dev 链接（`libfoo.so → libfoo.so.1`）也是
 /// DT_NEEDED 的字面量，不收它会误报（runc 链 `libpathrs.so`）。
-const SCHEMA: u32 = 7;
+const SCHEMA: u32 = 9;
 
 fn dedup_sorted_undef(mut undef: Vec<(String, String)>) -> Vec<(String, String)> {
     undef.sort();
@@ -290,19 +320,31 @@ pub fn run(o: &ChkOpts) -> Result<Report, FarmError> {
                 let (Some(sym), Some(ver)) = (u[0].as_str(), u[1].as_str()) else {
                     continue;
                 };
-                let resolved = cands.iter().any(|son| {
-                    catalog
-                        .get(son)
-                        .and_then(|m| m.get(sym))
-                        .is_some_and(|vs| vs.contains(ver))
-                });
+                let resolves = |m: &BTreeMap<String, BTreeSet<String>>| {
+                    m.get(sym).is_some_and(|vs| {
+                        if ver.is_empty() {
+                            // unversioned ref 可绑定同名 unversioned/default 符号
+                            !vs.is_empty()
+                        } else {
+                            vs.contains(ver)
+                        }
+                    })
+                };
+                let resolved = cands
+                    .iter()
+                    .any(|son| catalog.get(son).is_some_and(resolves));
                 if resolved {
                     continue;
                 }
-                // 全仓库有别的库提供该 sym@ver → Warning（缺依赖）；仓库也没有 → Critical（真断裂）
-                let provided_anywhere = catalog
-                    .values()
-                    .any(|m| m.get(sym).is_some_and(|vs| vs.contains(ver)));
+                let provided_anywhere = catalog.values().any(resolves);
+                // unversioned 符号的解析是全局/传递的（Python 扩展从解释器取符号、C++ 符号可
+                // 由任意已加载 provider 提供），不要求出现在直接 DT_NEEDED 候选里。仓库里
+                // 任何包能提供就算满足，只有“全仓库都没有”才是真断裂。若仍按候选报 Warning，
+                // 当前仓库会刷出两万多条 _Py_* / C++ 符号噪声。
+                if ver.is_empty() && provided_anywhere {
+                    continue;
+                }
+                // versioned：候选都没有但仓库别处有 → Warning（缺直接依赖）；仓库也没有 → Critical
                 let severity = if provided_anywhere {
                     Severity::Warning
                 } else {
@@ -310,7 +352,17 @@ pub fn run(o: &ChkOpts) -> Result<Report, FarmError> {
                 };
                 items.push(Finding {
                     file: rel.to_string(),
-                    what: if cands.is_empty() {
+                    what: if ver.is_empty() {
+                        if cands.is_empty() {
+                            tr!("chk.abi.unresolved_symbol_unversioned", sym)
+                        } else {
+                            tr!(
+                                "chk.abi.unresolved_symbol_cands_unversioned",
+                                sym,
+                                cands.join(", ")
+                            )
+                        }
+                    } else if cands.is_empty() {
                         tr!("chk.abi.unresolved_symbol", sym, ver)
                     } else {
                         tr!(
@@ -635,6 +687,79 @@ mod tests {
             "只审计 foo 也应报 sym1@V2（provider 用全量 source）: {:?}",
             r2.findings
         );
+        fs::remove_dir_all(&base).ok();
+    }
+
+    #[test]
+    fn reports_missing_unversioned_symbol_then_resolves() {
+        // C++ namespace 版本嵌入 mangled name（MaterialX_v1_... 这类）且没有 ELF symbol
+        // version；provider 换 namespace 后旧 consumer 必须报，加入旧 provider 后消失。
+        let fx = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/abi");
+        let consumer_fx = fx.join("unversioned-consumer");
+        let old_fx = fx.join("unversioned-old.so.1");
+        let new_fx = fx.join("unversioned-new.so.1");
+        for p in [&consumer_fx, &old_fx, &new_fx] {
+            assert!(p.is_file(), "缺 fixture: {p:?}");
+        }
+
+        let base = std::env::temp_dir().join(format!("farm-abi-unver-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&base);
+        let repo = base.join("repo/x86_64");
+        let put = |name: &str, rel: &str, src: &Path, fname: &str| {
+            let root = base.join(format!("pkg-{name}"));
+            fs::create_dir_all(root.join("content").join(rel)).unwrap();
+            fs::write(
+                root.join("metadata.json"),
+                format!(r#"{{"name":"{name}","version":"1.0"}}"#),
+            )
+            .unwrap();
+            fs::copy(src, root.join("content").join(rel).join(fname)).unwrap();
+            let pkgdir = repo.join(name);
+            fs::create_dir_all(&pkgdir).unwrap();
+            let f = fs::File::create(pkgdir.join("1.0.lpkg")).unwrap();
+            let enc = zstd::stream::write::Encoder::new(f, 3).unwrap();
+            let mut b = tar::Builder::new(enc);
+            b.append_dir_all(".", &root).unwrap();
+            let enc = b.into_inner().unwrap();
+            enc.finish().unwrap();
+            fs::remove_dir_all(&root).unwrap();
+        };
+
+        // provider 新版：同名 SONAME，但只导出 matx_v2 的符号
+        put("provider", "usr/lib", &new_fx, "libunver.so.1");
+        put("consumer", "usr/bin", &consumer_fx, "unversioned-consumer");
+
+        let cache = base.join("cache");
+        let mk_opts = |rescan: bool| ChkOpts {
+            source: base.join("repo"),
+            arch: "x86_64".into(),
+            cache: cache.clone(),
+            kind: "ABI".into(),
+            pkgs_dir: base.join("pkgs"),
+            subset: vec![],
+            full_rescan: rescan,
+        };
+        let r = run(&mk_opts(false)).unwrap();
+        let items = r.findings.get("consumer").expect("旧 C++ 符号必须报");
+        assert!(
+            items
+                .iter()
+                .any(|f| f.what.contains("_Z9unver_old") && f.severity == Severity::Critical),
+            "应报 unversioned 旧符号 Critical: {:?}",
+            items
+        );
+
+        // 加入旧 provider（同样 SONAME）→ 全仓库已可解析，consumer 不再报
+        put("provider_old", "usr/lib", &old_fx, "libunver.so.1");
+        let r2 = run(&mk_opts(true)).unwrap();
+        let empty = Vec::new();
+        let items2 = r2.findings.get("consumer").unwrap_or(&empty);
+        assert!(
+            !items2.iter().any(|f| f.what.contains("_Z9unver_old")),
+            "旧 provider 加入后不应再报: {:?}",
+            items2
+        );
+
         fs::remove_dir_all(&base).ok();
     }
 
