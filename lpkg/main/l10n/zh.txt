@@ -148,6 +148,7 @@ error.wal_fsync_failed=无法同步 WAL 事务日志: {}
 error.wal_open_failed=无法打开 WAL 事务日志: {}
 error.wal_write_failed=无法写入 WAL 事务日志: {}
 error.wal_unpaired_batch_blocks_new_batch=WAL 里还留着一个未封口的批次：上一次恢复有一条撤销/删除动作没能成功，那个批次被**有意**留在未提交状态。拒绝在它之上开启新批次——那样会让下一轮恢复把**你已经提交成功的那一批**一并回滚掉。请先解决上面告警点名的那个路径再重试（`lpkg rec` 会接着把清理做完）。
+error.use_system_soname_dir=--use-system-soname=DIR 必须是已存在的绝对目录
 help.depend_all=显示依赖树中所有包，包括未改变的
 help.force=强制执行：install 时即使已安装也重装/重新下载；remove 时即使被其他包依赖也强制删除
 help.force_overwrite=覆盖未追踪的文件与其他包持有的文件（等价于 --overwrite '*'）
@@ -170,7 +171,7 @@ help.purge_config=移除时真删配置文件（默认改名为 <路径>.lpkgsav
 help.recursive=递归移除包及其所有依赖者
 help.root_dir=安装根目录
 help.target_arch=目标架构
-help.use_system_soname=优先检查系统 /usr/lib 满足 needed_so（旧 SONAME 备份）
+help.use_system_soname=优先检查系统 /usr/lib 满足 needed_so；--use-system-soname=DIR 时优先查 DIR（overlay）
 help.version=打印版本
 help.yes_mode=自动同意所有提示
 hook.name.postinst=安装后钩子

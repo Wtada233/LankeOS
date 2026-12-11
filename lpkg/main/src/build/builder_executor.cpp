@@ -4,6 +4,7 @@
 #include <unistd.h>
 
 #include <array>
+#include <cstdlib>
 #include <fstream>
 #include <iostream>
 #include <map>
@@ -12,6 +13,7 @@
 #include "base/constants.hpp"
 #include "base/exception.hpp"
 #include "base/utils.hpp"
+#include "config/config.hpp"
 #include "downloader.hpp"
 #include "i18n/localization.hpp"
 #include "ui/term.hpp"
@@ -731,8 +733,20 @@ void execute_build_phase(const std::string& phase_name, const fs::path& work_dir
     const std::string makeflags =
         flags.makeflags.empty() ? build_defaults::default_makeflags() : flags.makeflags;
 
+    // `--use-system-soname=DIR`：构建期所有子进程优先从 overlay 加载旧 SONAME；
+    // 不设置 LIBRARY_PATH，链接器仍走系统默认库路径。
+    std::string env_prefix;
+    if (auto overlay = Config::instance().system_soname_dir(); overlay) {
+        std::string ld_path = overlay->string();
+        if (const char* old = std::getenv("LD_LIBRARY_PATH"); old && *old) {
+            ld_path += ":";
+            ld_path += old;
+        }
+        env_prefix = "export LD_LIBRARY_PATH=" + shell_quote(ld_path) + "; ";
+    }
+
     // 单引号包裹 export 值（共用 base/utils 的 shell_quote：与 hook 执行路径同一实现）
-    std::string cmd = "export CFLAGS=" + shell_quote(cflags) +
+    std::string cmd = env_prefix + "export CFLAGS=" + shell_quote(cflags) +
                       " CXXFLAGS=" + shell_quote(cxxflags) + " LDFLAGS=" + shell_quote(ldflags) +
                       " MAKEFLAGS=" + shell_quote(makeflags) + "; set -e; . " +
                       shell_quote(fs::absolute(processed_script_path).string()) + " && " +

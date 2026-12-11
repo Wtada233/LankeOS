@@ -148,6 +148,7 @@ error.wal_fsync_failed=Failed to fsync WAL transaction log: {}
 error.wal_open_failed=Failed to open WAL transaction log: {}
 error.wal_write_failed=Failed to write to WAL transaction log: {}
 error.wal_unpaired_batch_blocks_new_batch=The WAL still holds an unfinished batch: a previous recovery could not undo or remove a file, so that batch was deliberately left unsealed. Refusing to start a new batch on top of it — doing so would let a later recovery roll back work you already committed. Resolve the blocking path (see the warning above) and retry; 'lpkg rec' resumes the cleanup.
+error.use_system_soname_dir=--use-system-soname=DIR requires an existing absolute directory
 help.depend_all=Show all packages in the dependency tree, including unchanged ones
 help.force=Force the action: for install, reinstall/re-download even if already installed; for remove, remove even if needed by others
 help.force_overwrite=Overwrite untracked files and files owned by other packages (same as --overwrite '*')
@@ -170,7 +171,7 @@ help.purge_config=Really delete config files on removal (default: keep them as <
 help.recursive=Recursively remove package and all packages that depend on it
 help.root_dir=Install root directory
 help.target_arch=Target architecture
-help.use_system_soname=Satisfy needed_so by checking system /usr/lib first (old SONAME backups)
+help.use_system_soname=Satisfy needed_so from /usr/lib; with --use-system-soname=DIR check DIR first (overlay)
 help.version=Print version
 help.yes_mode=Auto-yes to all prompts
 hook.name.postinst=post-install hook

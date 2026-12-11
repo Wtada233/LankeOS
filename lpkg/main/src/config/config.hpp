@@ -2,6 +2,7 @@
 
 #include <filesystem>
 #include <mutex>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -193,6 +194,13 @@ public:
     }
     void set_use_system_soname_mode(bool v) noexcept;
 
+    /// `--use-system-soname=DIR`：额外的系统 SONAME overlay 目录。
+    std::optional<std::filesystem::path> system_soname_dir() const noexcept
+    {
+        return system_soname_dir_;
+    }
+    void set_system_soname_dir(std::optional<std::filesystem::path> dir) noexcept;
+
     /// 系统 /usr/lib（或 lib64）是否已有该 SONAME 文件（如 ABI 过渡备份的旧 .so）。
     bool has_system_soname(const std::string& soname) const noexcept;
 
@@ -260,6 +268,7 @@ private:
     bool no_deps_mode_ = false;
     bool missing_so_no_error_mode_ = false;
     bool use_system_soname_mode_ = false;
+    std::optional<std::filesystem::path> system_soname_dir_;
     bool testing_mode_ = false;
 
     // --- 架构覆盖 ---------------------------------------------------------

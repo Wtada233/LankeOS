@@ -29,7 +29,7 @@ void register_cli_options(cxxopts::Options& options)
         cxxopts::value<bool>()->default_value("false"))(
         "fsync", get_string("help.fsync"), cxxopts::value<bool>()->default_value("false"))(
         "use-system-soname", get_string("help.use_system_soname"),
-        cxxopts::value<bool>()->default_value("false"))(
+        cxxopts::value<std::string>()->implicit_value(""))(
         "r,recursive", get_string("help.recursive"),
         cxxopts::value<bool>()->default_value("false"))("root", get_string("help.root_dir"),
                                                         cxxopts::value<std::string>())(

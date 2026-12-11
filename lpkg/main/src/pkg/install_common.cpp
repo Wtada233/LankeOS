@@ -597,10 +597,9 @@ static void collect_installed_requires(const std::string& name, solv::InstalledP
 static std::vector<std::string> collect_system_sonames()
 {
     std::vector<std::string> out;
-    for (const std::string_view sub : {constants::USR_LIB, constants::USR_LIB64}) {
+    auto scan_dir = [&out](const fs::path& dir) {
         std::error_code ec;
-        fs::path dir = Config::instance().root_dir() / sub;
-        if (!fs::is_directory(dir, ec)) continue;
+        if (!fs::is_directory(dir, ec)) return;
         for (const auto& e : fs::directory_iterator(dir, ec)) {
             if (!e.is_regular_file(ec) && !e.is_symlink(ec)) continue;
             const std::string fn = e.path().filename().string();
@@ -609,7 +608,11 @@ static std::vector<std::string> collect_system_sonames()
             if (!Config::instance().has_system_soname(fn)) continue;
             out.push_back(fn);
         }
-    }
+    };
+    // `--use-system-soname=DIR` 的 overlay 优先，再扫描目标 root 的系统目录。
+    if (auto overlay = Config::instance().system_soname_dir(); overlay) scan_dir(*overlay);
+    for (const std::string_view sub : {constants::USR_LIB, constants::USR_LIB64})
+        scan_dir(Config::instance().root_dir() / sub);
     return out;
 }
 

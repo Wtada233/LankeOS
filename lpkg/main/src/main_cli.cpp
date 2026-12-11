@@ -4,6 +4,7 @@
 
 #include <atomic>
 #include <csignal>
+#include <filesystem>
 #include <fstream>
 #include <functional>
 #include <iostream>
@@ -469,8 +470,17 @@ static std::string apply_global_options(const cxxopts::ParseResult& result)
     if (result.count("no-deps")) Config::instance().set_no_deps_mode(result["no-deps"].as<bool>());
     if (result.count("missing-so-no-error"))
         Config::instance().set_missing_so_no_error_mode(result["missing-so-no-error"].as<bool>());
-    if (result.count("use-system-soname"))
-        Config::instance().set_use_system_soname_mode(result["use-system-soname"].as<bool>());
+    if (result.count("use-system-soname")) {
+        const std::string dir = result["use-system-soname"].as<std::string>();
+        if (!dir.empty()) {
+            const std::filesystem::path p(dir);
+            if (!p.is_absolute() || !std::filesystem::is_directory(p)) {
+                throw LpkgException(string_format("error.use_system_soname_dir", dir));
+            }
+            Config::instance().set_system_soname_dir(p);
+        }
+        Config::instance().set_use_system_soname_mode(true);
+    }
     if (result.count("root")) Config::instance().set_root_path(result["root"].as<std::string>());
     if (result.count("arch")) Config::instance().set_architecture(result["arch"].as<std::string>());
     // 覆盖豁免（--force-overwrite / --overwrite）与 durable fsync 的落定，见

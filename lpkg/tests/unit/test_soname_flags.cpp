@@ -4,10 +4,13 @@
 
 #include <filesystem>
 #include <fstream>
+#include <iterator>
 #include <map>
 
 #include "../../main/src/base/constants.hpp"
 #include "../../main/src/base/exception.hpp"
+#include "../../main/src/base/strings.hpp"
+#include "../../main/src/build/builder_executor.hpp"
 #include "../../main/src/config/config.hpp"
 #include "../../main/src/i18n/localization.hpp"
 #include "../../main/src/pkg/install_common.hpp"
@@ -25,6 +28,7 @@ protected:
         // 每个用例前重置 flag + root
         Config::instance().set_missing_so_no_error_mode(false);
         Config::instance().set_use_system_soname_mode(false);
+        Config::instance().set_system_soname_dir(std::nullopt);
         Config::instance().set_root_path("/");
     }
 };
@@ -76,6 +80,54 @@ TEST_F(SonameFlagTest, HasSystemSonameInUsrLib64)
 
     fs::remove_all(root);
     Config::instance().set_root_path("/");
+}
+
+TEST_F(SonameFlagTest, HasSystemSonameInOverlayDir)
+{
+    // --use-system-soname=DIR：overlay 目录优先，不要求目标 root 下有条目
+    std::string root = "/tmp/lpkg_test_soname_overlay_root";
+    std::string overlay = "/tmp/lpkg_test_soname_overlay_dir";
+    fs::remove_all(root);
+    fs::remove_all(overlay);
+    fs::create_directories(root);
+    fs::create_directories(overlay);
+    ensure_file_exists(fs::path(overlay) / "liboverlay.so.1");
+
+    Config::instance().set_root_path(root);
+    Config::instance().set_system_soname_dir(fs::path(overlay));
+
+    EXPECT_TRUE(Config::instance().has_system_soname("liboverlay.so.1"));
+    EXPECT_FALSE(Config::instance().has_system_soname("libmissing.so.9"));
+    EXPECT_EQ(Config::instance().system_soname_dir(), fs::path(overlay));
+
+    fs::remove_all(root);
+    fs::remove_all(overlay);
+    Config::instance().set_system_soname_dir(std::nullopt);
+    Config::instance().set_root_path("/");
+}
+
+TEST_F(SonameFlagTest, BuildPhaseExportsOverlayLdLibraryPath)
+{
+    std::string base = "/tmp/lpkg_test_soname_env";
+    fs::remove_all(base);
+    std::string overlay = base + "/overlay";
+    fs::create_directories(overlay);
+    fs::create_directories(base + "/work");
+    const std::string out = base + "/ldpath.txt";
+    const fs::path script = fs::path(base) / "build.sh";
+    std::ofstream(script) << "lankebuild_build() {\n"
+                          << "  printf '%s' \"$LD_LIBRARY_PATH\" > " << shell_quote(out) << "\n"
+                          << "}\n";
+
+    Config::instance().set_system_soname_dir(fs::path(overlay));
+    execute_build_phase("lankebuild_build", fs::path(base) / "work", script);
+
+    std::ifstream f(out);
+    std::string got((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
+    EXPECT_EQ(got.rfind(overlay, 0), 0u) << "LD_LIBRARY_PATH 必须以 overlay 开头: " << got;
+
+    fs::remove_all(base);
+    Config::instance().set_system_soname_dir(std::nullopt);
 }
 
 TEST_F(SonameFlagTest, ForwardCheckToleratedUnderMissingSoNoError)

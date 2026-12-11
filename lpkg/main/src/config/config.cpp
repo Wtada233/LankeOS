@@ -278,8 +278,21 @@ void Config::set_use_system_soname_mode(bool v) noexcept
     use_system_soname_mode_ = v;
 }
 
+void Config::set_system_soname_dir(std::optional<fs::path> dir) noexcept
+{
+    std::lock_guard<std::mutex> lock(config_mutex_);
+    system_soname_dir_ = std::move(dir);
+}
+
 bool Config::has_system_soname(const std::string& soname) const noexcept
 {
+    // `--use-system-soname=DIR` 的 overlay 优先；它只含旧 SONAME。
+    if (system_soname_dir_) {
+        const fs::path dir = system_soname_dir_->lexically_normal();
+        const fs::path cand = (dir / soname).lexically_normal();
+        if (path_within(cand, dir) && exists_follow(cand)) return true;
+    }
+
     // 系统 /usr/lib（或 /usr/lib64）已有该 .so 文件（如 ABI 过渡备份的旧 SONAME）→ 视为已满足。
     for (const std::string_view sub : {constants::USR_LIB, constants::USR_LIB64}) {
         // SONAME 来自不可信元数据/ELF：绝对路径或 `..` 会让 `root/usr/lib / soname`
@@ -327,6 +340,7 @@ void Config::reset_for_test()
     no_deps_mode_ = false;
     missing_so_no_error_mode_ = false;
     use_system_soname_mode_ = false;
+    system_soname_dir_.reset();
     testing_mode_ = true;
     non_interactive_mode_ = NonInteractiveMode::YES;
 }
