@@ -278,13 +278,18 @@ pub(crate) enum ChkCommand {
         #[command(flatten)]
         chk: custom_checks::ChkArgs,
     },
+    /// `/usr` 顶层布局检查：不允许 /usr 根出现实体文件或非标准目录/符号链接。
+    UsrLayout {
+        #[command(flatten)]
+        chk: custom_checks::ChkArgs,
+    },
     /// 全 ABI 符号/版本审计（原 `manual-abi-fullchk`）：逐包 ELF 扫每个 SONAME 的符号@版本，
     /// 报告 consumer 引用但无任何 provider 提供的符号@版本。非 root 可跑。
     Abi {
         #[command(flatten)]
         chk: custom_checks::ChkArgs,
     },
-    /// 用同一组参数依次跑全部检則：qml + pkgconf + pkg-err + introspection + vapi + build-deps + pycache + hook + abi。
+    /// 用同一组参数依次跑全部检則：qml + pkgconf + pkg-err + introspection + vapi + build-deps + pycache + hook + usr-layout + abi。
     Full {
         #[command(flatten)]
         chk: custom_checks::ChkArgs,
@@ -307,7 +312,7 @@ enum Command {
     /// 把构建仓库扁平化为发行布局 `<pkg>-<ver>.lpkg`（纯复制，不重打包——仓库产物已归一化）。
     /// 遍历 `input/<arch>/<pkg>/*.lpkg`，复制到 output 目录。
     Export(ExportArgs),
-    /// 维护期实用检則工具集（qml / pkgconf / pkg-err / introspection / vapi / build-deps / pycache / hook / abi / full，含全 ABI 审计）。
+    /// 维护期实用检則工具集（qml / pkgconf / pkg-err / introspection / vapi / build-deps / pycache / hook / usr-layout / abi / full，含全 ABI 审计）。
     /// **非稳定接口**——可能因技术变迁移除；具体子命令见 `farm chk --help`。
     Chk {
         #[command(subcommand)]
@@ -480,6 +485,7 @@ pub fn run() -> ExitCode {
             ChkCommand::Vapi { chk } => custom_checks::cmd_run(&chk, "vapi"),
             ChkCommand::BuildDeps { chk } => custom_checks::cmd_run(&chk, "build-deps"),
             ChkCommand::Pycache { chk } => custom_checks::cmd_run(&chk, "pycache"),
+            ChkCommand::UsrLayout { chk } => custom_checks::cmd_run(&chk, "usr-layout"),
             ChkCommand::Hook { chk } => custom_checks::cmd_run(&chk, "hook"),
             ChkCommand::Abi { chk } => custom_checks::cmd_run(&chk, "abi"),
             ChkCommand::Full { chk } => custom_checks::cmd_fullchk(&chk),

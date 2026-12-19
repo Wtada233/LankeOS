@@ -28,6 +28,10 @@ fn parse_known_and_unknown() {
         Some(FarmFlag::IgnoreChkAbi)
     );
     assert_eq!(FarmFlag::parse("IGNORE_CHK_FOO"), None);
+    assert_eq!(
+        FarmFlag::parse("IGNORE_CHK_USRLAYOUT"),
+        Some(FarmFlag::IgnoreChkUsrLayout)
+    );
 }
 
 #[test]

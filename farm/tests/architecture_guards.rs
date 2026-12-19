@@ -71,6 +71,10 @@ fn chk_ignore_kinds_are_derived_from_labels() {
         ("vapi", include_str!("../src/custom_checks/vapi.rs")),
         ("pycache", include_str!("../src/custom_checks/pycache.rs")),
         (
+            "usr_layout",
+            include_str!("../src/custom_checks/usr_layout.rs"),
+        ),
+        (
             "build_deps",
             include_str!("../src/custom_checks/build_deps.rs"),
         ),

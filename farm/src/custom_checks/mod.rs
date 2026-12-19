@@ -19,6 +19,7 @@ pub mod pkg_err;
 pub mod pkgconf;
 pub mod pycache;
 pub mod qml;
+pub mod usr_layout;
 pub mod vapi;
 
 use crate::error::FarmError;

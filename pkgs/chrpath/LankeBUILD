@@ -10,5 +10,5 @@ lankebuild_build() {
 }
 
 lankebuild_package() {
-    make DESTDIR="{STAGING_ROOT}" install
+    make DESTDIR="{STAGING_ROOT}" docdir="{DATADIR}/doc/chrpath" install
 }

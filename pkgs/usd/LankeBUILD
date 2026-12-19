@@ -1,4 +1,28 @@
 lankebuild_prepare() {
+    # Arch 的 OpenUSD 路径修正：cmake/plugin/tests 不得落在 /usr 根。
+    patch -Np1 -i "{WORK_DIR}/../usd-pxrconfig-find-dependency.patch"
+    patch -Np1 -i "{WORK_DIR}/../usd-find-cudatoolkit-for-opensubdiv.patch"
+
+    _pyver=$(python3 -c 'import sys; print(".".join(map(str, sys.version_info[:2])))')
+
+    sed -i 's|plugin/usd|lib/usd/plugin|g' \
+        cmake/macros/Private.cmake cmake/macros/Public.cmake
+    sed -i "s|/python|/python${_pyver}/site-packages|g" cmake/macros/Private.cmake
+    sed -i "s|lib/python/pxr|/usr/lib/python${_pyver}/site-packages/pxr|" \
+        cmake/macros/Private.cmake cmake/macros/Public.cmake \
+        pxr/usdImaging/usdviewq/CMakeLists.txt
+
+    sed -i \
+        -e 's|/pxrConfig.cmake|/lib/cmake/pxr/pxrConfig.cmake|g' \
+        -e 's|${CMAKE_INSTALL_PREFIX}|${CMAKE_INSTALL_PREFIX}/lib/cmake/pxr|g' \
+        -e 's|"cmake"|"lib/cmake/pxr"|g' \
+        pxr/CMakeLists.txt
+    sed -i \
+        -e 's|${PXR_CMAKE_DIR}/cmake|${PXR_CMAKE_DIR}|g' \
+        -e 's|${PXR_CMAKE_DIR}/include|/usr/include|g' \
+        -e 's|EXACT COMPONENTS|COMPONENTS|g' \
+        pxr/pxrConfig.cmake.in
+
     cmake -B build -G Ninja -S . \
         -DCMAKE_INSTALL_PREFIX={PREFIX} \
         -DCMAKE_INSTALL_LIBDIR=lib \
@@ -42,6 +66,14 @@ lankebuild_build() {
 
 lankebuild_package() {
     DESTDIR="{STAGING_ROOT}" ninja -C build install
+
+    sed -i 's|${PXR_CMAKE_DIR}/cmake|${PXR_CMAKE_DIR}|g' \
+        "{STAGING_ROOT}/usr/lib/cmake/pxr/pxrConfig.cmake"
+    sed -i 's|_IMPORT_PREFIX ""|_IMPORT_PREFIX "/usr"|' \
+        "{STAGING_ROOT}/usr/lib/cmake/pxr/pxrTargets.cmake"
+
+    # 测试未构建，libexecTest.so 不应留在 /usr/tests。
+    rm -rf "{STAGING_ROOT}/usr/tests"
 
     find "{STAGING_ROOT}/usr" \( -name '*.pyc' -o -name '*.pyo' \) -delete
     find "{STAGING_ROOT}/usr" -name "__pycache__" -type d -exec rm -rf {} +

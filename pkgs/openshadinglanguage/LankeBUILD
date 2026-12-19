@@ -16,4 +16,7 @@ lankebuild_build() {
 
 lankebuild_package() {
     DESTDIR="{STAGING_ROOT}" ninja -C build install
+
+    # 上游 cmake 安装会往 /usr 根塞 build-scripts/ 与 cmake/；Arch 同样删除。
+    rm -rf "{STAGING_ROOT}/usr/build-scripts" "{STAGING_ROOT}/usr/cmake"
 }

@@ -95,7 +95,7 @@ pub(super) fn localize_help(cmd: clap::Command) -> clap::Command {
             .mut_arg("output", |a| a.help("Output directory (flat <pkg>-<ver>.lpkg)"))
             .mut_arg("arch", |a| a.help("Architecture")))
         .mut_subcommand("chk", |c| c
-            .about("Maintainer utility checks (qml/pkgconf/pkg-err/introspection/vapi/build-deps/pycache/hook/abi/full). NOT a stable interface - these tools may be removed as techniques change; see `farm chk --help`")
+            .about("Maintainer utility checks (qml/pkgconf/pkg-err/introspection/vapi/build-deps/pycache/hook/usr-layout/abi/full). NOT a stable interface - these tools may be removed as techniques change; see `farm chk --help`")
             .mut_subcommand("qml", |c| with_chk_headings(c.about("Check QML imports: each imported module's owner package must be in this package's deps∪needed_so")))
             .mut_subcommand("pkgconf", |c| with_chk_headings(c.about("Check pkg-config Requires(/private): each module's owner package must be in deps∪needed_so")))
             .mut_subcommand("pkg-err", |c| with_chk_headings(c.about("Packaging errors: usr/etc|usr/var misplacement, leftover .la/.a")))
@@ -104,6 +104,7 @@ pub(super) fn localize_help(cmd: clap::Command) -> clap::Command {
             .mut_subcommand("build-deps", |c| with_chk_headings(c.about("Every needed_so provider must be declared directly in this package's build_deps (transitive availability does not count)")))
             .mut_subcommand("pycache", |c| with_chk_headings(c.about("Packages must not ship __pycache__ bytecode caches (empty dirs included)")))
             .mut_subcommand("hook", |c| with_chk_headings(c.about("postinst hook check: packages shipping sysusers.d/tmpfiles.d must call systemd-sysusers / systemd-tmpfiles --create")))
+            .mut_subcommand("usr-layout", |c| with_chk_headings(c.about("/usr top-level layout: no regular files and no non-standard dirs/symlinks directly under /usr")))
             .mut_subcommand("abi", |c| with_chk_headings(c.about("Full ABI symbol@version audit (formerly manual-abi-fullchk)")))
-            .mut_subcommand("full", |c| with_chk_headings(c.about("Run every check with one set of args: qml + pkgconf + pkg-err + introspection + vapi + build-deps + pycache + hook + abi"))))
+            .mut_subcommand("full", |c| with_chk_headings(c.about("Run every check with one set of args: qml + pkgconf + pkg-err + introspection + vapi + build-deps + pycache + hook + usr-layout + abi"))))
 }

@@ -16,7 +16,7 @@
 //!
 //! - `IGNORE_CHK_ABI` / `IGNORE_CHK_QML` / `IGNORE_CHK_PKGCONF` / `IGNORE_CHK_PKGERR` /
 //!   `IGNORE_CHK_INTROSPECTION` / `IGNORE_CHK_VAPI` / `IGNORE_CHK_BUILDDEPS` / `IGNORE_CHK_PYCACHE` /
-//!   `IGNORE_CHK_HOOK`：包级**豁免**——`farm chk full` 及各 chk
+//!   `IGNORE_CHK_HOOK` / `IGNORE_CHK_USRLAYOUT`：包级**豁免**——`farm chk full` 及各 chk
 //!   （qml/pkgconf/pkg-err/introspection/vapi/build-deps/pycache/hook/abi）对带对应 flag 的包跳过该检則
 //!   （承认已知/有意为之）。这些 flag 不影响构建序，只被 chk 消费；
 //!   在此注册以免 build 解析时误报"未知 flag"。
@@ -24,7 +24,7 @@
 use std::collections::HashSet;
 
 /// `IGNORE_CHK_<KIND>`：fullchk 族对该包跳过检則 KIND
-/// （KIND ∈ ABI/QML/PKGCONF/PKGERR/INTROSPECTION/VAPI/BUILDDEPS/PYCACHE/HOOK）。
+/// （KIND ∈ ABI/QML/PKGCONF/PKGERR/INTROSPECTION/VAPI/BUILDDEPS/PYCACHE/HOOK/USRLAYOUT）。
 pub const IGNORE_CHK_PREFIX: &str = "IGNORE_CHK_";
 /// **字符串列表 flag** 的**裸名**：值必须写成 JSON 数组对象成员
 /// `{"QML_CHK_IGN_LST": ["org.kde.kwin", "HelperWidgets"]}`（consumer = `string_list`）。
@@ -48,6 +48,7 @@ pub enum FarmFlag {
     /// 忽略 pycachechk（包内含 `__pycache__` 字节码缓存目录）。
     IgnoreChkPycache,
     IgnoreChkHook,
+    IgnoreChkUsrLayout,
     /// 列表值 flag：类型化只需"已知"（构建序不消费，值由 `string_list` 从 JSON 数组读）。
     StringList,
 }
@@ -89,6 +90,7 @@ impl FarmFlag {
             Some("BUILDDEPS") => Some(FarmFlag::IgnoreChkBuildDeps),
             Some("PYCACHE") => Some(FarmFlag::IgnoreChkPycache),
             Some("HOOK") => Some(FarmFlag::IgnoreChkHook),
+            Some("USRLAYOUT") => Some(FarmFlag::IgnoreChkUsrLayout),
             _ => None,
         }
     }

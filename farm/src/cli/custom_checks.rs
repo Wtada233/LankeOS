@@ -138,7 +138,7 @@ impl ChkDef {
     }
 }
 
-const CHECKS: [ChkDef; 9] = [
+const CHECKS: [ChkDef; 10] = [
     ChkDef {
         label: "qml",
         cache: "qmlchk",
@@ -178,6 +178,11 @@ const CHECKS: [ChkDef; 9] = [
         label: "hook",
         cache: "hookchk",
         run: lankefarm::custom_checks::hook::run,
+    },
+    ChkDef {
+        label: "usr-layout",
+        cache: "usr-layoutchk",
+        run: lankefarm::custom_checks::usr_layout::run,
     },
     ChkDef {
         label: "abi",
@@ -241,13 +246,14 @@ mod tests {
             "build-deps",
             "pycache",
             "hook",
+            "usr-layout",
             "abi",
         ] {
             assert!(labels.contains(&want), "CHECKS 表缺 {want}: {labels:?}");
             assert!(def(want).is_some(), "单跑入口解析不到 {want}");
         }
         // 数量钉死：新增一类必须同步这里（防漏注册/误删）
-        assert_eq!(CHECKS.len(), 9, "{labels:?}");
+        assert_eq!(CHECKS.len(), 10, "{labels:?}");
         // 缓存子目录必须唯一：两检則共用目录会互相污染（A 的 analysis 被 B 当自己的读）
         let caches: std::collections::HashSet<&str> = CHECKS.iter().map(|d| d.cache).collect();
         assert_eq!(caches.len(), CHECKS.len(), "缓存子目录必须唯一");

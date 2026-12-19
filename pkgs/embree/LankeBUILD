@@ -16,4 +16,8 @@ lankebuild_build() {
 
 lankebuild_package() {
     DESTDIR="{STAGING_ROOT}" ninja -C build install
+
+    # 上游把 env 脚本装在 /usr 根；Arch 把它们移到 /usr/bin。
+    mkdir -p "{STAGING_ROOT}/usr/bin"
+    mv "{STAGING_ROOT}/usr/embree-vars.sh" "{STAGING_ROOT}/usr/embree-vars.csh" "{STAGING_ROOT}/usr/bin/"
 }
