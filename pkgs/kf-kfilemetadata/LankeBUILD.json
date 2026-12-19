@@ -1,6 +1,6 @@
 {
   "name": "kf-kfilemetadata",
-  "version": "6.32.0",
+  "version": "6.33.0",
   "release": 8,
   "deps": [],
   "needed_so": [
@@ -19,7 +19,7 @@
     "libgcc_s.so.1@GCC_3.0",
     "libm.so.6@GLIBC_2.2.5",
     "libpoppler-qt6.so.3",
-    "libstdc++.so.6@{CXXABI_1.3,CXXABI_1.3.9,GLIBCXX_3.4,GLIBCXX_3.4.11,GLIBCXX_3.4.15,GLIBCXX_3.4.21,GLIBCXX_3.4.30,GLIBCXX_3.4.32}",
+    "libstdc++.so.6@{CXXABI_1.3,CXXABI_1.3.9,GLIBCXX_3.4,GLIBCXX_3.4.11,GLIBCXX_3.4.15,GLIBCXX_3.4.21,GLIBCXX_3.4.30}",
     "libtag.so.2"
   ],
   "provides_soname": [
@@ -45,7 +45,7 @@
     "taglib"
   ],
   "sources": [
-    "https://download.kde.org/stable/frameworks/6.32/kfilemetadata-6.32.0.tar.xz"
+    "https://download.kde.org/stable/frameworks/6.33/kfilemetadata-6.33.0.tar.xz"
   ],
   "work_sources": []
 }

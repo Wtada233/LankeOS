@@ -1,7 +1,7 @@
 pkg-name: libe-book
 version-source: sources[0]
 sources:
-  - tracker-template: html-index
-    url: https://sourceforge.net/projects/libebook/files/
-    pattern: "libe-book-([0-9.]+)/"
-    template: https://sourceforge.net/projects/libebook/files/libe-book-{version}/libe-book-{version}.tar.xz
+  - tracker-template: sourceforge
+    project: libebook
+    pattern: 'libe-book-([0-9.]+)\.tar\.xz'
+    template: https://downloads.sourceforge.net/project/{project}/libe-book-{version}/libe-book-{version}.tar.xz

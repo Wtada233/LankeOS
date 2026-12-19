@@ -20,7 +20,7 @@
     "zlib"
   ],
   "sources": [
-    "https://downloads.sourceforge.net/lcms/lcms2-2.20.tar.gz"
+    "https://downloads.sourceforge.net/project/lcms/lcms/2.20/lcms2-2.20.tar.gz"
   ],
   "no_strip": false,
   "work_sources": []

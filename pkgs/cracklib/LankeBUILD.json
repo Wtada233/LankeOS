@@ -1,6 +1,6 @@
 {
   "name": "cracklib",
-  "version": "2.10.3",
+  "version": "2.10.4",
   "release": 5,
   "deps": [
     "python"
@@ -20,7 +20,7 @@
     "zlib"
   ],
   "sources": [
-    "https://github.com/cracklib/cracklib/releases/download/v2.10.3/cracklib-2.10.3.tar.gz"
+    "https://github.com/cracklib/cracklib/releases/download/v2.10.4/cracklib-2.10.4.tar.xz"
   ],
   "work_sources": []
 }

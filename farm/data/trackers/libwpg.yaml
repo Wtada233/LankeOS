@@ -5,4 +5,4 @@ sources:
     pattern: libwpg-([0-9.]+)\.tar\.(xz|gz|bz2)
     project: libwpg
     path: libwpg
-    template: https://downloads.sourceforge.net/project/libwpg/libwpg-{version}.tar.xz
+    template: https://downloads.sourceforge.net/project/{project}/{path}/libwpg-{version}/libwpg-{version}.tar.xz

@@ -1,6 +1,6 @@
 {
   "name": "hotdoc",
-  "version": "0.18.3",
+  "version": "0.18.4",
   "release": 2,
   "deps": [
     "python-appdirs",
@@ -48,7 +48,7 @@
     "python-wheezy-template"
   ],
   "sources": [
-    "https://files.pythonhosted.org/packages/a2/e8/799c34a47c3512899299113d55d928a5ee3d25649774c80946e97b53a7ba/hotdoc-0.18.3.tar.gz"
+    "https://files.pythonhosted.org/packages/36/73/36ee7626dc5c10cf644660203d08f03a35d2c4c103e461b142abf4fd5781/hotdoc-0.18.4.tar.gz"
   ],
   "work_sources": []
 }

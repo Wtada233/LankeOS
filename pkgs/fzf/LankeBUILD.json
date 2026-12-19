@@ -1,6 +1,6 @@
 {
   "name": "fzf",
-  "version": "0.75.0",
+  "version": "0.76.0",
   "release": 2,
   "deps": [
     "bash"
@@ -15,7 +15,7 @@
     "golang"
   ],
   "sources": [
-    "https://github.com/junegunn/fzf/archive/refs/tags/v0.75.0.tar.gz"
+    "https://github.com/junegunn/fzf/archive/refs/tags/v0.76.0.tar.gz"
   ],
   "work_sources": []
 }

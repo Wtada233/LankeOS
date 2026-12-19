@@ -1,6 +1,6 @@
 {
   "name": "python-wheezy-template",
-  "version": "3.2.6",
+  "version": "3.2.8",
   "release": 2,
   "deps": [],
   "needed_so": [],
@@ -14,7 +14,7 @@
     "python-wheel"
   ],
   "sources": [
-    "https://files.pythonhosted.org/packages/07/45/e5a96e4a146cbf1c92782a1db58d9a29b6c741915b7ffca5379182299e92/wheezy_template-3.2.6.tar.gz"
+    "https://files.pythonhosted.org/packages/f1/76/4d9a02c4069c3bc87996302146cce084522c75c0ccf1050679e0bc48d2a9/wheezy_template-3.2.8.tar.gz"
   ],
   "work_sources": []
 }

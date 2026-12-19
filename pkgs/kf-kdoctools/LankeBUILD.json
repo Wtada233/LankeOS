@@ -1,6 +1,6 @@
 {
   "name": "kf-kdoctools",
-  "version": "6.32.0",
+  "version": "6.33.0",
   "release": 4,
   "deps": [
     "libxslt",
@@ -11,7 +11,7 @@
     "libQt6Core.so.6@{Qt_6,Qt_6.12}",
     "libc.so.6@{GLIBC_2.14,GLIBC_2.2.5,GLIBC_2.3.4,GLIBC_2.34,GLIBC_ABI_DT_RELR}",
     "libexslt.so.0",
-    "libstdc++.so.6@CXXABI_1.3",
+    "libstdc++.so.6@{CXXABI_1.3,GLIBCXX_3.4}",
     "libxml2.so.16",
     "libxslt.so.1@LIBXML2_1.0.11"
   ],
@@ -35,7 +35,7 @@
     "qt6-tools"
   ],
   "sources": [
-    "https://download.kde.org/stable/frameworks/6.32/kdoctools-6.32.0.tar.xz"
+    "https://download.kde.org/stable/frameworks/6.33/kdoctools-6.33.0.tar.xz"
   ],
   "work_sources": []
 }

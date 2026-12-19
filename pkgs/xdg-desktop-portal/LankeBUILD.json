@@ -1,6 +1,6 @@
 {
   "name": "xdg-desktop-portal",
-  "version": "1.22.1",
+  "version": "1.22.2",
   "release": 3,
   "deps": [],
   "needed_so": [
@@ -34,7 +34,7 @@
     "pipewire"
   ],
   "sources": [
-    "https://github.com/flatpak/xdg-desktop-portal/releases/download/1.22.1/xdg-desktop-portal-1.22.1.tar.xz"
+    "https://github.com/flatpak/xdg-desktop-portal/releases/download/1.22.2/xdg-desktop-portal-1.22.2.tar.xz"
   ],
   "work_sources": []
 }

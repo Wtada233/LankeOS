@@ -1,6 +1,6 @@
 {
   "name": "weston",
-  "version": "16.0.92",
+  "version": "16.0.93",
   "release": 7,
   "deps": [],
   "needed_so": [
@@ -85,7 +85,7 @@
     "wayland-protocols"
   ],
   "sources": [
-    "https://gitlab.freedesktop.org/wayland/weston/-/releases/16.0.92/downloads/weston-16.0.92.tar.xz"
+    "https://gitlab.freedesktop.org/wayland/weston/-/releases/16.0.93/downloads/weston-16.0.93.tar.xz"
   ],
   "work_sources": []
 }

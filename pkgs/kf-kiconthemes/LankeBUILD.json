@@ -1,6 +1,6 @@
 {
   "name": "kf-kiconthemes",
-  "version": "6.32.0",
+  "version": "6.33.0",
   "release": 9,
   "deps": [],
   "needed_so": [
@@ -18,7 +18,7 @@
     "libQt6Qml.so.6@Qt_6",
     "libQt6Quick.so.6@Qt_6",
     "libQt6Widgets.so.6@Qt_6",
-    "libc.so.6@{GLIBC_2.14,GLIBC_2.2.5,GLIBC_2.3.4,GLIBC_2.34,GLIBC_ABI_DT_RELR}",
+    "libc.so.6@{GLIBC_2.14,GLIBC_2.2.5,GLIBC_2.3.4,GLIBC_2.32,GLIBC_2.34,GLIBC_ABI_DT_RELR}",
     "libm.so.6@GLIBC_2.27",
     "libstdc++.so.6@{CXXABI_1.3,CXXABI_1.3.7,CXXABI_1.3.9,GLIBCXX_3.4,GLIBCXX_3.4.30}"
   ],
@@ -46,7 +46,7 @@
     "qt6-declarative"
   ],
   "sources": [
-    "https://download.kde.org/stable/frameworks/6.32/kiconthemes-6.32.0.tar.xz"
+    "https://download.kde.org/stable/frameworks/6.33/kiconthemes-6.33.0.tar.xz"
   ],
   "work_sources": []
 }

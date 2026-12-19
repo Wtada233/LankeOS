@@ -1,6 +1,6 @@
 {
   "name": "musicfox",
-  "version": "5.3.1-nightly.20261211.2984ce8",
+  "version": "5.4.0-nightly.20261218.3e8231a",
   "release": 5,
   "deps": [],
   "needed_so": [
@@ -18,7 +18,7 @@
     "libogg"
   ],
   "sources": [
-    "https://github.com/go-musicfox/go-musicfox/archive/refs/tags/v5.3.1-nightly.20261211.2984ce8.tar.gz"
+    "https://github.com/go-musicfox/go-musicfox/archive/refs/tags/v5.4.0-nightly.20261218.3e8231a.tar.gz"
   ],
   "work_sources": []
 }

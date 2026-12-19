@@ -5,4 +5,4 @@ sources:
     pattern: lcms2-([0-9][0-9.]*)\.tar\.gz
     project: lcms
     path: lcms
-    template: https://downloads.sourceforge.net/lcms/lcms2-{version}.tar.gz
+    template: https://downloads.sourceforge.net/project/{project}/{path}/{path_version}/lcms2-{version}.tar.gz

@@ -17,7 +17,7 @@
     "zlib"
   ],
   "sources": [
-    "https://potrace.sourceforge.net/download/1.16/potrace-1.16.tar.gz"
+    "https://downloads.sourceforge.net/project/potrace/1.16/potrace-1.16.tar.gz"
   ],
   "work_sources": []
 }

@@ -1,6 +1,6 @@
 {
   "name": "clang",
-  "version": "23.1.7",
+  "version": "23.1.8",
   "release": 4,
   "deps": [
     "compiler-rt",
@@ -32,7 +32,7 @@
     "zstd"
   ],
   "sources": [
-    "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz"
+    "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/llvm-project-23.1.8.src.tar.xz"
   ],
   "work_sources": [],
   "no_strip": false

@@ -1,6 +1,6 @@
 {
   "name": "libglvnd",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "release": 4,
   "deps": [],
   "needed_so": [
@@ -32,7 +32,7 @@
     "xorgproto"
   ],
   "sources": [
-    "https://gitlab.freedesktop.org/glvnd/libglvnd/-/archive/v1.7.0/libglvnd-v1.7.0.tar.gz"
+    "https://gitlab.freedesktop.org/glvnd/libglvnd/-/archive/v1.7.1/libglvnd-v1.7.1.tar.gz"
   ],
   "work_sources": []
 }

@@ -1,6 +1,6 @@
 {
   "name": "libinput",
-  "version": "1.32.901",
+  "version": "1.33.1",
   "release": 5,
   "deps": [
     "python"
@@ -36,7 +36,7 @@
     "wayland-protocols"
   ],
   "sources": [
-    "https://gitlab.freedesktop.org/libinput/libinput/-/archive/1.32.901/libinput-1.32.901.tar.gz"
+    "https://gitlab.freedesktop.org/libinput/libinput/-/archive/1.33.1/libinput-1.33.1.tar.gz"
   ],
   "work_sources": []
 }

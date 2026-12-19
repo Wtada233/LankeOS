@@ -1,7 +1,7 @@
 {
   "name": "libreoffice",
   "version": "26.8.2.2",
-  "release": 17,
+  "release": 18,
   "deps": [],
   "needed_so": [
     "ld-linux-x86-64.so.2@GLIBC_2.3",
@@ -25,7 +25,7 @@
     "libabw-0.1.so.1",
     "libargon2.so.1",
     "libatk-1.0.so.0",
-    "libboost_locale.so.1.92.0",
+    "libboost_locale.so.1.93.0",
     "libc.so.6@{GLIBC_2.10,GLIBC_2.11,GLIBC_2.14,GLIBC_2.15,GLIBC_2.16,GLIBC_2.17,GLIBC_2.2.5,GLIBC_2.28,GLIBC_2.3,GLIBC_2.3.2,GLIBC_2.3.4,GLIBC_2.30,GLIBC_2.32,GLIBC_2.33,GLIBC_2.34,GLIBC_2.38,GLIBC_2.4,GLIBC_2.7,GLIBC_ABI_DT_RELR}",
     "libcairo-gobject.so.2",
     "libcairo.so.2",

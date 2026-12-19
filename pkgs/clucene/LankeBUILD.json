@@ -26,7 +26,7 @@
     "zlib"
   ],
   "sources": [
-    "https://downloads.sourceforge.net/clucene/clucene-core-2.3.3.4.tar.gz"
+    "https://downloads.sourceforge.net/project/clucene/clucene-core-unstable/2.3/clucene-core-2.3.3.4.tar.gz"
   ],
   "work_sources": []
 }

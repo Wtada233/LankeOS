@@ -1,6 +1,6 @@
 {
   "name": "python-docutils",
-  "version": "0.23.1",
+  "version": "0.23.2",
   "release": 6,
   "deps": [
     "python"
@@ -15,7 +15,7 @@
     "python-pyproject-hooks"
   ],
   "sources": [
-    "https://files.pythonhosted.org/packages/aa/ff/f2b6db8d41a56842f480de6ee43f5112f5b40981d99327d3733731b1c376/docutils-0.23.1.tar.gz"
+    "https://files.pythonhosted.org/packages/7b/23/ea3a45c92502f5ce03735e02bbd9ce2f140817a0768f728cfa7307f7acc5/docutils-0.23.2.tar.gz"
   ],
   "work_sources": []
 }

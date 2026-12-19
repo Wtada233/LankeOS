@@ -1,6 +1,6 @@
 {
   "name": "fast_float",
-  "version": "9.0.0",
+  "version": "9.0.1",
   "release": 3,
   "deps": [],
   "needed_so": [],
@@ -11,7 +11,7 @@
     "ninja"
   ],
   "sources": [
-    "https://github.com/fastfloat/fast_float/archive/refs/tags/v9.0.0.tar.gz"
+    "https://github.com/fastfloat/fast_float/archive/refs/tags/v9.0.1.tar.gz"
   ],
   "work_sources": []
 }

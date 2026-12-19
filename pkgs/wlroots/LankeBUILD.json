@@ -1,6 +1,6 @@
 {
   "name": "wlroots",
-  "version": "0.20.2",
+  "version": "0.20.3",
   "release": 9,
   "deps": [
     "wayland-protocols",
@@ -58,7 +58,7 @@
     "xwayland"
   ],
   "sources": [
-    "https://gitlab.freedesktop.org/wlroots/wlroots/-/archive/0.20.2/wlroots-0.20.2.tar.gz"
+    "https://gitlab.freedesktop.org/wlroots/wlroots/-/archive/0.20.3/wlroots-0.20.3.tar.gz"
   ],
   "work_sources": []
 }

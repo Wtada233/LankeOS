@@ -1,6 +1,6 @@
 {
   "name": "kf-qqc2-desktop-style",
-  "version": "6.32.0",
+  "version": "6.33.0",
   "release": 10,
   "deps": [
     "kf-sonnet"
@@ -36,7 +36,7 @@
     "qt6-tools"
   ],
   "sources": [
-    "https://download.kde.org/stable/frameworks/6.32/qqc2-desktop-style-6.32.0.tar.xz"
+    "https://download.kde.org/stable/frameworks/6.33/qqc2-desktop-style-6.33.0.tar.xz"
   ],
   "work_sources": []
 }

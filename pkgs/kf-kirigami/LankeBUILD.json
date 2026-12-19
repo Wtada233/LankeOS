@@ -1,6 +1,6 @@
 {
   "name": "kf-kirigami",
-  "version": "6.32.0",
+  "version": "6.33.0",
   "release": 10,
   "deps": [
     "kf-kitemmodels"
@@ -61,7 +61,7 @@
     "qt6-tools"
   ],
   "sources": [
-    "https://download.kde.org/stable/frameworks/6.32/kirigami-6.32.0.tar.xz"
+    "https://download.kde.org/stable/frameworks/6.33/kirigami-6.33.0.tar.xz"
   ],
   "work_sources": []
 }

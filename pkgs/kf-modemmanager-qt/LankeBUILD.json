@@ -1,6 +1,6 @@
 {
   "name": "kf-modemmanager-qt",
-  "version": "6.32.0",
+  "version": "6.33.0",
   "release": 4,
   "deps": [
     "modemmanager"
@@ -27,7 +27,7 @@
     "qt6-tools"
   ],
   "sources": [
-    "https://download.kde.org/stable/frameworks/6.32/modemmanager-qt-6.32.0.tar.xz"
+    "https://download.kde.org/stable/frameworks/6.33/modemmanager-qt-6.33.0.tar.xz"
   ],
   "work_sources": []
 }

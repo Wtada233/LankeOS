@@ -21,7 +21,7 @@
     "zlib"
   ],
   "sources": [
-    "https://downloads.sourceforge.net/libpng/libpng-1.6.59.tar.xz"
+    "https://downloads.sourceforge.net/project/libpng/libpng16/1.6.59/libpng-1.6.59.tar.xz"
   ],
   "work_sources": []
 }

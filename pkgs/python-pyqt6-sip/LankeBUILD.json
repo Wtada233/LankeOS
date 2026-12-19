@@ -1,6 +1,6 @@
 {
   "name": "python-pyqt6-sip",
-  "version": "13.13.1",
+  "version": "13.13.2",
   "release": 4,
   "deps": [
     "python"
@@ -17,7 +17,7 @@
     "python-wheel"
   ],
   "sources": [
-    "https://files.pythonhosted.org/packages/03/da/164fe6759acbd04c4523a9471c4d11f4b3c744182cb7bbd87faf249ce172/pyqt6_sip-13.13.1.tar.gz"
+    "https://files.pythonhosted.org/packages/b3/7d/a0793b5d2c3554f2b746c8d48af9eefe8fcb97ed5f6c77f9aa66073eb601/pyqt6_sip-13.13.2.tar.gz"
   ],
   "work_sources": []
 }

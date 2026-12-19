@@ -1,6 +1,7 @@
 lankebuild_prepare() {
-    # 源码自带 flex 2.6 时代的 FlexLexer.h；flex 2.7 生成的 scanner 需要系统头
-    patch -Np1 -i "{WORK_DIR}/../fix-flexlexer.patch"
+    # 6.33 起上游移除了 src/parsers/plan2/FlexLexer.h，改为可选的
+    # src/fallback-flexlexer/；flex 2.7 的系统头由 CMake 的 FLEX_INCLUDE_DIRS 找到，不再需要旧补丁。
+    :
 }
 
 lankebuild_build() {

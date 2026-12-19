@@ -1,6 +1,6 @@
 {
   "name": "samba",
-  "version": "4.25.3",
+  "version": "4.25.4",
   "release": 14,
   "deps": [
     "python-dnspython",
@@ -32,7 +32,7 @@
     "libpython3.15.so.1.0",
     "libreadline.so.8",
     "libsystemd.so.0@LIBSYSTEMD_209",
-    "libtalloc.so.2@{TALLOC_2.0.2,TALLOC_2.0.8,TALLOC_2.1.0,TALLOC_2.3.5,TALLOC_2.4.4,TALLOC_2.5.0}",
+    "libtalloc.so.2@{TALLOC_2.0.2,TALLOC_2.0.8,TALLOC_2.1.0,TALLOC_2.3.5,TALLOC_2.5.0,TALLOC_2.6.0}",
     "libtasn1.so.6@LIBTASN1_0_3",
     "libtdb.so.1@{TDB_1.2.1,TDB_1.2.2,TDB_1.2.5,TDB_1.3.0,TDB_1.3.11,TDB_1.3.14,TDB_1.3.17}",
     "libtevent.so.0@{TEVENT_0.11.0,TEVENT_0.12.0,TEVENT_0.13.0,TEVENT_0.15.0,TEVENT_0.17.0,TEVENT_0.9.12,TEVENT_0.9.13,TEVENT_0.9.16,TEVENT_0.9.20,TEVENT_0.9.26,TEVENT_0.9.30,TEVENT_0.9.31,TEVENT_0.9.36,TEVENT_0.9.37,TEVENT_0.9.9}",
@@ -115,7 +115,7 @@
     "zlib"
   ],
   "sources": [
-    "https://github.com/samba-team/samba/archive/refs/tags/samba-4.25.3.tar.gz"
+    "https://github.com/samba-team/samba/archive/refs/tags/samba-4.25.4.tar.gz"
   ],
   "work_sources": [],
   "farm_flags": [

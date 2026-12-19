@@ -4,4 +4,4 @@ sources:
   - tracker-template: sourceforge
     project: potrace
     pattern: potrace-([0-9.]+)\.tar\.gz
-    template: https://potrace.sourceforge.net/download/{version}/potrace-{version}.tar.gz
+    template: https://downloads.sourceforge.net/project/potrace/{version}/potrace-{version}.tar.gz

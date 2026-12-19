@@ -13,7 +13,7 @@ lankebuild_build() {
 
     # Install modules and headers
     make INSTALL_MOD_PATH={STAGING_ROOT} INSTALL_MOD_STRIP=1 \
-        DEPMOD=/doesnt/exist modules_install -j$(nproc)
+        modules_install -j$(nproc)
     make headers_install ARCH=x86_64 INSTALL_HDR_PATH={STAGING_ROOT}{PREFIX} -j$(nproc)
 
     # Install kernel image
@@ -28,12 +28,5 @@ lankebuild_build() {
 }
 
 lankebuild_package() {
-    # Create post-install hook to regenerate module dependencies
-    mkdir -p {STAGING_HOOKS}
-    cat >> {STAGING_HOOKS}/postinst.sh << 'HOOKEOF'
-for kv in /usr/lib/modules/*/; do
-    kv="${kv%/}"
-    [ -d "$kv" ] && depmod "${kv##*/}"
-done
-HOOKEOF
+    :
 }

@@ -23,7 +23,7 @@
     "librevenge"
   ],
   "sources": [
-    "https://downloads.sourceforge.net/sourceforge/libwpd/libwpd-0.10.3.tar.xz"
+    "https://downloads.sourceforge.net/project/libwpd/libwpd/libwpd-0.10.3/libwpd-0.10.3.tar.xz"
   ],
   "work_sources": []
 }

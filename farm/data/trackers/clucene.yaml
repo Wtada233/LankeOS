@@ -1,5 +1,8 @@
 pkg-name: clucene
+version-source: sources[0]
 sources:
-  - tracker-template: script
-    script: |
-      echo "2.3.3.4|https://downloads.sourceforge.net/clucene/clucene-core-2.3.3.4.tar.gz"
+  - tracker-template: sourceforge
+    project: clucene
+    path: clucene-core-unstable/2.3
+    pattern: 'clucene-core-([0-9][0-9.]*)\.tar\.gz'
+    template: https://downloads.sourceforge.net/project/{project}/clucene-core-unstable/2.3/clucene-core-{version}.tar.gz

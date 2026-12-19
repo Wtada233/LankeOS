@@ -1,6 +1,6 @@
 {
   "name": "kf-kbookmarks",
-  "version": "6.32.0",
+  "version": "6.33.0",
   "release": 4,
   "deps": [],
   "needed_so": [
@@ -34,7 +34,7 @@
     "qt6-tools"
   ],
   "sources": [
-    "https://download.kde.org/stable/frameworks/6.32/kbookmarks-6.32.0.tar.xz"
+    "https://download.kde.org/stable/frameworks/6.33/kbookmarks-6.33.0.tar.xz"
   ],
   "work_sources": []
 }

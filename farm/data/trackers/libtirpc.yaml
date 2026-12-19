@@ -8,4 +8,4 @@ sources:
     # 一路取最大 → 曾抓到 17 位垃圾 `01261718651105901`（源探测门拦住未写入，见 track 的 [跳过写入]）。
     pattern: 'libtirpc-([0-9][0-9.]*)\.tar\.bz2'
     path: libtirpc
-    template: https://downloads.sourceforge.net/sourceforge/libtirpc/libtirpc-{version}.tar.bz2
+    template: https://downloads.sourceforge.net/project/{project}/{path}/{path_version}/libtirpc-{version}.tar.bz2

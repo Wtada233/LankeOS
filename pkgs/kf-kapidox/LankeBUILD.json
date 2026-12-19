@@ -1,6 +1,6 @@
 {
   "name": "kf-kapidox",
-  "version": "6.32.0",
+  "version": "6.33.0",
   "release": 4,
   "deps": [
     "python",
@@ -20,7 +20,7 @@
     "qt6-base"
   ],
   "sources": [
-    "https://download.kde.org/stable/frameworks/6.32/kapidox-6.32.0.tar.xz"
+    "https://download.kde.org/stable/frameworks/6.33/kapidox-6.33.0.tar.xz"
   ],
   "work_sources": []
 }

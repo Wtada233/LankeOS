@@ -5,4 +5,4 @@ sources:
     project: acpid2
     path: ""
     pattern: acpid-([0-9.]+)\.tar\.xz
-    template: https://downloads.sourceforge.net/sourceforge/{project}/acpid-{version}.tar.xz
+    template: https://downloads.sourceforge.net/project/{project}/acpid-{version}.tar.xz

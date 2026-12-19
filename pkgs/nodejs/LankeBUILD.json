@@ -1,6 +1,6 @@
 {
   "name": "nodejs",
-  "version": "26.15.0",
+  "version": "26.15.1",
   "release": 8,
   "deps": [
     "bash",
@@ -36,7 +36,7 @@
     "zstd"
   ],
   "sources": [
-    "https://nodejs.org/dist/v26.15.0/node-v26.15.0.tar.xz"
+    "https://nodejs.org/dist/v26.15.1/node-v26.15.1.tar.xz"
   ],
   "work_sources": []
 }

@@ -1,6 +1,6 @@
 {
   "name": "libzmf",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "release": 4,
   "deps": [],
   "needed_so": [
@@ -29,7 +29,7 @@
     "libpng"
   ],
   "sources": [
-    "https://dev-www.libreoffice.org/src/libzmf/libzmf-0.0.2.tar.xz"
+    "https://dev-www.libreoffice.org/src/libzmf/libzmf-0.0.3.tar.xz"
   ],
   "work_sources": []
 }

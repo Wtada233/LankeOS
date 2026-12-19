@@ -1,6 +1,6 @@
 {
   "name": "nix",
-  "version": "2.36.0",
+  "version": "2.36.1",
   "release": 9,
   "deps": [
     "nlohmann-json"
@@ -9,9 +9,9 @@
     "ld-linux-x86-64.so.2@GLIBC_2.3",
     "libarchive.so.13",
     "libblake3.so.0",
-    "libboost_context.so.1.92.0",
-    "libboost_iostreams.so.1.92.0",
-    "libboost_url.so.1.92.0",
+    "libboost_context.so.1.93.0",
+    "libboost_iostreams.so.1.93.0",
+    "libboost_url.so.1.93.0",
     "libbrotlidec.so.1",
     "libbrotlienc.so.1",
     "libc.so.6@{GLIBC_2.11,GLIBC_2.14,GLIBC_2.15,GLIBC_2.16,GLIBC_2.17,GLIBC_2.2.5,GLIBC_2.27,GLIBC_2.28,GLIBC_2.3,GLIBC_2.3.2,GLIBC_2.3.4,GLIBC_2.32,GLIBC_2.33,GLIBC_2.34,GLIBC_2.36,GLIBC_2.38,GLIBC_2.4,GLIBC_2.5,GLIBC_2.6,GLIBC_2.7,GLIBC_2.8,GLIBC_2.9,GLIBC_ABI_DT_RELR}",
@@ -29,31 +29,31 @@
   ],
   "provides_soname": [
     "libnixcmd.so",
-    "libnixcmd.so.2.36.0",
+    "libnixcmd.so.2.36.1",
     "libnixexpr.so",
-    "libnixexpr.so.2.36.0",
+    "libnixexpr.so.2.36.1",
     "libnixexprc.so",
-    "libnixexprc.so.2.36.0",
+    "libnixexprc.so.2.36.1",
     "libnixfetchers.so",
-    "libnixfetchers.so.2.36.0",
+    "libnixfetchers.so.2.36.1",
     "libnixfetchersc.so",
-    "libnixfetchersc.so.2.36.0",
+    "libnixfetchersc.so.2.36.1",
     "libnixflake.so",
-    "libnixflake.so.2.36.0",
+    "libnixflake.so.2.36.1",
     "libnixflakec.so",
-    "libnixflakec.so.2.36.0",
+    "libnixflakec.so.2.36.1",
     "libnixmain.so",
-    "libnixmain.so.2.36.0",
+    "libnixmain.so.2.36.1",
     "libnixmainc.so",
-    "libnixmainc.so.2.36.0",
+    "libnixmainc.so.2.36.1",
     "libnixstore.so",
-    "libnixstore.so.2.36.0",
+    "libnixstore.so.2.36.1",
     "libnixstorec.so",
-    "libnixstorec.so.2.36.0",
+    "libnixstorec.so.2.36.1",
     "libnixutil.so",
-    "libnixutil.so.2.36.0",
+    "libnixutil.so.2.36.1",
     "libnixutilc.so",
-    "libnixutilc.so.2.36.0"
+    "libnixutilc.so.2.36.1"
   ],
   "build_deps": [
     "b3sum",
@@ -75,7 +75,7 @@
     "zstd"
   ],
   "sources": [
-    "https://github.com/NixOS/nix/archive/refs/tags/2.36.0.tar.gz"
+    "https://github.com/NixOS/nix/archive/refs/tags/2.36.1.tar.gz"
   ],
   "work_sources": []
 }

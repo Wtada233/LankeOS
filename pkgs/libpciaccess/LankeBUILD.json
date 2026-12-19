@@ -1,6 +1,6 @@
 {
   "name": "libpciaccess",
-  "version": "0.19",
+  "version": "0.19.1",
   "release": 4,
   "deps": [],
   "needed_so": [
@@ -19,7 +19,7 @@
     "zlib"
   ],
   "sources": [
-    "https://www.x.org/pub/individual/lib/libpciaccess-0.19.tar.xz"
+    "https://www.x.org/pub/individual/lib/libpciaccess-0.19.1.tar.xz"
   ],
   "work_sources": []
 }

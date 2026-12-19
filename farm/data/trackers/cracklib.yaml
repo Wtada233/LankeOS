@@ -3,6 +3,6 @@ version-source: sources[0]
 sources:
   - tracker-template: github
     repo: cracklib/cracklib
-    mode: tags
     tag-prefix: v
-    template: https://github.com/{repo}/releases/download/{tag}/{name}-{version}.tar.gz
+    mode: releases
+    template: https://github.com/{repo}/releases/download/{tag}/cracklib-{version}.tar.xz

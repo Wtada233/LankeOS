@@ -5,5 +5,5 @@ sources:
     pattern: tcl([\d.]+)-src\.tar\.gz
     project: tcl
     path: Tcl
-    template: https://downloads.sourceforge.net/sourceforge/tcl/tcl{version}-src.tar.gz
+    template: https://downloads.sourceforge.net/project/{project}/{path}/{path_version}/tcl{version}-src.tar.gz
     major-version-lock: 8

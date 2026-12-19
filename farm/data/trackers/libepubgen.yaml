@@ -1,7 +1,7 @@
 pkg-name: libepubgen
 version-source: sources[0]
 sources:
-  - tracker-template: html-index
-    url: https://sourceforge.net/projects/libepubgen/files/
-    pattern: "libepubgen-([0-9.]+)/"
-    template: https://sourceforge.net/projects/libepubgen/files/libepubgen-{version}/libepubgen-{version}.tar.xz
+  - tracker-template: sourceforge
+    project: libepubgen
+    pattern: 'libepubgen-([0-9.]+)\.tar\.xz'
+    template: https://downloads.sourceforge.net/project/{project}/libepubgen-{version}/libepubgen-{version}.tar.xz

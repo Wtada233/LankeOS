@@ -1,6 +1,6 @@
 {
   "name": "glib",
-  "version": "2.90.2",
+  "version": "2.90.3",
   "release": 5,
   "deps": [
     "bash",
@@ -41,7 +41,7 @@
     "zlib"
   ],
   "sources": [
-    "https://download.gnome.org/sources/glib/2.90/glib-2.90.2.tar.xz"
+    "https://download.gnome.org/sources/glib/2.90/glib-2.90.3.tar.xz"
   ],
   "work_sources": []
 }

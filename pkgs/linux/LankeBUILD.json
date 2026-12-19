@@ -1,7 +1,7 @@
 {
   "name": "linux",
-  "version": "7.3.8",
-  "release": 6,
+  "version": "7.3.9",
+  "release": 7,
   "deps": [],
   "needed_so": [],
   "provides_soname": [],
@@ -17,7 +17,7 @@
     "zstd"
   ],
   "sources": [
-    "https://www.kernel.org/pub/linux/kernel/v7.x/linux-7.3.8.tar.gz"
+    "https://www.kernel.org/pub/linux/kernel/v7.x/linux-7.3.9.tar.gz"
   ],
   "work_sources": [],
   "no_strip": true

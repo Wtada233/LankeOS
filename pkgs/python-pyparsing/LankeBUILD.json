@@ -1,6 +1,6 @@
 {
   "name": "python-pyparsing",
-  "version": "3.3.3",
+  "version": "3.3.4",
   "release": 4,
   "deps": [
     "python"
@@ -16,7 +16,7 @@
     "python-wheel"
   ],
   "sources": [
-    "https://files.pythonhosted.org/packages/e4/11/b213bebff182584360cb8d17c72c1677fec5c5c228de439e63bcf8ab1c8f/pyparsing-3.3.3.tar.gz"
+    "https://files.pythonhosted.org/packages/c7/e0/19c8f1e51bdf2c0d288cf7a626aaec489fe1f523510b9a2844bbbc36b74e/pyparsing-3.3.4.tar.gz"
   ],
   "work_sources": []
 }

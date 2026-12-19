@@ -1,6 +1,6 @@
 {
   "name": "libwps",
-  "version": "0.4.14",
+  "version": "0.4.15",
   "release": 3,
   "deps": [],
   "needed_so": [
@@ -10,7 +10,7 @@
     "librevenge-0.0.so.0",
     "librevenge-generators-0.0.so.0",
     "librevenge-stream-0.0.so.0",
-    "libstdc++.so.6@{CXXABI_1.3,CXXABI_1.3.9,GLIBCXX_3.4,GLIBCXX_3.4.11,GLIBCXX_3.4.14,GLIBCXX_3.4.15,GLIBCXX_3.4.20,GLIBCXX_3.4.21,GLIBCXX_3.4.26,GLIBCXX_3.4.29,GLIBCXX_3.4.30,GLIBCXX_3.4.32,GLIBCXX_3.4.9}"
+    "libstdc++.so.6@{CXXABI_1.3,GLIBCXX_3.4,GLIBCXX_3.4.11,GLIBCXX_3.4.14,GLIBCXX_3.4.15,GLIBCXX_3.4.20,GLIBCXX_3.4.21,GLIBCXX_3.4.26,GLIBCXX_3.4.30,GLIBCXX_3.4.32,GLIBCXX_3.4.9}"
   ],
   "provides_soname": [
     "libwps-0.4.so",
@@ -21,7 +21,7 @@
     "librevenge"
   ],
   "sources": [
-    "https://downloads.sourceforge.net/project/libwps/libwps/libwps-0.4.14/libwps-0.4.14.tar.xz"
+    "https://downloads.sourceforge.net/project/libwps/libwps/libwps-0.4.15/libwps-0.4.15.tar.xz"
   ],
   "work_sources": []
 }

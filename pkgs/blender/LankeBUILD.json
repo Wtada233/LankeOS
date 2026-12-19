@@ -1,7 +1,7 @@
 {
   "name": "blender",
   "version": "5.3.1",
-  "release": 11,
+  "release": 12,
   "deps": [],
   "needed_so": [
     "ld-linux-x86-64.so.2@GLIBC_2.3",
@@ -53,10 +53,10 @@
     "libopenxr_loader.so.1",
     "libosdCPU.so.3.8.0",
     "libosdGPU.so.3.8.0",
-    "liboslcomp.so.1.15",
-    "liboslexec.so.1.15",
-    "liboslnoise.so.1.15",
-    "liboslquery.so.1.15",
+    "liboslcomp.so.1.16",
+    "liboslexec.so.1.16",
+    "liboslnoise.so.1.16",
+    "liboslquery.so.1.16",
     "libpng16.so.16@PNG16_0",
     "libpotrace.so.0",
     "libpugixml.so.1",

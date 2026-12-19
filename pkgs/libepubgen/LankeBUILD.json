@@ -22,7 +22,7 @@
     "cppunit"
   ],
   "sources": [
-    "https://sourceforge.net/projects/libepubgen/files/libepubgen-0.1.2/libepubgen-0.1.2.tar.xz"
+    "https://downloads.sourceforge.net/project/libepubgen/libepubgen-0.1.2/libepubgen-0.1.2.tar.xz"
   ],
   "work_sources": []
 }

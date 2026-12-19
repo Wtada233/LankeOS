@@ -1,6 +1,6 @@
 {
   "name": "python-gobject",
-  "version": "3.58.1",
+  "version": "3.58.2",
   "release": 6,
   "deps": [
     "python",
@@ -30,7 +30,7 @@
     "xorgproto"
   ],
   "sources": [
-    "https://download.gnome.org/sources/pygobject/3.58/pygobject-3.58.1.tar.gz"
+    "https://download.gnome.org/sources/pygobject/3.58/pygobject-3.58.2.tar.gz"
   ],
   "work_sources": []
 }

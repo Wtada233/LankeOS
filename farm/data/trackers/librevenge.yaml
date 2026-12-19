@@ -5,4 +5,4 @@ sources:
     pattern: librevenge-([0-9.]+)\.tar\.xz
     project: libwpd
     path: /librevenge
-    template: https://sourceforge.net/projects/libwpd/files/librevenge/librevenge-{version}/librevenge-{version}.tar.xz
+    template: https://downloads.sourceforge.net/project/{project}/librevenge/librevenge-{version}/librevenge-{version}.tar.xz

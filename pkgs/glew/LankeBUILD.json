@@ -21,7 +21,7 @@
     "libx11"
   ],
   "sources": [
-    "https://downloads.sourceforge.net/glew/glew-2.3.1.tgz"
+    "https://downloads.sourceforge.net/project/glew/glew/2.3.1/glew-2.3.1.tgz"
   ],
   "work_sources": []
 }

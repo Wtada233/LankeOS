@@ -15,7 +15,7 @@
     "base-devel"
   ],
   "sources": [
-    "https://prdownloads.sourceforge.net/expect/expect5.45.4.tar.gz"
+    "https://downloads.sourceforge.net/project/expect/Expect/5.45.4/expect5.45.4.tar.gz"
   ],
   "work_sources": []
 }

@@ -13,7 +13,7 @@
     "base-devel"
   ],
   "sources": [
-    "https://downloads.sourceforge.net/sourceforge/acpid2/acpid-2.0.34.tar.xz"
+    "https://downloads.sourceforge.net/project/acpid2/acpid-2.0.34.tar.xz"
   ],
   "work_sources": []
 }

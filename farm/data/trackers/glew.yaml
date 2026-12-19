@@ -1,9 +1,7 @@
 pkg-name: glew
 version-source: sources[0]
 sources:
-  - tracker-template: github
-    repo: nigels-com/glew
-    mode: tags
-    tag-prefix: glew-
-    # 上游把发布物放在 SourceForge（不是 GitHub archive），但版本来自 GitHub tag。
-    template: https://downloads.sourceforge.net/glew/glew-{version}.tgz
+  - tracker-template: sourceforge
+    project: glew
+    pattern: 'glew-([0-9]+\.[0-9.]+)\.tgz'
+    template: https://downloads.sourceforge.net/project/{project}/glew/{path_version}/glew-{version}.tgz

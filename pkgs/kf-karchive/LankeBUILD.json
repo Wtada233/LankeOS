@@ -1,6 +1,6 @@
 {
   "name": "kf-karchive",
-  "version": "6.32.0",
+  "version": "6.33.0",
   "release": 5,
   "deps": [],
   "needed_so": [
@@ -31,7 +31,7 @@
     "zstd"
   ],
   "sources": [
-    "https://download.kde.org/stable/frameworks/6.32/karchive-6.32.0.tar.xz"
+    "https://download.kde.org/stable/frameworks/6.33/karchive-6.33.0.tar.xz"
   ],
   "work_sources": []
 }

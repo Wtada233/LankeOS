@@ -5,4 +5,4 @@ sources:
     pattern: libmwaw-([0-9.]+)\.tar\.(xz|gz|bz2)
     project: libmwaw
     path: libmwaw
-    template: https://sourceforge.net/projects/libmwaw/files/libmwaw/libmwaw-{version}.tar.xz
+    template: https://downloads.sourceforge.net/project/{project}/{path}/libmwaw-{version}/libmwaw-{version}.tar.xz

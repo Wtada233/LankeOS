@@ -5,4 +5,4 @@ sources:
     pattern: expect(\d[\d.]*)\.tar\.gz
     project: expect
     path: ""
-    template: https://downloads.sourceforge.net/project/{project}/expect{version}.tar.gz
+    template: https://downloads.sourceforge.net/project/{project}/Expect/{path_version}/expect{version}.tar.gz

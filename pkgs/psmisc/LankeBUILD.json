@@ -13,7 +13,7 @@
     "ncurses"
   ],
   "sources": [
-    "https://sourceforge.net/projects/psmisc/files/psmisc/psmisc-23.7.tar.xz"
+    "https://downloads.sourceforge.net/project/psmisc/psmisc/psmisc-23.7.tar.xz"
   ],
   "work_sources": []
 }

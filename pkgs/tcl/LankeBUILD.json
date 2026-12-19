@@ -1,10 +1,10 @@
 {
   "name": "tcl",
-  "version": "8.6.18",
+  "version": "8.6.19",
   "release": 6,
   "deps": [],
   "needed_so": [
-    "libc.so.6@{GLIBC_2.11,GLIBC_2.14,GLIBC_2.15,GLIBC_2.2.5,GLIBC_2.3,GLIBC_2.3.2,GLIBC_2.3.4,GLIBC_2.33,GLIBC_2.34,GLIBC_2.38,GLIBC_2.4,GLIBC_2.42,GLIBC_ABI_DT_RELR}",
+    "libc.so.6@{GLIBC_2.11,GLIBC_2.14,GLIBC_2.15,GLIBC_2.2.5,GLIBC_2.3,GLIBC_2.3.2,GLIBC_2.3.4,GLIBC_2.32,GLIBC_2.33,GLIBC_2.34,GLIBC_2.38,GLIBC_2.4,GLIBC_2.42,GLIBC_ABI_DT_RELR}",
     "libm.so.6@{GLIBC_2.2.5,GLIBC_2.29,GLIBC_2.35,GLIBC_2.38,GLIBC_2.44}",
     "libz.so.1@{ZLIB_1.2.0,ZLIB_1.2.2}"
   ],
@@ -16,7 +16,7 @@
     "zlib"
   ],
   "sources": [
-    "https://downloads.sourceforge.net/sourceforge/tcl/tcl8.6.18-src.tar.gz"
+    "https://downloads.sourceforge.net/project/tcl/Tcl/8.6.19/tcl8.6.19-src.tar.gz"
   ],
   "work_sources": [],
   "farm_flags": [

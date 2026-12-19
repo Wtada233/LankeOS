@@ -1,6 +1,6 @@
 {
   "name": "cfitsio",
-  "version": "4.7.0",
+  "version": "4.8.0",
   "release": 3,
   "deps": [],
   "needed_so": [
@@ -21,7 +21,7 @@
     "zlib"
   ],
   "sources": [
-    "https://github.com/HEASARC/cfitsio/archive/refs/tags/cfitsio-4.7.0.tar.gz"
+    "https://github.com/HEASARC/cfitsio/archive/refs/tags/cfitsio-4.8.0.tar.gz"
   ],
   "work_sources": []
 }

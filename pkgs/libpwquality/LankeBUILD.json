@@ -1,12 +1,12 @@
 {
   "name": "libpwquality",
-  "version": "1.4.5",
+  "version": "1.5.0",
   "release": 10,
   "deps": [
     "python"
   ],
   "needed_so": [
-    "libc.so.6@{GLIBC_2.2.5,GLIBC_2.3,GLIBC_2.3.4,GLIBC_2.34,GLIBC_2.38,GLIBC_2.4,GLIBC_2.8,GLIBC_ABI_DT_RELR}",
+    "libc.so.6@{GLIBC_2.2.5,GLIBC_2.25,GLIBC_2.3,GLIBC_2.3.4,GLIBC_2.34,GLIBC_2.38,GLIBC_2.4,GLIBC_2.8,GLIBC_ABI_DT_RELR}",
     "libcrack.so.2",
     "libpam.so.0@{LIBPAM_1.0,LIBPAM_EXTENSION_1.0,LIBPAM_EXTENSION_1.1.1,LIBPAM_MODUTIL_1.4.1}"
   ],
@@ -19,10 +19,13 @@
     "cracklib",
     "linux-pam",
     "python",
-    "python-setuptools"
+    "python-setuptools",
+    "python-build",
+    "python-wheel",
+    "python-installer"
   ],
   "sources": [
-    "https://github.com/libpwquality/libpwquality/archive/refs/tags/libpwquality-1.4.5.tar.gz"
+    "https://github.com/libpwquality/libpwquality/archive/refs/tags/libpwquality-1.5.0.tar.gz"
   ],
   "work_sources": []
 }
