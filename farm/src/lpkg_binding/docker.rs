@@ -401,6 +401,7 @@ impl RealBinding {
             std::process::Command::new("docker")
                 .args([
                     "create",
+                    "--cap-add=SYS_ADMIN",
                     "--network=host",
                     "--name",
                     &name,
@@ -409,7 +410,7 @@ impl RealBinding {
                     img,
                     "sh",
                     "-c",
-                    "mkdir -p /work && tail -f /dev/null",
+                    "umount /etc/hosts; umount /etc/hostname; mkdir -p /work && tail -f /dev/null",
                 ])
                 .output()
                 .map_err(|e| crate::tr!("docker.create_failed", e))

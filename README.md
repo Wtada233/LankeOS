@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".assets/banner-dark.svg">
+    <img src=".assets/banner-light.svg" alt="LankeOS" width="800" />
+  </picture>
+</p>
+
 [English](README.en.md) | 中文
 
 <h1 align="center">LankeOS</h1>

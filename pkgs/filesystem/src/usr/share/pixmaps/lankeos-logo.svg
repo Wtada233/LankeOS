@@ -1,6 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="93" height="93" viewBox="0 0 93 93">
-  <rect x="40.19" y="11.19" width="22.62" height="22.62" rx="2.4" ry="2.4" fill="#28C6EB" transform="rotate(45 51.5 22.5)"/>
-  <rect x="14.95" y="28.15" width="25.50" height="25.50" rx="2.4" ry="2.4" fill="#EF1C0E" transform="rotate(45 27.7 40.9)"/>
-  <rect x="59.70" y="33.20" width="18.40" height="18.40" rx="2.2" ry="2.2" fill="#18C66B" transform="rotate(45 68.9 42.4)"/>
-  <rect x="34.90" y="49.60" width="30.40" height="30.40" rx="2.5" ry="2.5" fill="#FEE42F" transform="rotate(45 50.1 64.8)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="LankeOS">
+  <title>LankeOS</title>
+
+  <circle cx="256" cy="256" r="228" fill="#2D8CF0"/>
+  <g transform="translate(256 256) scale(0.9) translate(-256 -256)">
+    <g fill="none" stroke="#FFFFFF" stroke-width="28" stroke-linejoin="miter" stroke-linecap="round">
+      <path d="M114 152 V280 L158 324 H278"/>
+      <path d="M78 196 H114"/>
+      <path d="M234 324 V360"/>
+      <path d="M346 160 L412 214 L346 268"/>
+      <path d="M346 324 H434"/>
+    </g>
+    <path d="M147 196 H167 M203.4 209.4 L222 228 M234 265 V301" fill="none" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="114" cy="196" rx="19" ry="23" fill="#1557A0"/>
+    <ellipse cx="114" cy="196" rx="7.5" ry="11" fill="#BFE2FF"/>
+    <ellipse cx="234" cy="324" rx="19" ry="23" fill="#FF7A1A"/>
+    <ellipse cx="234" cy="324" rx="7.5" ry="11" fill="#FFE2C6"/>
+    <ellipse cx="346" cy="160" rx="19" ry="23" fill="#FF7A1A"/>
+    <ellipse cx="346" cy="160" rx="7.5" ry="11" fill="#FFE2C6"/>
+    <ellipse cx="346" cy="324" rx="19" ry="23" fill="#1557A0"/>
+    <ellipse cx="346" cy="324" rx="7.5" ry="11" fill="#BFE2FF"/>
+  </g>
 </svg>

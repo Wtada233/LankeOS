@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="LankeOS">
+  <title>LankeOS</title>
+
+  <circle cx="256" cy="256" r="228" fill="#1557A0"/>
+  <g transform="translate(256 256) scale(0.9) translate(-256 -256)">
+    <g fill="none" stroke="#FFFFFF" stroke-width="28" stroke-linejoin="miter" stroke-linecap="round">
+      <path d="M114 152 V280 L158 324 H278"/>
+      <path d="M78 196 H114"/>
+      <path d="M234 324 V360"/>
+      <path d="M346 160 L412 214 L346 268"/>
+      <path d="M346 324 H434"/>
+    </g>
+    <path d="M147 196 H167 M203.4 209.4 L222 228 M234 265 V301" fill="none" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="114" cy="196" rx="19" ry="23" fill="#7CC4FA"/>
+    <ellipse cx="114" cy="196" rx="7.5" ry="11" fill="#EAF4FF"/>
+    <ellipse cx="234" cy="324" rx="19" ry="23" fill="#FF8A2B"/>
+    <ellipse cx="234" cy="324" rx="7.5" ry="11" fill="#FFE2C6"/>
+    <ellipse cx="346" cy="160" rx="19" ry="23" fill="#FF8A2B"/>
+    <ellipse cx="346" cy="160" rx="7.5" ry="11" fill="#FFE2C6"/>
+    <ellipse cx="346" cy="324" rx="19" ry="23" fill="#7CC4FA"/>
+    <ellipse cx="346" cy="324" rx="7.5" ry="11" fill="#EAF4FF"/>
+  </g>
+</svg>

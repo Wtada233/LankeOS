@@ -1,6 +1,8 @@
 lankebuild_prepare() {
-    # Prepare environment
-    :
+    # 内置 LankeOS 彩色 ASCII logo：l.inc 注册 + src/logo/ascii/l/lankeos.txt
+    patch -Np1 -i "{WORK_DIR}/../0001-fastfetch-add-lankeos-logo.patch" \
+        || patch -R --dry-run -p1 -i "{WORK_DIR}/../0001-fastfetch-add-lankeos-logo.patch" >/dev/null 2>&1 \
+        || exit 1
 }
 
 lankebuild_build() {
