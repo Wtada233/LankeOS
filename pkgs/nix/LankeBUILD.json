@@ -1,7 +1,7 @@
 {
   "name": "nix",
   "version": "2.36.1",
-  "release": 9,
+  "release": 10,
   "deps": [
     "nlohmann-json"
   ],
@@ -18,7 +18,7 @@
     "libcrypto.so.4@OPENSSL_4.0.0",
     "libcurl.so.4",
     "libgcc_s.so.1@{GCC_3.0,GCC_3.3}",
-    "libgit2.so.1.9",
+    "libgit2.so.2.0",
     "libm.so.6@GLIBC_2.29",
     "libreadline.so.8",
     "libseccomp.so.2",

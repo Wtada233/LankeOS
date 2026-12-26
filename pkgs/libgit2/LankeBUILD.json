@@ -1,31 +1,33 @@
 {
   "name": "libgit2",
-  "version": "1.9.8",
+  "version": "2.0.0",
   "release": 4,
   "deps": [
     "libssh2"
   ],
   "needed_so": [
-    "libc.so.6@{GLIBC_2.14,GLIBC_2.17,GLIBC_2.2.5,GLIBC_2.25,GLIBC_2.3,GLIBC_2.3.2,GLIBC_2.3.4,GLIBC_2.32,GLIBC_2.33,GLIBC_2.34,GLIBC_2.38,GLIBC_2.4,GLIBC_2.8,GLIBC_ABI_DT_RELR}",
+    "libc.so.6@{GLIBC_2.14,GLIBC_2.17,GLIBC_2.2.5,GLIBC_2.25,GLIBC_2.28,GLIBC_2.3,GLIBC_2.3.2,GLIBC_2.3.4,GLIBC_2.32,GLIBC_2.33,GLIBC_2.34,GLIBC_2.38,GLIBC_2.4,GLIBC_2.8,GLIBC_ABI_DT_RELR}",
     "libcrypto.so.4@OPENSSL_4.0.0",
+    "libgssapi_krb5.so.2@gssapi_krb5_2_MIT",
     "libpcre2-8.so.0@PCRE2_10.47",
     "libssh2.so.1",
     "libssl.so.4@OPENSSL_4.0.0",
-    "libz.so.1"
+    "libz.so.1@ZLIB_1.2.0"
   ],
   "provides_soname": [
     "libgit2.so",
-    "libgit2.so.1.9"
+    "libgit2.so.2.0"
   ],
   "build_deps": [
     "base-devel",
     "cmake",
     "libssh2",
     "pcre2",
-    "zlib"
+    "zlib",
+    "krb5"
   ],
   "sources": [
-    "https://github.com/libgit2/libgit2/archive/refs/tags/v1.9.8.tar.gz"
+    "https://github.com/libgit2/libgit2/archive/refs/tags/v2.0.0.tar.gz"
   ],
   "work_sources": []
 }

@@ -1,6 +1,6 @@
 {
   "name": "just",
-  "version": "1.59.0",
+  "version": "1.60.0",
   "release": 2,
   "deps": [],
   "needed_so": [
@@ -13,7 +13,7 @@
     "rust"
   ],
   "sources": [
-    "https://github.com/casey/just/archive/refs/tags/1.59.0.tar.gz"
+    "https://github.com/casey/just/archive/refs/tags/1.60.0.tar.gz"
   ],
   "work_sources": []
 }

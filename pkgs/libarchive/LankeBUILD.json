@@ -1,6 +1,6 @@
 {
   "name": "libarchive",
-  "version": "3.8.11",
+  "version": "3.8.12",
   "release": 5,
   "deps": [],
   "needed_so": [
@@ -29,7 +29,7 @@
     "zstd"
   ],
   "sources": [
-    "https://github.com/libarchive/libarchive/releases/download/v3.8.11/libarchive-3.8.11.tar.xz"
+    "https://github.com/libarchive/libarchive/releases/download/v3.8.12/libarchive-3.8.12.tar.xz"
   ],
   "work_sources": []
 }

@@ -5,6 +5,10 @@ lankebuild_prepare() {
             patch -Np1 < "$patch"
         fi
     done
+
+    # libgit2 2.0 适配由 0007-cargo-libgit2-2.patch 完成（Cargo.toml/Cargo.lock +
+    # git2/git2-curl/libgit2-sys vendored crate 源码）。
+
 }
 
 lankebuild_build() {
@@ -106,7 +110,7 @@ END
     echo ">>> PGO 2/3"
     local stage2="$PWD/build/$host_tuple/stage2"
     LLVM_PROFILE_FILE="$profraw/default_%m_%p.profraw" \
-    LD_LIBRARY_PATH="$stage2/lib" \
+    LD_LIBRARY_PATH="$stage2/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
     RUSTC="$stage2/bin/rustc" \
         cargo build --offline --manifest-path=src/tools/cargo/Cargo.toml
 

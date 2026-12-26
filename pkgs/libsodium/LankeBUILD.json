@@ -1,6 +1,6 @@
 {
   "name": "libsodium",
-  "version": "1.0.22",
+  "version": "1.0.23",
   "release": 3,
   "deps": [],
   "needed_so": [
@@ -15,7 +15,7 @@
     "base-devel"
   ],
   "sources": [
-    "https://download.libsodium.org/libsodium/releases/libsodium-1.0.22-stable.tar.gz"
+    "https://download.libsodium.org/libsodium/releases/libsodium-1.0.23-stable.tar.gz"
   ],
   "work_sources": []
 }

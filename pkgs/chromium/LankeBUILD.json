@@ -1,6 +1,6 @@
 {
   "name": "chromium",
-  "version": "158.0.8127.36",
+  "version": "159.0.8154.112",
   "release": 8,
   "deps": [
     "desktop-file-utils",
@@ -128,7 +128,7 @@
     "zstd"
   ],
   "sources": [
-    "https://commondatastorage.googleapis.com/chromium-browser-official/chromium-158.0.8127.36-lite.tar.xz",
+    "https://commondatastorage.googleapis.com/chromium-browser-official/chromium-159.0.8154.112-lite.tar.xz",
     "https://github.com/foutrelis/chromium-launcher/archive/v8/chromium-launcher-8.tar.gz"
   ],
   "work_sources": []

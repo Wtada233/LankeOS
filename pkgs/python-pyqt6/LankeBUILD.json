@@ -1,6 +1,6 @@
 {
   "name": "python-pyqt6",
-  "version": "6.12.1",
+  "version": "6.12.2",
   "release": 11,
   "deps": [
     "python",
@@ -63,7 +63,7 @@
     "libxkbcommon"
   ],
   "sources": [
-    "https://files.pythonhosted.org/packages/61/5f/39d2cf3eabc36006a5c87df6e1ed34928025b4a1768d752859bf404ec341/pyqt6-6.12.1.tar.gz"
+    "https://files.pythonhosted.org/packages/7d/3a/3292d889d083f3edc9604d1a3d9c9b8d418239657c81eb93d55922cc0ae3/pyqt6-6.12.2.tar.gz"
   ],
   "work_sources": []
 }

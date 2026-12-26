@@ -241,29 +241,13 @@
 --- a/components/optimization_guide/core/BUILD.gn
 +++ b/components/optimization_guide/core/BUILD.gn
 @@ -278,6 +278,7 @@
-     "model_execution/on_device_prefs.cc",
      "model_execution/on_device_prefs.h",
    ]
-+  public_deps = [ ":on_device_model_execution_proto_generator" ]
-   deps = [
-     ":core_util",
-     ":features",
-@@ -353,6 +354,15 @@
-     ]
-     deps += [
-       ":core_util",
-+
-+      # TODO(gn edit: move deps public_deps
-+      # :on_device_model_execution_proto_generator): This would normally be
-+      # deleted but is conditional. Manual intervention is required to decide
-+      # whether it should actually be deleted.
-+      # TODO(gn edit: move deps public_deps
-+      # :on_device_model_execution_proto_generator): This would normally be
-+      # deleted but is conditional. Manual intervention is required to decide
-+      # whether it should actually be deleted.
-       ":on_device_model_execution_proto_generator",
-       ":prediction",
-       "//components/component_updater",
+   public_deps = [
++    ":on_device_model_execution_proto_generator",
+     "//components/optimization_guide/proto:optimization_guide_proto",
+     "//components/optimization_guide/public/mojom",
+   ]
 --- a/components/ui_devtools/BUILD.gn
 +++ b/components/ui_devtools/BUILD.gn
 @@ -91,7 +91,6 @@
@@ -934,23 +918,7 @@
      "//ui/gfx",
 --- a/v8/BUILD.gn
 +++ b/v8/BUILD.gn
-@@ -3017,7 +3017,6 @@
- 
-   deps = [
-     ":generate_bytecode_builtins_list",
--    ":run_torque",
-     ":v8_base_without_compiler",
-     ":v8_internal_headers",
-     ":v8_maybe_ecma402_icu4x",
-@@ -3029,6 +3028,7 @@
-   }
- 
-   public_deps = [
-+    ":run_torque",
-     ":torque_runtime_support",
-     ":v8_abseil",
-     ":v8_maybe_icu",
-@@ -3083,7 +3083,6 @@
+@@ -3099,7 +3099,6 @@
  
    deps = [
      ":generate_bytecode_builtins_list",
@@ -958,7 +926,7 @@
      ":v8_internal_headers",
      ":v8_libbase",
      ":v8_maybe_ecma402_icu4x",
-@@ -3095,6 +3094,7 @@
+@@ -3111,6 +3110,7 @@
    }
  
    public_deps = [

@@ -1,6 +1,6 @@
 {
   "name": "libgsf",
-  "version": "1.14.61",
+  "version": "1.14.62",
   "release": 3,
   "deps": [],
   "needed_so": [
@@ -27,7 +27,7 @@
     "gdk-pixbuf"
   ],
   "sources": [
-    "https://download.gnome.org/sources/libgsf/1.14/libgsf-1.14.61.tar.xz"
+    "https://download.gnome.org/sources/libgsf/1.14/libgsf-1.14.62.tar.xz"
   ],
   "work_sources": []
 }

@@ -1,6 +1,6 @@
 {
   "name": "flex",
-  "version": "2.7.24",
+  "version": "2.7.26",
   "release": 5,
   "deps": [],
   "needed_so": [
@@ -15,7 +15,7 @@
     "base-devel"
   ],
   "sources": [
-    "https://github.com/westes/flex/releases/download/v2.7.24/flex-2.7.24.tar.gz"
+    "https://github.com/westes/flex/releases/download/v2.7.26/flex-2.7.26.tar.gz"
   ],
   "work_sources": []
 }

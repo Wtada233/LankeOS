@@ -1,6 +1,6 @@
 {
   "name": "mdds",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "release": 4,
   "deps": [],
   "needed_so": [],
@@ -9,7 +9,7 @@
     "base-devel"
   ],
   "sources": [
-    "https://gitlab.com/mdds/mdds/-/archive/4.0.0/mdds-4.0.0.tar.gz"
+    "https://gitlab.com/mdds/mdds/-/archive/4.1.0/mdds-4.1.0.tar.gz"
   ],
   "work_sources": []
 }

@@ -1,7 +1,14 @@
 lankebuild_prepare() {
-    # mdds 4 的 multi_type_matrix API 与 LibreOffice 26.8 不兼容，打兼容适配补丁
-    patch -Np1 -d libreoffice-{ORIG_PKG_VER} -i "{WORK_DIR}/../mdds4.patch"
-    patch -Np1 -d libreoffice-{ORIG_PKG_VER} -i "{WORK_DIR}/../liborcus022.patch"
+    # 27.2 已上游适配 mdds 4 / liborcus 0.22（scmatrix/gridprinter/configure/orcus 接口均已更新），
+    # 旧的 mdds4.patch / liborcus022.patch 不再需要。
+    # 27.2 pdfium 新增 core/fxcrt/bytestring_pool.cpp 仍直接 include bundled absl 头；
+    # 系统 abseil 下会混用两套 raw_hash_set。用补丁补进 LO 自带的 system-abseil.diff。
+    patch -Np1 -d libreoffice-{ORIG_PKG_VER} \
+        -i "{WORK_DIR}/../pdfium-system-abseil-bytestring.patch"
+    # pdfium 的 flat_hash_set 走系统 abseil 时需要 raw_hash_set 及其传递库；
+    # LO configure 原来只检查了 bad_optional_access/bad_variant_access/inlined_vector。
+    sed -i 's/PKG_CHECK_MODULES(ABSEIL, absl_bad_optional_access absl_bad_variant_access absl_inlined_vector )/PKG_CHECK_MODULES(ABSEIL, absl_bad_optional_access absl_bad_variant_access absl_inlined_vector absl_raw_hash_set )/' \
+        libreoffice-{ORIG_PKG_VER}/configure.ac
 
     # Arch noextract 同款：把 work_sources 的 20 个 vendor tarball 软链进 ext_sources
     # （--with-external-tar 指向这里；不 cp 留软链，节省空间）

@@ -1,6 +1,6 @@
 {
   "name": "appstream",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "deps": [],
   "needed_so": [
     "libQt6Core.so.6@{Qt_6,Qt_6.12}",
@@ -63,7 +63,7 @@
     "zstd"
   ],
   "sources": [
-    "https://github.com/ximion/appstream/archive/refs/tags/v1.2.3.tar.gz"
+    "https://github.com/ximion/appstream/archive/refs/tags/v1.2.4.tar.gz"
   ],
   "work_sources": [],
   "release": 7

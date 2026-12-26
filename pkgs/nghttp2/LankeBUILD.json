@@ -1,6 +1,6 @@
 {
   "name": "nghttp2",
-  "version": "1.71.0",
+  "version": "1.72.0",
   "release": 4,
   "deps": [
     "python"
@@ -16,7 +16,7 @@
     "base-devel"
   ],
   "sources": [
-    "https://github.com/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.xz"
+    "https://github.com/nghttp2/nghttp2/releases/download/v1.72.0/nghttp2-1.72.0.tar.xz"
   ],
   "no_strip": false,
   "work_sources": []

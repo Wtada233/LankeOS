@@ -1,6 +1,6 @@
 {
   "name": "hdf5",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "release": 7,
   "deps": [],
   "needed_so": [
@@ -29,7 +29,7 @@
     "zlib"
   ],
   "sources": [
-    "https://github.com/HDFGroup/hdf5/archive/refs/tags/2.3.0.tar.gz"
+    "https://github.com/HDFGroup/hdf5/archive/refs/tags/2.3.1.tar.gz"
   ],
   "work_sources": []
 }

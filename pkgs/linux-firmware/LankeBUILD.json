@@ -1,6 +1,6 @@
 {
   "name": "linux-firmware",
-  "version": "20261124",
+  "version": "20261224",
   "release": 6,
   "deps": [],
   "needed_so": [],
@@ -11,7 +11,7 @@
     "parallel"
   ],
   "sources": [
-    "https://gitlab.com/kernel-firmware/linux-firmware/-/archive/20261124/linux-firmware-20261124.tar.gz"
+    "https://gitlab.com/kernel-firmware/linux-firmware/-/archive/20261224/linux-firmware-20261224.tar.gz"
   ],
   "work_sources": [],
   "no_strip": true

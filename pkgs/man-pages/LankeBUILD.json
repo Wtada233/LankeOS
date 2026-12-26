@@ -1,6 +1,6 @@
 {
   "name": "man-pages",
-  "version": "6.20",
+  "version": "6.21",
   "release": 4,
   "deps": [
     "bash"
@@ -12,7 +12,7 @@
     "git"
   ],
   "sources": [
-    "https://www.kernel.org/pub/linux/docs/man-pages/man-pages-6.20.tar.xz"
+    "https://www.kernel.org/pub/linux/docs/man-pages/man-pages-6.21.tar.xz"
   ],
   "work_sources": []
 }
